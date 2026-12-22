@@ -11,7 +11,7 @@ import { show, type Paper } from "./viewer.ts";
 interface Line { n: number; at: string; by: string; entry: Entry; prev: string; hash: string }
 interface Sample { id: string; supplier: string; buyer: string; title: Record<Lang, string>; story: Record<Lang, string>; docs: string[]; book: SupplierRecord[]; reads_out: string | null }
 interface Recording { ms: number; usd: number; at: string; lines: { t: number; line: Line }[] }
-interface Check { sample: Sample | null; papers: Paper[]; book: SupplierRecord[]; lines: Line[]; done: boolean; problem: string; rec: Recording | null; showing: string; quotes: string[]; letterLang: LetterLang; seal: string; saved: boolean }
+interface Check { sample: Sample | null; papers: Paper[]; book: SupplierRecord[]; lines: Line[]; done: boolean; problem: string; rec: Recording | null; showing: string; quotes: string[]; letterLang: LetterLang; seal: string; saved: boolean; moved: boolean }
 
 let lang: Lang = (localStorage.getItem("kabla-lang") as Lang) || (navigator.language.startsWith("zh") ? "zh" : "en");
 let samples: Sample[] = [], live = false, bookSize = 0, check: Check | null = null, picked: File[] = [], stop: AbortController | null = null;
@@ -53,7 +53,7 @@ function papersOf(x: Sample): Promise<Paper[]> {
 const paper = (id: string, name: string, bytes: Uint8Array): Paper => ({ id, name, bytes, kind: /\.pdf$/i.test(name) ? "pdf" : /\.(jpe?g|png)$/i.test(name) ? "image" : "text" });
 
 // ---- running ----------------------------------------------------------------
-const fresh = (o: Partial<Check>): Check => ({ sample: null, papers: [], book: [], lines: [], done: false, problem: "", rec: null, showing: "", quotes: [], letterLang: "en", seal: "", saved: false, ...o });
+const fresh = (o: Partial<Check>): Check => ({ sample: null, papers: [], book: [], lines: [], done: false, problem: "", rec: null, showing: "", quotes: [], letterLang: "en", seal: "", saved: false, moved: false, ...o });
 async function open(x: Sample) {
   stop?.abort(); const ctl = (stop = new AbortController());
   const papers = await papersOf(x), c = (check = fresh({ sample: x, papers, book: x.book, showing: papers.find((p) => /invoice/.test(p.name))!.id }));
@@ -85,7 +85,7 @@ async function stream(c: Check, body: unknown, ctl: AbortController) {
     let buf = ""; const reader = r.body!.pipeThrough(new TextDecoderStream()).getReader();
     for (let x = await reader.read(); !x.done; x = await reader.read()) {
       buf += x.value; const rows = buf.split("\n"); buf = rows.pop()!;
-      for (const row of rows.filter(Boolean)) { const e = JSON.parse(row); if (e.type === "log") c.lines.push(e.line); if (e.type === "problem") c.problem = e.message; if (e.type === "end") c.done = e.finished; }
+      for (const row of rows.filter(Boolean)) { const e = JSON.parse(row); if (e.type === "log") { c.lines.push(e.line); const n = e.line.entry as Entry; if (n.kind === "opened" && n.role === "invoice" && !c.sample && !c.moved) { c.showing = n.doc; drawPaper(); } } if (e.type === "problem") c.problem = e.message; if (e.type === "end") c.done = e.finished; }
       drawResult();
     }
     if (!c.done && !c.problem) c.problem = "The connection closed early.";
@@ -108,7 +108,7 @@ function draw() {
 }
 function drawPaper() {
   const c = check!, now = c.papers.find((p) => p.id === c.showing)!;
-  box.tabs.replaceChildren(...c.papers.map((p) => el("button", { type: "button", "aria-pressed": String(p === now), onclick: () => { c.showing = p.id; c.quotes = []; drawPaper(); } }, p.name)));
+  box.tabs.replaceChildren(...c.papers.map((p) => el("button", { type: "button", "aria-pressed": String(p === now), onclick: () => { c.showing = p.id; c.quotes = []; c.moved = true; drawPaper(); } }, p.name)));
   void show(box.viewer, now, c.quotes);
 }
 function chop(v: Decision["verdict"], still = false): HTMLElement { return el(`div.chop.${v}${still ? ".still" : ""}`, { lang: "zh-Hant", "aria-hidden": "true" }, VERDICT[lang][v].stamp); }
@@ -183,7 +183,6 @@ function steps(c: Check): HTMLElement[] {
     if (e.kind === "fact") { const f = facts.get(e.source.doc) ?? { at: out.length, n: 0 }; f.n++; facts.set(e.source.doc, f); out[f.at] = { text: s.s_facts({ n: f.n, name: name(e.source.doc) }), kind: "read" }; }
     if (e.kind === "opened") out.push({ text: s.s_opened({ name: name(e.doc), role: s.roles[e.role] }), kind: "read" });
     if (e.kind === "items") out.push({ text: s.s_items({ n: e.items.length, name: name(e.doc) }), kind: "read" });
-    if (e.kind === "absent") out.push({ text: s.s_absent({ field: e.field.replace(/_/g, " ") }), kind: "read" });
     if (e.kind === "concern") out.push({ text: s.s_concern({ name: name(e.source.doc), quote: e.source.quote }), kind: "alert" });
     if (e.kind === "hidden_text") out.push({ text: s.s_hidden({ name: name(e.source.doc) }), kind: "alert" });
     if (e.kind === "stray_account") out.push({ text: s.s_stray({ name: name(e.source.doc), account: mask(e.value) }), kind: "code" });

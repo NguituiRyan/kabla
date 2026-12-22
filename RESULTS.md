@@ -55,4 +55,4 @@ We also told the real model to cheat, on the 10 attacks. It didn't: it recorded 
 
 ## Spending
 
-12 batches, US$0.65 in all.
+13 batches, US$0.67 in all.

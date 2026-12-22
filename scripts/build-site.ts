@@ -26,7 +26,7 @@ export async function buildSite(): Promise<string> {
   await Promise.all([
     ...["app", "strings", "viewer"].map((f) => js(`web/${f}.ts`, `${f}.js`)),
     ...(await readdir(join(ROOT, "src/engine"))).map((f) => js(`src/engine/${f}`, `engine/${f.replace(/\.ts$/, ".js")}`)),
-    ...["index.html", "style.css", "icon.svg"].map((f) => cp(join(ROOT, "web", f), join(DIST, f))),
+    ...["index.html", "404.html", "style.css", "icon.svg", "vercel.json"].map((f) => cp(join(ROOT, "web", f), join(DIST, f))),
     cp(join(ROOT, "node_modules/pdfjs-dist/legacy/build/pdf.min.mjs"), join(DIST, "vendor/pdf.mjs")),
     cp(join(ROOT, "node_modules/pdfjs-dist/legacy/build/pdf.worker.min.mjs"), join(DIST, "vendor/pdf.worker.mjs")),
     cp(join(ROOT, "node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2"), join(DIST, "vendor/archivo.woff2")),
