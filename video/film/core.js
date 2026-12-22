@@ -63,8 +63,8 @@ const halton = (i, b) => { let f = 1, r = 0; i++; while (i > 0) { f /= b; r += f
 
 /** A lit world. reach = how far shadows matter around the middle. */
 export class World {
-  constructor({ key = [-0.55, 0.9, 0.35], soft = 0.09, keyColor = 0xfff5e8, keyPower = 3.1, sky = 0xdfeee8, skyPower = 1.5, env = 0.55, back = 0x0b211b, reach = 6, middle = V(0, 0, 0), fog = null } = {}) {
-    this.scene = new THREE.Scene(); this.scene.background = new THREE.Color(back); this.scene.environment = studio(); this.scene.environmentIntensity = env; if (fog) this.scene.fog = new THREE.Fog(back, fog[0], fog[1]);
+  constructor({ key = [-0.55, 0.9, 0.35], soft = 0.09, keyColor = 0xfff5e8, keyPower = 3.1, sky = 0xdfeee8, skyPower = 1.5, env = 0.55, back = 0x0b211b, reach = 6, middle = V(0, 0, 0), fog = null, room = false } = {}) {
+    this.scene = new THREE.Scene(); this.scene.background = new THREE.Color(back); this.scene.environment = studio(room); this.scene.environmentIntensity = env; if (fog) this.scene.fog = new THREE.Fog(back, fog[0], fog[1]);
     this.key = new THREE.DirectionalLight(keyColor, keyPower); this.dome = new THREE.DirectionalLight(sky, 1);
     Object.assign(this, { dir: V(...key).normalize(), soft, skyPower, reach, middle: middle.clone(), exposure: 1, dim: 1, red: 0, update() {}, prepare: async () => {} });
     for (const [l, size] of [[this.key, 2048], [this.dome, 1024]]) { l.castShadow = true; l.shadow.mapSize.set(size, size); l.shadow.bias = -0.0004; this.scene.add(l, l.target); }
@@ -91,23 +91,30 @@ export class World {
       renderer.setRenderTarget(one); renderer.render(this.scene, cam); addMat.uniforms.w.value = weight / n; renderer.autoClear = false; pass(addMat, sum); renderer.autoClear = true;
     }
   }
+  /** How many pixels the picture moves while the shutter is open: the most that the middle or a side of the view shifts. */
+  pace(t, look, shutter) {
+    const a = look(t - shutter / 2), b = look(t + shutter / 2), d = a.pos.distanceTo(a.at) * 0.3; let most = this.rush?.(t) ?? 0;
+    for (const p of [V(0, 0, 0), V(d, 0, 0), V(-d, 0, 0), V(0, 0, d)]) { p.add(a.at); const [x0, y0] = this.spot(p, a), [x1, y1] = this.spot(p, b); most = Math.max(most, Math.hypot(x1 - x0, y1 - y0)); } return most;
+  }
   /** Where a point lands on the picture, in pixels. */
   spot(p, v) { const c = this.probe ??= new THREE.PerspectiveCamera(30, W / H, 0.01, 200); c.fov = v.fov; c.position.copy(v.pos); c.up.set(Math.sin(v.roll), Math.cos(v.roll), 0); c.lookAt(v.at); c.updateProjectionMatrix(); c.updateMatrixWorld(); const q = p.clone().project(c); return [(q.x + 1) * W / 2, (1 - q.y) * H / 2, q.z < 1]; }
   dispose() { this.scene.traverse((o) => { o.geometry?.dispose(); for (const m of [o.material].flat()) if (m) { if (!m.keep) for (const k of ["map", "bumpMap", "roughnessMap", "emissiveMap", "alphaMap"]) if (m[k] && !m[k].keep) m[k].dispose(); m.dispose(); } }); this.key.shadow.map?.dispose(); this.dome.shadow.map?.dispose(); }
 }
-const rooms = {};
-/** What shiny things reflect: a dark green room with one warm window, one cool strip and cards. warm gives coins and brass a room of their own colour. */
-export function studio(warm = false) {
-  if (rooms[warm]) return rooms[warm]; const s = new THREE.Scene(), box = (c, p, w, h, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.1), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(p) })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); };
-  s.add(new THREE.Mesh(new THREE.SphereGeometry(20, 24, 16), new THREE.MeshBasicMaterial({ color: warm ? 0x8a6a44 : 0x1d3a31, side: THREE.BackSide })));
-  box(0xfff6ea, 9, 7, 5, -9, 8, 5); box(warm ? 0xfff0da : 0xcfe6ff, 5, 1.2, 9, 11, 5, -6); box(0xffffff, 3, 8, 1, 2, 10, -8); box(0xffe3bd, 2.6, 5, 3, 4, 5, 11); if (warm) { box(0x2a1a0c, 1, 6, 5, -6, -3, 11); box(0xffdcae, 1.6, 9, 2.4, -3, 1.5, 13); box(0x3a2714, 1, 7, 3, 9, -4, 8); } else box(0x0a1a15, 1, 30, 30, 0, -14, 0);
-  const g = new THREE.PMREMGenerator(renderer); rooms[warm] = g.fromScene(s, 0.02).texture; g.dispose(); return rooms[warm];
+const rooms = {}, walls = { false: 0x1d3a31, true: 0x8a6a44, cold: 0x142a42, clean: 0x9db3a8 };
+/** What shiny things reflect: a room with one warm window, one cool strip and cards. true is a warm room, for coins and brass; cold and clean go with those moods. */
+export function studio(kind = false) {
+  if (rooms[kind]) return rooms[kind]; const warm = kind === true, s = new THREE.Scene(), box = (c, p, w, h, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.1), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(p) })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); };
+  s.add(new THREE.Mesh(new THREE.SphereGeometry(20, 24, 16), new THREE.MeshBasicMaterial({ color: walls[kind], side: THREE.BackSide })));
+  box(0xfff6ea, 9, 7, 5, -9, 8, 5); box(warm ? 0xfff0da : 0xcfe6ff, 5, 1.2, 9, 11, 5, -6); box(0xffffff, 3, 8, 1, 2, 10, -8); box(0xffe3bd, 2.6, 5, 3, 4, 5, 11); if (warm) { box(0x2a1a0c, 1, 6, 5, -6, -3, 11); box(0xffdcae, 1.6, 9, 2.4, -3, 1.5, 13); box(0x3a2714, 1, 7, 3, 9, -4, 8); } else box(kind === "clean" ? 0x6f877c : kind === "cold" ? 0x07111d : 0x0a1a15, 1, 30, 30, 0, -14, 0);
+  const g = new THREE.PMREMGenerator(renderer); rooms[kind] = g.fromScene(s, 0.02).texture; g.dispose(); return rooms[kind];
 }
 
-/** Draws one frame. list = [{ world, look, weight }]. */
+/** The lens, the lamp and the sky step through their points by 5, 7 and 11, so the number of renders must not share a factor with those. */
+export const fit = (n) => { n = Math.round(n); while (n % 5 === 0 || n % 7 === 0 || n % 11 === 0) n++; return n; };
+/** Draws one frame. A fast move gets up to three times as many renders, so it blurs instead of showing copies. list = [{ world, look, weight }]. */
 export function expose(t, list, frame, { n = 24, shutter = 0.5 / FPS, dim = 1, red = 0 } = {}) {
   renderer.setClearColor(0, 0); renderer.setRenderTarget(sum); renderer.clear(); let ex = 0;
   const total = list.reduce((a, l) => a + l.weight, 0) || 1;
-  for (const l of list) { l.world.draw(t, l.look, Math.max(4, Math.round((n * l.weight) / total)), l.weight / total, shutter); ex += (l.world.exposure * l.weight) / total; }
+  for (const l of list) { const px = l.world.pace(t, l.look, shutter), many = n < 12 ? n : Math.min(48, n * 3, n + px / 4); l.world.draw(t, l.look, fit(Math.max(4, (many * l.weight) / total)), l.weight / total, shutter); ex += (l.world.exposure * l.weight) / total; }
   pass(glowMat, glow); Object.assign(lookMat.uniforms.f, { value: frame % 97 }); lookMat.uniforms.ex.value = ex; lookMat.uniforms.dim.value = dim; lookMat.uniforms.red.value = red; pass(lookMat, null); renderer.info.reset();
 }

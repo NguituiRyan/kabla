@@ -1,5 +1,6 @@
 """The soundtrack: the Kokoro narration, a music bed and effects. Everything but the voice is made here from sines and noise.
-Writes video/work/film/sound.wav (48 kHz stereo). Every effect sits on something that happens in the picture."""
+Writes video/work/film/raw.wav (48 kHz stereo). Every effect sits on something that happens in the picture.
+`python sound.py 80 90` mixes only that piece, into piece.wav. The buffers are 32-bit and the filters run in blocks, so the whole mix stays under 500 MB."""
 import json, re, sys
 from pathlib import Path
 import numpy as np, soundfile as sf
@@ -8,7 +9,8 @@ HERE = Path(__file__).resolve().parent; WORK = HERE.parent / "work"; SR = 48000;
 SCENES = json.loads(re.search(r"SCENES = (\[\[.*?\]\]);", (HERE / "film.js").read_text(encoding="utf-8")).group(1)); WORDS = json.loads((HERE / "assets/words.json").read_text(encoding="utf-8"))
 start, stop, at = {}, {}, 0.0
 for s, lead, tail in SCENES: start[s] = at + lead; at += round((lead + WORDS[s]["speech"] + tail) * 30) / 30; stop[s] = at
-TOTAL = at; N = int(TOTAL * SR) + SR // 10
+TOTAL = at; PIECE = [float(x) for x in sys.argv[1:3]]; OFF = int(PIECE[0] * SR) if PIECE else 0; N = (int(PIECE[1] * SR) if PIECE else int(TOTAL * SR) + SR // 10) - OFF; BLOCK = 10 * SR
+blank = lambda: np.zeros((N, 2), np.float32); blocks = lambda: ((i, min(N, i + BLOCK)) for i in range(0, N, BLOCK))
 plain = lambda w: re.sub(r"[^a-z0-9$]", "", w.lower())
 def say(s, word, nth=1): return start[s] + [w for w in WORDS[s]["words"] if plain(w[0]) == word][nth - 1][1] + 0.12
 
@@ -19,10 +21,10 @@ def band(x, lo=None, hi=None, order=2):
 noise = lambda d: R.standard_normal(int(d * SR))
 def edge(x, a=0.004, b=0.02):
     n, m = max(1, int(a * SR)), max(1, int(b * SR)); x = x.copy(); x[:n] *= np.linspace(0, 1, n); x[-m:] *= np.linspace(1, 0, m); return x
-bed, fx = np.zeros((N, 2)), np.zeros((N, 2)); send_bed, send_fx = np.zeros((N, 2)), np.zeros((N, 2))
+fx, send_fx = blank(), blank()
 def put(buf, x, t, gain=1.0, pan=0.0, wet=0.0, send=None):
-    i = int(t * SR); x = x[max(0, -i):]; i = max(0, i); x = x[:max(0, N - i)]; l, r = np.cos((pan + 1) * np.pi / 4), np.sin((pan + 1) * np.pi / 4)
-    st = np.stack([x * l, x * r], 1) * gain * 1.41; buf[i:i + len(x)] += st
+    i = int(t * SR) - OFF; x = x[max(0, -i):]; i = max(0, i); x = x[:max(0, N - i)]; l, r = np.cos((pan + 1) * np.pi / 4), np.sin((pan + 1) * np.pi / 4)
+    st = np.stack([x * l, x * r], 1) * gain * 1.41; st = st.astype(np.float32); buf[i:i + len(x)] += st
     if wet and send is not None: send[i:i + len(x)] += st * wet
 
 # ---- effects
@@ -43,11 +45,13 @@ def bell(d=0.95): t = T(d); trem = 0.5 + 0.5 * signal.square(2 * np.pi * 21 * t,
 def riser(d=1.4): t = np.linspace(0, 1, int(d * SR)); return edge(band(noise(d), 500, 6000) * t ** 3 + 0.35 * np.sin(2 * np.pi * np.cumsum(90 + 260 * t ** 2) / SR) * t ** 2, 0.02, 0.012)
 def FX(x, t, g=0.2, pan=0.0, wet=0.15): put(fx, x, t, g, pan, wet, send_fx)
 
-FX(whoosh(1.1, 200, 1500), 0.0, .16, -.2); FX(paper(.5), .55, .16, -.1); FX(thud(70, .3, .4), 1.2, .14)
-for w in ["name", "goods", "total"]: FX(pen(.48), say("s1", w) - .08, .055, .2)
+CUT = .9; FX(thud(40, .8, .2), 0.0, .3, 0, .3)
+for i in range(16): FX(tick(1500 + 500 * R.random(), .05), .02 + .6 * (i / 15) ** .85, .06 + .03 * i / 15, -.1, .05)
+FX(clank(), .66, .17, 0); FX(whoosh(.9, 200, 1500), CUT - .15, .15, -.2); FX(paper(.6), CUT + .35, .16, -.1); FX(thud(70, .3, .4), CUT + 1.12, .14)
+for w, late in [("name", .05), ("goods", 0), ("goods", .2), ("goods", .4), ("total", .05)]: FX(pen(.26), say("s1", w) + late, .07, .25); FX(tick(1250, .05), say("s1", w) + late + .24, .05, .25)
 bank, ch = say("s1", "bank"), say("s1", "changed"); FX(whoosh(.7), bank - .6, .1)
 for i in range(26): k = i / 25; FX(tick(1500 + 500 * R.random(), .05), bank + (ch + .02 - bank) * (k ** .85), .055 + .03 * k, -.15, .05)
-FX(clank(), ch + .04, .16, -.1); pay = say("s1", "pay")
+FX(clank(), ch + .04, .16, -.1); FX(pen(.36), ch + .06, .06, -.1); pay = say("s1", "pay")
 for i in range(9): FX(coin(.5, .92 + .16 * R.random()), pay + .32 + i * .185, .05, -.2); FX(knock(120, .15), pay + .36 + i * .185, .06, -.2)
 FX(whoosh(.9, 120, 700, .4), say("s1", "thief") - .1, .16); FX(thud(38, 1.1, 0), say("s1", "thief") + .05, .34, 0, .3)
 on, bil, hk = say("s1b", "$3"), say("s1b", "billion"), say("s1b", "hong"); FX(thud(44, .9, .3), stop["s1"] + .02, .3, 0, .3); FX(whoosh(1.0), on - .85, .13, -.3)
@@ -72,21 +76,23 @@ for i in range(4): FX(knock(150, .25), a0 + i * .26 + .16, .15, -.4 + i * .1); F
 FX(whoosh(.9), b0 - .7, .1, .2); FX(clank(), b0 + 1.12, .13)
 FX(mouse(), say("s3", "press") + .42, .14, .1, .02); FX(whoosh(.6), say("s3", "press") + .5, .09, -.2); FX(pen(.4), say("s3", "press") + 1.05, .05, -.2)
 FX(bell(.85), stop["s3"] + .1, .05, .05, .3); FX(bell(.85), stop["s3"] + 1.15, .05, .05, .3)
-use, nev, let = say("s4", "use"), say("s4", "never"), say("s4", "let"); FX(whoosh(.75), use - .15, .1, -.3); FX(pen(.6), use + .35, .055, -.2); FX(whoosh(.75), nev - .1, .1, .3); FX(pen(.4), nev + .37, .07, .2); FX(paper(.55), nev + 1.1, .15, .3); FX(knock(100, .15), nev + 1.7, .1, .3)
+use, nev, let = say("s4", "use"), say("s4", "never"), say("s4", "let"); FX(whoosh(.75), use - .15, .1, -.3); FX(pen(.6), use + .35, .055, -.2); FX(whoosh(.75), nev - .1, .1, .3); FX(pen(.28), nev + .62, .09, .25); FX(pen(.28), nev + .92, .09, .3)
 FX(whoosh(.9), let - .35, .09, -.2); FX(clank(.2), let - .2, .14, -.1); FX(knock(300, .15), let - .12, .1, -.1)
 call = say("s4", "8836") - .3; FX(mouse(), call + .25, .11, .05, .02)
 for d in [.55, .85, 1.15, 1.45]: FX(key(), call + d, .16, .05, .03)
 for d in [1.62, 1.7, 1.79]: FX(key(), call + d, .1, .1, .03)
 FX(mouse(), call + 2.35, .12, 0, .02); FX(thud(60, .4, .4), call + 2.8, .16); dep = say("s4", "deposit"); FX(whoosh(.8), dep - .65, .1)
-for i in range(6): FX(coin(.5, .8 + .06 * i), dep + .15 + i * .12, .03, -.2 + i * .06)
+for i in range(4): FX(tick(1700, .06), dep + .03 + i * .24, .12, -.45 + i * .3); FX(edge(np.sin(2 * np.pi * 120 * T(.4)) * np.exp(-T(.4) * 7), .01), dep + .1 + i * .24, .03, -.45 + i * .3)
+FX(coin(.9, .85), say("s4", "shop"), .09, 0, .3); FX(knock(260, .12), say("s4", "shop"), .06)
 but, whi = say("s5", "but"), say("s5", "white"); FX(whoosh(1.0), but - .1, .1, .1); FX(coin(.9, .55), whi + .02, .045, -.1, .4); FX(riser(1.3), say("s5", "telling") - .1, .06, 0, .3)
 cab = say("s5", "cabla"); FX(thud(48, .7, .5), cab - .04, .26, 0, .3); FX(mouse(), cab + 1.3, .12, .1, .02); FX(whoosh(.6), cab + 1.32, .09, -.2); FX(whoosh(.6), say("s5", "holds") - .05, .09, .2); FX(thud(46, .6, .6), say("s5", "holds") + .42, .26)
 for t in [say("s6", "talk") - .05, say("s6", "into") + .02, say("s6", "into") + .77]: FX(paper(.25), t - .05, .1, -.4); FX(clank(), t + .3, .16, 0); FX(knock(160, .2), t + .3, .12)
-FX(whoosh(.7), say("s6", "because") + .15, .11, -.6); back = say("s6", "verdict") + .1; FX(whoosh(.5), back, .07)
-ev, dec = say("s6", "gathers"), say("s6", "plain")
-for i in range(3): FX(paper(.25), ev - .75 + i * .52, .1, -.5); FX(knock(260, .12), ev - .4 + i * .52, .08, -.4)
-for i in range(9): FX(clank(.2), ev - .55 + i * ((dec + .75 - ev + .55) / 8) + .06, .11 + .012 * i, .05)
-FX(thud(50, .5, .4), dec + .85, .22)
+FX(whoosh(.7), say("s6", "because") + .15, .11, -.6)
+ev, dec = say("s6", "gathers"), say("s6", "decides"); land = [ev - .38 + i * .56 for i in range(3)]
+for q in land: FX(paper(.25), q - .36, .1, -.5); FX(knock(260, .12), q, .08, -.4)
+for i, q in enumerate([land[0] + .04, land[0] + .22, land[1] + .04, land[1] + .22, land[2] + .06, dec + .12]): FX(clank(.2), q + .08, .13 + .014 * i, .05)
+FX(thud(50, .5, .4), dec + .2, .24)
+for i in range(2): FX(knock(210, .15), say("s6", "only") - .08 + i * .12, .08, .4)
 for w, p in [("book", .45), ("call", .5)]: FX(whoosh(.45), say("s6", w) - .48, .06, p); FX(clank(.22), say("s6", w) + .0, .13, p)
 clr = say("s6", "clear"); FX(clank(.25), clr + .2, .15, .4)
 for i in range(9): FX(tick(1900, .05), clr + .34 + .75 * (i / 8) ** .8, .08, .05)
@@ -99,7 +105,9 @@ for i in range(80): FX(knock(130 + 60 * R.random(), .1), flag + (i / 79) * (end 
 one, two = say("s7", "one"), say("s7", "two"); FX(whoosh(.5), one - .3, .1)
 for i in range(2): FX(thud(56, .45, .6), two - .35 + i * .07 + .28, .18, .4)
 FX(clank(), two + .15, .12); fast = say("s7", "faster") - .25; FX(whoosh(1.0, 300, 1800, .9), fast, .07, .1); FX(tick(1500, .08), fast + 3 / 17, .13, -.1); FX(tick(1100, .08), fast + 16 / 17, .15, .2)
-gua = say("s7", "guarantee"); FX(thud(40, 1.0, .4), gua - .15, .3, 0, .35); first, last = say("s7", "random") - .1, say("s7", "times") + .35
+claim = say("s7", "claim") - .05; FX(whoosh(.5, 200, 1200, .8), claim, .08)
+for i in range(3): FX(thud(60, .4, .6), claim + .42 + i * .07, .09, [-.3, 0, .3][i])
+drop = say("s7", "the") + .02; FX(whoosh(.4, 180, 1500, .9), drop - .08, .14); FX(thud(38, 1.1, .6), drop + .3, .42, 0, .35); FX(knock(120, .3), drop + .3, .2, 0, .3); first, last = say("s7", "random") - .1, say("s7", "times") + .35
 for i in range(1500): FX(knock(170 + 320 * R.random(), .05), first + (last - first) * i / 1500 + .01 * R.random(), .012 + .012 * R.random(), -.8 + .7 * R.random(), .08)
 for i in range(6): FX(whoosh(.8, 180, 1200), first - .3 + i * (last - first) / 6, .05, -.7)
 FX(thud(46, .9, .7), say("s7", "never") + .35, .36, .4, .35)
@@ -109,6 +117,15 @@ FX(knock(110, .3), say("s8", "it", 2) - .05, .14); FX(whoosh(1.6, 160, 1300, .8)
 for w in ["demo", "code", "every"]: FX(whoosh(.35, 400, 2600, .85), say("s8", w) - .32, .07); FX(knock(150, .22), say("s8", w) + .1, .15)
 for w, n in [("check", 2), ("before", 1), ("you", 1), ("pay", 1)]: FX(thud(56, .5, .7), say("s8", w, n) + .04, .22 if w != "before" else .3)
 seal = say("s8", "pay") + .62; FX(whoosh(.35, 200, 1800, .92), seal - .3, .13, .3); FX(thud(42, 1.2, .9), seal, .5, .2, .4); FX(knock(110, .3), seal, .25, .2, .3)
+
+def room(target, x, d, cut, gain):
+    """Adds the echo of x to target, block by block."""
+    n = int(d * SR); t = np.arange(n) / SR
+    for c in (0, 1):
+        ir = band(band(np.random.default_rng(50 + c).standard_normal(n) * np.exp(-t * 6.2 / d), 180), None, cut); ir[: int(.012 * SR)] = 0; ir = (gain * ir / np.sqrt((ir ** 2).sum())).astype(np.float32)
+        for a, b in blocks(): y = signal.fftconvolve(x[a:b, c], ir); e = min(N, a + len(y)); target[a:e, c] += y[: e - a]
+room(fx, send_fx, 1.5, 6500, .6); del send_fx
+bed, send_bed = blank(), blank()
 
 # ---- music: 96 beats a minute, four beats to a bar, one chord a bar
 BEAT = 60 / 96; BAR = 4 * BEAT; hz = lambda m: 440 * 2 ** ((m - 69) / 12)
@@ -145,20 +162,26 @@ for b in range(bars):
 for m, g, p in [(29, .3, 0), (41, .22, 0), (57, .13, -.3), (60, .13, .3), (65, .13, -.15), (69, .12, .2), (72, .1, .35), (77, .09, -.35)]: put(bed, sub(m, 4.4) if m < 50 else pluck(m, 4.6, .85), last_hit + .01, g, p, .6, send_bed)
 put(bed, pad([53, 57, 60, 65], TOTAL - last_hit - 1.0, 900), last_hit, .17, 0, .6, send_bed)
 
-def room(x, d, cut):
-    n = int(d * SR); t = np.arange(n) / SR; out = np.zeros_like(x)
-    for c in (0, 1): ir = band(band(np.random.default_rng(50 + c).standard_normal(n) * np.exp(-t * 6.2 / d), 180), None, cut); ir[: int(.012 * SR)] = 0; out[:, c] = signal.fftconvolve(x[:, c], ir / np.sqrt((ir ** 2).sum()))[: len(x)]
-    return out
-bed += .55 * room(send_bed, 2.4, 5200); fx += .6 * room(send_fx, 1.5, 6500)
-voice = np.zeros(N)
+room(bed, send_bed, 2.4, 5200, .55); del send_bed
+
+def run(x, lo=None, hi=None):
+    """The same filter as band(), over a long track in blocks. Gives each block as it is done."""
+    sos = signal.butter(2, [lo, hi] if lo and hi else lo or hi, "band" if lo and hi else "high" if lo else "low", fs=SR, output="sos"); z = np.zeros((len(sos), 2))
+    for a, b in blocks(): y, z = signal.sosfilt(sos, x[a:b], zi=z); yield a, b, y
+voice = np.zeros(N, np.float32)
 for s, *_ in SCENES:
-    x, sr = sf.read(WORK / f"{s}.wav"); x = signal.resample_poly(x if x.ndim == 1 else x.mean(1), SR // sr, 1); i = int(start[s] * SR); voice[i:i + len(x)] += x[: N - i]
-voice = band(voice, 75); voice *= .11 / np.sqrt(np.mean(voice[np.abs(voice) > .012] ** 2))
-# The bed and the effects step back while the voice speaks.
-env = signal.sosfiltfilt(signal.butter(2, 3.2, "low", fs=SR, output="sos"), (np.abs(voice) > .012).astype(float)); env = np.clip(env * 1.5, 0, 1)[:, None]
-mid = np.stack([band(bed[:, c], 900, 4200) for c in (0, 1)], 1); bed = (bed - .45 * env * mid) * (1 - .56 * env); fx = fx * (1 - .3 * env)
-fade = np.minimum(1, (TOTAL - np.arange(N) / SR) / 1.6).clip(0, 1)[:, None] ** 1.4
-LEVEL = dict(bed=.56, fx=1.0); mix = voice[:, None] + (bed * LEVEL["bed"] + fx * LEVEL["fx"]) * fade
-rms = lambda x: 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9); say_on = env[:, 0] > .8; quiet = env[:, 0] < .1
-print(f"voice {rms(voice[say_on]):.1f} dB, bed under it {rms(bed[say_on] * LEVEL['bed']):.1f}, effects under it {rms(fx[say_on]):.1f}, bed alone {rms(bed[quiet] * LEVEL['bed']):.1f}, peak {20 * np.log10(np.abs(mix).max()):.1f}, {TOTAL:.2f} s")
-sf.write(WORK / "film/raw.wav", mix / max(1, np.abs(mix).max() * 1.02), SR, subtype="FLOAT")
+    i = int(start[s] * SR) - OFF; x, sr = sf.read(WORK / f"{s}.wav", dtype="float32"); x = signal.resample_poly(x if x.ndim == 1 else x.mean(1), SR // sr, 1); x = x[max(0, -i):]; i = max(0, i); x = x[: max(0, N - i)]; voice[i:i + len(x)] += x
+for a, b, y in run(voice, 75): voice[a:b] = y
+loud = [voice[a:b][np.abs(voice[a:b]) > .012].astype(float) for a, b in blocks()]; voice *= .11 / np.sqrt(max(1e-9, sum((q ** 2).sum() for q in loud)) / max(1, sum(len(q) for q in loud))); del loud
+# The bed and the effects step back while the voice speaks. The voice is watched a thousand times a second, which is plenty for a curve this slow.
+STEP = SR // 1000; on_air = (np.abs(voice[: N // STEP * STEP]).reshape(-1, STEP) > .012).mean(1); duck = np.clip(1.5 * signal.sosfiltfilt(signal.butter(2, 3.2, "low", fs=1000, output="sos"), on_air), 0, 1)
+envelope = lambda a, b: np.interp((np.arange(a, b) + .5) / STEP - .5, np.arange(len(duck)), duck)
+for c in (0, 1):
+    for a, b, mid in run(bed[:, c], 900, 4200): env = envelope(a, b); bed[a:b, c] = (bed[a:b, c] - .45 * env * mid) * (1 - .56 * env); fx[a:b, c] *= 1 - .3 * env
+LEVEL = dict(bed=.56, fx=1.0); tally = {}; bed *= LEVEL["bed"]; fx *= LEVEL["fx"]; peak = 0
+def count(name, x): s, n = tally.get(name, (0, 0)); tally[name] = s + float((x.astype(float) ** 2).sum()), n + x.size
+for a, b in blocks():
+    env = envelope(a, b); talk, still = env > .8, env < .1; count("voice", voice[a:b][talk]); count("bed under it", bed[a:b][talk]); count("effects under it", fx[a:b][talk]); count("bed alone", bed[a:b][still])
+    fade = np.minimum(1, (TOTAL - (np.arange(a, b) + OFF) / SR) / 1.6).clip(0, 1)[:, None] ** 1.4; bed[a:b] = voice[a:b, None] + (bed[a:b] + fx[a:b]) * fade; peak = max(peak, float(np.abs(bed[a:b]).max()))
+print(", ".join(f"{k} {10 * np.log10(s / max(1, n) + 1e-18):.1f} dB" for k, (s, n) in tally.items()), f"peak {20 * np.log10(peak):.1f}, {N / SR:.2f} s")
+out = WORK / "film" / ("piece.wav" if PIECE else "raw.wav"); bed /= max(1, peak * 1.02); sf.write(out, bed, SR, subtype="FLOAT"); print("wrote", out.name)

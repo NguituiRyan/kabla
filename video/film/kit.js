@@ -9,6 +9,14 @@ import { V, clamp, lerp, rng, renderer, studio } from "./core.js";
 
 export { THREE, RoundedBoxGeometry };
 export const C = { green: 0x12463a, deep: 0x0d352c, red: 0xc4301c, ink: 0x17211d, wall: 0xdfe8e0, brass: 0xdcbc74, gold: 0xe9bd58, wood: 0x6b3d22, stone: 0xe9e4d6 };
+/** Three states of light: cold while the money is in danger, clean while Kabla checks, warm when the money is safe. Each goes into World's options, with its own floor. */
+export const MOOD = {
+  cold: { keyColor: 0xd6e5ff, sky: 0x9dbbe2, back: 0x050d18, room: "cold", soft: 0.05, fog: [9, 26] },
+  clean: { keyColor: 0xfffaf1, sky: 0xe9f3ee, back: 0xa9c1b5, room: "clean", soft: 0.1, fog: [11, 30] },
+  warm: { keyColor: 0xffdcae, sky: 0xffe0bd, back: 0x170d07, room: true, soft: 0.08, fog: [9, 26] },
+};
+export const FLOOR = { cold: 0x10314f, clean: 0x86a697, warm: 0x55331d };
+export const INK = "#0f2b23"; // Labels on a light floor.
 export const PW = 2.1, PH = 2.97; // An A4 sheet. One unit is 10 cm.
 const cache = new Map(), once = (k, make) => { if (!cache.has(k)) cache.set(k, make()); return cache.get(k); };
 export const std = (color, roughness = 0.6, metalness = 0, more = {}) => new THREE.MeshStandardMaterial({ color, roughness, metalness, ...more });
@@ -37,10 +45,10 @@ export function noise(size, seed, layers, contrast = 1) {
   }, false); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
 }
 /** The desk: green leather with a fine grain. */
-export function desk(size = 60, color = 0x10443a, repeat = 1.1) {
+export function desk(size = 60, color = 0x10443a, repeat = 1.1, rough = 0.78) {
   const bump = once("leather", () => { const t = noise(1024, 7, [[260, 1], [120, 0.8], [40, 0.5], [512, 0.35]], 2.1); t.keep = true; return t; }), tint = once("leather-tint", () => { const t = noise(512, 9, [[5, 1], [13, 0.6], [200, 0.25]], 1); t.keep = true; return t; });
   const b = bump.clone(), r = tint.clone(); b.repeat.set(size / repeat / 1.6, size / repeat / 1.6); r.repeat.set(size / 9, size / 9); b.needsUpdate = r.needsUpdate = true;
-  const m = std(color, 0.78, 0, { bumpMap: b, bumpScale: 0.9, roughnessMap: r }); const p = mesh(new THREE.PlaneGeometry(size, size), m); p.rotation.x = -Math.PI / 2; p.castShadow = false; return p;
+  const m = std(color, rough, 0, { bumpMap: b, bumpScale: 0.9, roughnessMap: r }); const p = mesh(new THREE.PlaneGeometry(size, size), m); p.rotation.x = -Math.PI / 2; p.castShadow = false; return p;
 }
 
 /** A sheet lying in the x/z plane, top edge towards -z. bend(u, v) gives [x, y, z] for u, v from 0 to 1. */
@@ -69,6 +77,8 @@ export function pen(points, color, width = 0.012, y = 0.0075) {
   const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
   const m = mesh(g, std(color, 0.5, 0, { side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2 })); m.castShadow = false; m.set = (k) => { m.visible = k > 0; g.setDrawRange(0, Math.floor(clamp(k) * n) * 6); }; m.set(0); return m;
 }
+/** A pen tick: right. */
+export const check = (x, z, s, color, width = s * 0.2) => pen([[x - 0.5 * s, z + 0.04 * s], [x - 0.24 * s, z + 0.36 * s], [x - 0.17 * s, z + 0.4 * s], [x - 0.1 * s, z + 0.3 * s], [x + 0.14 * s, z - 0.16 * s], [x + 0.5 * s, z - 0.62 * s]], color, width);
 export function ring([x0, z0, x1, z1], color, pad = 0.05, width) { const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, rx = (x1 - x0) / 2 + pad, rz = (z1 - z0) / 2 + pad * 0.8, pts = []; for (let i = 0; i <= 26; i++) { const a = -2.5 + (i / 26) * Math.PI * 2.16, k = 1 + 0.05 * Math.sin(i * 0.9) + i * 0.0016, c = Math.cos(a), s = Math.sin(a), e = 0.62; pts.push([cx + rx * k * Math.sign(c) * Math.abs(c) ** e, cz + rz * k * Math.sign(s) * Math.abs(s) ** e]); } return pen(pts, color, width); }
 
 const fonts = {}; export async function loadFonts() { for (const w of [800, 600]) fonts[w] = new Font(await new TTFLoader().loadAsync(`assets/archivo-${w}.ttf`)); }
@@ -83,7 +93,26 @@ export function letters(text, size, material, { depth = size * 0.22, bevel = siz
     }
     x += adv + spacing;
   }
-  g.width = x - spacing; if (align === "center") for (const m of g.glyphs) { m.position.x -= g.width / 2; m.home = m.position.x; } return g;
+  g.width = x - spacing; g.name = text; if (align === "center") for (const m of g.glyphs) { m.position.x -= g.width / 2; m.home = m.position.x; } return g;
+}
+
+/** Things that stand far behind the subject, out of focus, so that no scene ends in an empty floor. list = [[what, x, z, size, turn], ...] */
+export function still(list, light = 1) {
+  const g = new THREE.Group(), m = (geo, mat, x, y, z) => mesh(geo, mat, x, y, z, false), cyl = (a, b, h, mat, x, y, z, open = false) => m(new THREE.CylinderGeometry(a, b, h, 40, 1, open), mat, x, y, z), brass = metal(C.brass, 0.34, 1.3), paperish = std(0xefe8d6, 0.85);
+  const make = {
+    lamp: (o) => { const shade = std(0x1c6a54, 0.35, 0, { side: THREE.DoubleSide }); o.add(cyl(0.42, 0.46, 0.09, brass, 0, 0.045, 0), cyl(0.03, 0.03, 2.0, brass, 0, 1.05, 0), cyl(0.26, 0.62, 0.5, shade, 0, 2.05, 0, true), m(new THREE.SphereGeometry(0.2, 24, 16), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffd08a).multiplyScalar(2.6 * light), fog: false }), 0, 1.92, 0), cyl(0.55, 0.55, 0.02, new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffc87c).multiplyScalar(1.7 * light), fog: false }), 0, 1.81, 0)); },
+    books: (o) => [[0x7c2a1c, 1.5], [0xe4dcc6, 1.32], [0x1f5a49, 1.42], [0xc99a3f, 1.12]].forEach(([c, w], i) => { const b = rbox(w, 0.2, 1.0, 0.03, std(c, 0.7), 0.05 * Math.sin(i * 4), 0.1 + i * 0.205, 0); b.rotation.y = 0.14 * Math.sin(i * 7 + 1); b.castShadow = false; o.add(b); }),
+    mug: (o) => { o.add(cyl(0.34, 0.3, 0.72, std(0xb23420, 0.35), 0, 0.36, 0)); const h = m(new THREE.TorusGeometry(0.2, 0.05, 14, 32), std(0xb23420, 0.35), 0.36, 0.38, 0); o.add(h); },
+    plant: (o) => { o.add(cyl(0.42, 0.3, 0.62, std(0xb8623a, 0.75), 0, 0.31, 0)); const leaf = new THREE.SphereGeometry(1, 16, 10), green = std(0x2f7a4f, 0.55); for (let i = 0; i < 15; i++) { const a = i * 2.4, r = 0.18 + (i % 4) * 0.13, l = m(leaf, green, Math.cos(a) * r, 0.95 + (i % 5) * 0.16, Math.sin(a) * r); l.scale.set(0.13, 0.5, 0.03); l.rotation.set(0.5 * Math.sin(a), -a, 0.75 * Math.cos(a), "YXZ"); o.add(l); } },
+    crates: (o) => [[0, 0, 1], [1.08, 0, 0.92], [0.45, 1, 0.86]].forEach(([x, y, s], i) => { const b = rbox(s, s, s, 0.03, std([0xb98a55, 0xa87747, 0xc79a63][i], 0.85), x, y * 1.0 + s / 2, 0); b.rotation.y = 0.2 - i * 0.17; b.castShadow = false; o.add(b); }),
+    window: (o) => { for (const x of [-1, 1]) for (const y of [0, 1]) o.add(m(new THREE.PlaneGeometry(1.8, 1.8), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xf4fbff).multiplyScalar(1.25 * light), fog: false }), x, 1.6 + y * 2, 0)); },
+  };
+  for (const [what, x, z, size = 1, turn = 0] of list) { const o = new THREE.Group(); o.name = `behind: ${what}`; make[what](o); o.position.set(x, 0, z); o.scale.setScalar(size); o.rotation.y = turn; g.add(o); } return g;
+}
+/** A city at night, far behind: dark towers with lit windows. */
+export function skyline(z = -11, seed = 6, wide = 34) {
+  const r = rng(seed), g = new THREE.Group(), lit = canvas(256, 512, (c) => { c.fillStyle = "#0a1a2b"; c.fillRect(0, 0, 256, 512); for (let y = 0; y < 32; y++) for (let x = 0; x < 12; x++) if (r() < 0.36) { c.fillStyle = r() < 0.7 ? "#ffd79a" : "#bfe0ff"; c.globalAlpha = 0.25 + 0.75 * r(); c.fillRect(10 + x * 20, 8 + y * 16, 11, 8); } });
+  for (let i = 0; i < 26; i++) { const h = 1.6 + 5.6 * r() ** 1.7, w = 0.8 + 1.1 * r(), t = lit.clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(w * 0.42, h * 0.2); t.offset.set(r(), r()); t.needsUpdate = true; const b = mesh(new THREE.BoxGeometry(w, h, w), new THREE.MeshBasicMaterial({ map: t, color: new THREE.Color(1, 1, 1).multiplyScalar(0.85), fog: false }), (i / 25 - 0.5) * wide + r() * 0.6, h / 2, z - r() * 4, false); g.add(b); } return g;
 }
 
 const coinFace = () => once("coin", () => { const t = canvas(512, 512, (g) => { g.fillStyle = "#777"; g.fillRect(0, 0, 512, 512); g.strokeStyle = "#fff"; g.lineWidth = 26; g.beginPath(); g.arc(256, 256, 226, 0, 7); g.stroke(); g.lineWidth = 5; g.strokeStyle = "#bbb"; g.beginPath(); g.arc(256, 256, 186, 0, 7); g.stroke(); g.fillStyle = "#fff"; g.font = "800 300px Archivo"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("$", 256, 272); }, false); t.keep = true; return t; });
