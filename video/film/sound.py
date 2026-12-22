@@ -85,7 +85,7 @@ FX(mouse(), call + 2.35, .12, 0, .02); FX(thud(60, .4, .4), call + 2.8, .16); de
 for i in range(4): FX(tick(1700, .06), dep + .03 + i * .24, .12, -.45 + i * .3); FX(edge(np.sin(2 * np.pi * 120 * T(.4)) * np.exp(-T(.4) * 7), .01), dep + .1 + i * .24, .03, -.45 + i * .3)
 FX(coin(.9, .85), say("s4", "shop"), .09, 0, .3); FX(knock(260, .12), say("s4", "shop"), .06)
 but, whi = say("s5", "but"), say("s5", "white"); FX(whoosh(1.0), but - .1, .1, .1); FX(coin(.9, .55), whi + .02, .045, -.1, .4); FX(riser(1.3), say("s5", "telling") - .1, .06, 0, .3)
-cab = say("s5", "cabla"); FX(thud(48, .7, .5), cab - .04, .26, 0, .3); FX(mouse(), cab + 1.3, .12, .1, .02); FX(whoosh(.6), cab + 1.32, .09, -.2); FX(whoosh(.6), say("s5", "holds") - .05, .09, .2); FX(thud(46, .6, .6), say("s5", "holds") + .42, .26)
+cab = say("s5", "cabla"); FX(thud(48, .7, .5), cab - .04, .26, 0, .3); FX(whoosh(.6), say("s5", "prints") - .35, .09, -.1); FX(whoosh(.6), say("s5", "holds") - .05, .09, .2); FX(thud(46, .6, .6), say("s5", "holds") + .42, .26)
 for t in [say("s6", "talk") - .05, say("s6", "into") + .02, say("s6", "into") + .77]: FX(paper(.25), t - .05, .1, -.4); FX(clank(), t + .3, .16, 0); FX(knock(160, .2), t + .3, .12)
 FX(whoosh(.7), say("s6", "because") + .15, .11, -.6)
 ev, dec = say("s6", "gathers"), say("s6", "decides"); land = [ev - .38 + i * .56 for i in range(3)]

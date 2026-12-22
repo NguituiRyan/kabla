@@ -38,14 +38,15 @@ python video/film/sound.py                     # raw.wav
 | Start | Command | Minutes |
 |---|---|---|
 | 22:00 | `mkdir -p video/work/film/old && mv video/work/film/part-*.mp4 video/work/film/old/; cp video/out/kabla-demo.mp4 video/work/film/old/` | 0 |
-| 22:01 | `SAMPLES=16 sh video/film/all.sh` in the background. It draws in story order and prints the seconds for each frame | 35 to 50 |
+| 22:01 | `node video/film/render.mjs still 22.8 86.8 87.2 91.3 104.2`, and look at the five pictures in `video/work/film`. These shots changed after the last stills | 1 |
+| 22:02 | `SAMPLES=16 sh video/film/all.sh` in the background. It draws in story order and prints the seconds for each frame | 35 to 50 |
 | 22:51 | `python video/film/finish.py` | 4 |
 | 22:55 | Look at a frame every ten seconds: `ffmpeg -v error -y -i video/out/kabla-demo.mp4 -vf fps=0.1,scale=480:-1,tile=4x4 -frames:v 1 video/work/film/check.png`. Play the first five seconds with sound | 3 |
 | 23:00 | Stop everything | |
 
 `all.sh` skips parts that exist, so old parts must be moved away first, and a stopped run goes on where it was. It waits until 1.5 GB of memory is free. If nothing is printed for a minute, close more windows or start it with `NEED=1000`.
 
-**If time runs short.** After the first part (22:01 to 22:05), read the seconds for each frame:
+**If time runs short.** After the first part (22:02 to 22:06), read the seconds for each frame:
 
 | Seconds a frame | Do this |
 |---|---|
@@ -64,6 +65,8 @@ At 22:35 there should be 10 parts. For every part that is missing then, go one s
 ```bash
 gh workflow run film-stills.yml -f times="0.5 8.2 49 97.2"
 ```
+
+Used so far: 2 runs on 22 Dec, 50 pictures, 9 runner-minutes. Limit for this film: 10 runner-hours. Before a run, check that no other film job runs in the account.
 
 Coastlines: Natural Earth, through `world-atlas`. Typeface: Archivo (SIL Open Font License).
 `words.py` needs a speech-to-text file of the narration with the time of each word (`video/work/asr/transcript.json`).
