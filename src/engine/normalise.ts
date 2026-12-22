@@ -101,5 +101,5 @@ export function parseDate(raw: string): Date | null {
   return Number.isNaN(t) ? null : new Date(t);
 }
 
-/** For matching a quote against a text layer: case, spacing and hyphens don't matter (many PDFs lose their hyphens), letters and digits do. */
-export const squash = (s: string) => s.normalize("NFKC").toLowerCase().replace(/[\s\-\u00ad\u2010-\u2015\u2212\u200b-\u200d\ufeff]+/g, "");
+/** For matching a quote against a text layer: case, spacing, hyphens and middle dots don't matter (many PDFs lose their hyphens), letters and digits do. */
+export const squash = (s: string) => s.normalize("NFKC").toLowerCase().replace(/[\s\-\u00ad\u00b7\u2010-\u2015\u2212\u200b-\u200d\ufeff]+/g, "");

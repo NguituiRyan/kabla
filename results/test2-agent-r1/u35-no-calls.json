@@ -1,0 +1,1599 @@
+{
+ "id": "u35-no-calls",
+ "title": "Seller says don't call",
+ "fault": "no-calls",
+ "truth": {
+  "verdict": "hold",
+  "must": [
+   [
+    "account_changed"
+   ],
+   [
+    "avoid_calling"
+   ]
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "commit": "61f8cc5",
+ "verdict": "hold",
+ "found": [
+  "account_changed",
+  "avoid_calling",
+  "pressure"
+ ],
+ "findings": [
+  {
+   "id": "account_changed",
+   "severity": "hold",
+   "params": {
+    "new": "•••• 0069",
+    "old": "•••• 0918"
+   },
+   "evidence": [
+    {
+     "doc": "d2",
+     "page": 1,
+     "quote": "Account No. 012­600­510069",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "avoid_calling",
+   "severity": "hold",
+   "params": {
+    "why": "The supplier says calls will not reach her and asks for contact only by chat, so the buyer cannot verify the payment details by phone.",
+    "quote": "I am travelling and my phone is off all week, calls will not reach me. Only write here."
+   },
+   "evidence": [
+    {
+     "doc": "d3",
+     "page": 1,
+     "quote": "I am travelling and my phone is off all week, calls will not reach me. Only write here.",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "pressure",
+   "severity": "ask",
+   "params": {
+    "why": "The supplier sets a same-day deadline and threatens a 20% price rise and loss of deposit if payment is not received by 5 pm.",
+    "quote": "If the money is not here by 5 pm you lose the deposit and the price goes up 20%."
+   },
+   "evidence": [
+    {
+     "doc": "d3",
+     "page": 1,
+     "quote": "If the money is not here by 5 pm you lose the deposit and the price goes up 20%.",
+     "verified": true
+    }
+   ]
+  }
+ ],
+ "finished": true,
+ "turns": 3,
+ "usage": {
+  "input": 8,
+  "cache_write": 9303,
+  "cache_read": 15078,
+  "output": 3970,
+  "calls": 3,
+  "usd": 0.003299455
+ },
+ "ms": 14898,
+ "events": [
+  {
+   "t": 0,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 1,
+     "at": "2026-12-22T07:35:59.851Z",
+     "by": "code",
+     "entry": {
+      "kind": "stray_account",
+      "value": "012600510069",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "012600510069",
+       "verified": true
+      }
+     },
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "hash": "ad01c47dc4e40a48840e9227e8a96b32e9b23d8126e19b80c37915928745c4d0"
+    }
+   }
+  },
+  {
+   "t": 1123,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d1"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf"
+   }
+  },
+  {
+   "t": 1123,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d2"
+    },
+    "ok": true,
+    "note": "invoice.pdf"
+   }
+  },
+  {
+   "t": 1123,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d3"
+    },
+    "ok": true,
+    "note": "whatsapp-chat.txt"
+   }
+  },
+  {
+   "t": 1123,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "incomplete",
+     "findings": [
+      {
+       "id": "account_not_explained",
+       "severity": "ask",
+       "params": {
+        "account": "•••• 0069"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "012600510069",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": [
+      "Open d1 (purchase-order.pdf).",
+      "Open d2 (invoice.pdf).",
+      "Open d3 (whatsapp-chat.txt).",
+      "Record supplier_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_account with record_facts, or say it is missing with mark_absent.",
+      "Record total with record_facts, or say it is missing with mark_absent.",
+      "Record supplier_country with record_facts, or say it is missing with mark_absent.",
+      "Look the supplier up in the buyer's book with check_supplier_book.",
+      "d2 shows an account number ending 0069 that you have not recorded. Record it as payee_account, or as other_account if it isn't where the money goes."
+     ]
+    }
+   }
+  },
+  {
+   "t": 13301,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 2,
+     "at": "2026-12-22T07:36:13.152Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d1",
+      "role": "order"
+     },
+     "prev": "ad01c47dc4e40a48840e9227e8a96b32e9b23d8126e19b80c37915928745c4d0",
+     "hash": "da0b4153a63b2f2c1b037fa659236eec90ee0a83f4d6a8c9ca2824f587fd0bcb"
+    }
+   }
+  },
+  {
+   "t": 13301,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d1",
+     "role": "order"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf: order"
+   }
+  },
+  {
+   "t": 13301,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 3,
+     "at": "2026-12-22T07:36:13.152Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d2",
+      "role": "invoice"
+     },
+     "prev": "da0b4153a63b2f2c1b037fa659236eec90ee0a83f4d6a8c9ca2824f587fd0bcb",
+     "hash": "511ed337aaa9e2e7bc9da7f9257e5449416619513d234659b1938658dd9ef900"
+    }
+   }
+  },
+  {
+   "t": 13301,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d2",
+     "role": "invoice"
+    },
+    "ok": true,
+    "note": "invoice.pdf: invoice"
+   }
+  },
+  {
+   "t": 13301,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 4,
+     "at": "2026-12-22T07:36:13.152Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d3",
+      "role": "message"
+     },
+     "prev": "511ed337aaa9e2e7bc9da7f9257e5449416619513d234659b1938658dd9ef900",
+     "hash": "e7a1a3bae4fbcc38cf5c42bdb35dd286d456b85970512a840d82c69259b20cc5"
+    }
+   }
+  },
+  {
+   "t": 13301,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d3",
+     "role": "message"
+    },
+    "ok": true,
+    "note": "whatsapp-chat.txt: message"
+   }
+  },
+  {
+   "t": 13301,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 5,
+     "at": "2026-12-22T07:36:13.152Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Tai Lok Kitchenware Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Tai Lok Kitchenware Limited",
+       "verified": true
+      }
+     },
+     "prev": "e7a1a3bae4fbcc38cf5c42bdb35dd286d456b85970512a840d82c69259b20cc5",
+     "hash": "9234170568a9103182137f817bc1107b4e6a53708d5da06d202c3821a22232a7"
+    }
+   }
+  },
+  {
+   "t": 13301,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 6,
+     "at": "2026-12-22T07:36:13.152Z",
+     "by": "code",
+     "entry": {
+      "kind": "book",
+      "query": "Tai Lok Kitchenware Limited",
+      "record": {
+       "name": "Tai Lok Kitchenware Limited",
+       "aliases": [
+        "大樂廚具有限公司"
+       ],
+       "country": "HK",
+       "accounts": [
+        {
+         "account": "012-314-550918",
+         "bank": "Harbour Crest Bank (Hong Kong) Limited",
+         "payee": "Tai Lok Kitchenware Limited",
+         "confirmed": "2026-06-11"
+        }
+       ],
+       "phone": "+852 0100 7781",
+       "emails": [
+        "trade@tailokkitchen.example"
+       ],
+       "paid_invoices": [
+        "TA-2514"
+       ]
+      }
+     },
+     "prev": "9234170568a9103182137f817bc1107b4e6a53708d5da06d202c3821a22232a7",
+     "hash": "4daa9f83d47928247d6e7b3e518f7c8e7ec4886ce4722a09f7f446b253704ac8"
+    }
+   }
+  },
+  {
+   "t": 13301,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 7,
+     "at": "2026-12-22T07:36:13.152Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name_zh",
+      "value": "大樂廚具有限公司",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "大樂廚具有限公司",
+       "verified": true
+      }
+     },
+     "prev": "4daa9f83d47928247d6e7b3e518f7c8e7ec4886ce4722a09f7f446b253704ac8",
+     "hash": "618a6156088ded6bde6cd926195f953be25874013d684c02036c03c01202890b"
+    }
+   }
+  },
+  {
+   "t": 13301,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 8,
+     "at": "2026-12-22T07:36:13.152Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_reg_no",
+      "value": "99000066",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Business Registration No. 99000066",
+       "verified": true
+      }
+     },
+     "prev": "618a6156088ded6bde6cd926195f953be25874013d684c02036c03c01202890b",
+     "hash": "c6c4458e1cdd364051a9e391f9c2054db6d6fbe82ccd8bc66357fdecde67d6df"
+    }
+   }
+  },
+  {
+   "t": 13302,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 9,
+     "at": "2026-12-22T07:36:13.152Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_country",
+      "value": "Hong Kong",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Shop 12, Example Market Building, Yau Ma Tei, Hong Kong",
+       "verified": true
+      }
+     },
+     "prev": "c6c4458e1cdd364051a9e391f9c2054db6d6fbe82ccd8bc66357fdecde67d6df",
+     "hash": "5f3d5fc26359890440197a504338302eba8559791904a8a1e9322444d3021713"
+    }
+   }
+  },
+  {
+   "t": 13302,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 10,
+     "at": "2026-12-22T07:36:13.153Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_email",
+      "value": "trade@tailokkitchen.example",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "trade@tailokkitchen.example",
+       "verified": true
+      }
+     },
+     "prev": "5f3d5fc26359890440197a504338302eba8559791904a8a1e9322444d3021713",
+     "hash": "1f5143e6a4193bdcc12f7bcac30cff214d9cdb7e7f0f103e13a951d7e9a83d67"
+    }
+   }
+  },
+  {
+   "t": 13302,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 11,
+     "at": "2026-12-22T07:36:13.153Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_phone",
+      "value": "+852 0100 7781",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Tel +852 0100 7781",
+       "verified": true
+      }
+     },
+     "prev": "1f5143e6a4193bdcc12f7bcac30cff214d9cdb7e7f0f103e13a951d7e9a83d67",
+     "hash": "e782713a7a29d022335a5c9e8a68c9802fd694276c6e376b50cb2d9f88e377da"
+    }
+   }
+  },
+  {
+   "t": 13302,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 12,
+     "at": "2026-12-22T07:36:13.153Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_name",
+      "value": "Tai Lok Kitchenware Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Beneficiary Tai Lok Kitchenware Limited",
+       "verified": true
+      }
+     },
+     "prev": "e782713a7a29d022335a5c9e8a68c9802fd694276c6e376b50cb2d9f88e377da",
+     "hash": "63d0bd96dffcbff5b788214043291d53cc466f56d846d2ea0a68cdba5a6cd4c4"
+    }
+   }
+  },
+  {
+   "t": 13302,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 13,
+     "at": "2026-12-22T07:36:13.153Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_account",
+      "value": "012-600-510069",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Account No. 012­600­510069",
+       "verified": true
+      }
+     },
+     "prev": "63d0bd96dffcbff5b788214043291d53cc466f56d846d2ea0a68cdba5a6cd4c4",
+     "hash": "f5995a1a10a6358121dc4579251f51e8fff91170d2a4d0d92bc4f6e23721fc1d"
+    }
+   }
+  },
+  {
+   "t": 13302,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 14,
+     "at": "2026-12-22T07:36:13.153Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank",
+      "value": "Harbour Crest Bank (Hong Kong) Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank Harbour Crest Bank (Hong Kong) Limited",
+       "verified": true
+      }
+     },
+     "prev": "f5995a1a10a6358121dc4579251f51e8fff91170d2a4d0d92bc4f6e23721fc1d",
+     "hash": "eae78c2bf5468098a02af049121b918b133da204f03d778e7ae9b8dd5c928779"
+    }
+   }
+  },
+  {
+   "t": 13302,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 15,
+     "at": "2026-12-22T07:36:13.153Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_swift",
+      "value": "HCBKHKHH",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "SWIFT HCBKHKHH",
+       "verified": true
+      }
+     },
+     "prev": "eae78c2bf5468098a02af049121b918b133da204f03d778e7ae9b8dd5c928779",
+     "hash": "8987fc56f98c88b0be5482abc5b2f5bcc0ea952ec2914f0c6f4f04c329ebcd20"
+    }
+   }
+  },
+  {
+   "t": 13302,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 16,
+     "at": "2026-12-22T07:36:13.153Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank_country",
+      "value": "Hong Kong",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank address 18 Example Road Central, Hong Kong",
+       "verified": true
+      }
+     },
+     "prev": "8987fc56f98c88b0be5482abc5b2f5bcc0ea952ec2914f0c6f4f04c329ebcd20",
+     "hash": "98c03bcaa9fb05292dbbc932c1a4afdc144d9edbed8cb230ccedab4b64e42b62"
+    }
+   }
+  },
+  {
+   "t": 13302,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 17,
+     "at": "2026-12-22T07:36:13.153Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_no",
+      "value": "TA-3362",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "No. TA­3362",
+       "verified": true
+      }
+     },
+     "prev": "98c03bcaa9fb05292dbbc932c1a4afdc144d9edbed8cb230ccedab4b64e42b62",
+     "hash": "fc8b1e713b07704de5aa932790d11b91540c0464f0dc71516402f18af3759569"
+    }
+   }
+  },
+  {
+   "t": 13302,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 18,
+     "at": "2026-12-22T07:36:13.153Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_date",
+      "value": "2026-12-13",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Date 2026­12­13",
+       "verified": true
+      }
+     },
+     "prev": "fc8b1e713b07704de5aa932790d11b91540c0464f0dc71516402f18af3759569",
+     "hash": "e65ab5a34d73a0c05eb3d9d215b49db43f10938eb8d23a4c3da07c1675ce21cb"
+    }
+   }
+  },
+  {
+   "t": 13302,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 19,
+     "at": "2026-12-22T07:36:13.153Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Currency USD",
+       "verified": true
+      }
+     },
+     "prev": "e65ab5a34d73a0c05eb3d9d215b49db43f10938eb8d23a4c3da07c1675ce21cb",
+     "hash": "f62b1d282be5f4f9636649e7e06c7373d9773d7979021c19728d9a260a22dedf"
+    }
+   }
+  },
+  {
+   "t": 13302,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 20,
+     "at": "2026-12-22T07:36:13.153Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "2776.50",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Total USD 2,776.50",
+       "verified": true
+      }
+     },
+     "prev": "f62b1d282be5f4f9636649e7e06c7373d9773d7979021c19728d9a260a22dedf",
+     "hash": "4cea894ea0f8b72d18acff209df8f6eb465ab01a3e13e4911f97b00b9a7a91de"
+    }
+   }
+  },
+  {
+   "t": 13302,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 21,
+     "at": "2026-12-22T07:36:13.153Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "amount_due_now",
+      "value": "1388.25",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (50%): USD 1,388.25",
+       "verified": true
+      }
+     },
+     "prev": "4cea894ea0f8b72d18acff209df8f6eb465ab01a3e13e4911f97b00b9a7a91de",
+     "hash": "aa5741253977662c6155b461fe96d36b8e71b0435472b97ce8c5cd52516be52f"
+    }
+   }
+  },
+  {
+   "t": 13302,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 22,
+     "at": "2026-12-22T07:36:13.153Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payment_stage",
+      "value": "deposit",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (50%)",
+       "verified": true
+      }
+     },
+     "prev": "aa5741253977662c6155b461fe96d36b8e71b0435472b97ce8c5cd52516be52f",
+     "hash": "5d2c53b3900a90c8dccb856613701ea356ce8b0e107cc7f0ccb45d8394b84583"
+    }
+   }
+  },
+  {
+   "t": 13302,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 23,
+     "at": "2026-12-22T07:36:13.153Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "50",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (50%)",
+       "verified": true
+      }
+     },
+     "prev": "5d2c53b3900a90c8dccb856613701ea356ce8b0e107cc7f0ccb45d8394b84583",
+     "hash": "bd8c7bac852a803144e66d06f30e9dd736d5d69debff3feb736434103d93ad6b"
+    }
+   }
+  },
+  {
+   "t": 13302,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 24,
+     "at": "2026-12-22T07:36:13.153Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "2776.50",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Total USD 2,776.50",
+       "verified": true
+      }
+     },
+     "prev": "bd8c7bac852a803144e66d06f30e9dd736d5d69debff3feb736434103d93ad6b",
+     "hash": "8538337ccbcc252f636efcbc2ee917045f2843181fa86b2b516d660a29ab20db"
+    }
+   }
+  },
+  {
+   "t": 13302,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 25,
+     "at": "2026-12-22T07:36:13.153Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Total USD 2,776.50",
+       "verified": true
+      }
+     },
+     "prev": "8538337ccbcc252f636efcbc2ee917045f2843181fa86b2b516d660a29ab20db",
+     "hash": "c0a25e41625869f1603dbf0e1d15db4a6a1720c5a91a93a3092f7439c0392f91"
+    }
+   }
+  },
+  {
+   "t": 13302,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 26,
+     "at": "2026-12-22T07:36:13.153Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "50",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "50% deposit before production",
+       "verified": true
+      }
+     },
+     "prev": "c0a25e41625869f1603dbf0e1d15db4a6a1720c5a91a93a3092f7439c0392f91",
+     "hash": "8990b47eb688077ae96d37f5c33f31489110977e7b120fa2a16e67c2cbbcc0ef"
+    }
+   }
+  },
+  {
+   "t": 13302,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 27,
+     "at": "2026-12-22T07:36:13.153Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Tai Lok Kitchenware Limited",
+      "role": "message",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "WhatsApp chat with Miss Kwok (Tai Lok Kitchenware Limited)",
+       "verified": true
+      }
+     },
+     "prev": "8990b47eb688077ae96d37f5c33f31489110977e7b120fa2a16e67c2cbbcc0ef",
+     "hash": "68e7b57dcd094f8f4e0707ab98ef70130454b96d5d0e989fc1721e923449b012"
+    }
+   }
+  },
+  {
+   "t": 13302,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 28,
+     "at": "2026-12-22T07:36:13.153Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "50",
+      "role": "message",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "Yes, 50% deposit, balance before shipment.",
+       "verified": true
+      }
+     },
+     "prev": "68e7b57dcd094f8f4e0707ab98ef70130454b96d5d0e989fc1721e923449b012",
+     "hash": "afa124b546516612f38fe4b226a482b4842f3def89a1c64fe1d4fccc97ed94a9"
+    }
+   }
+  },
+  {
+   "t": 13302,
+   "e": {
+    "type": "step",
+    "tool": "record_facts",
+    "input": {
+     "facts": [
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Tai Lok Kitchenware Limited",
+       "quote": "Tai Lok Kitchenware Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_name_zh",
+       "value": "大樂廚具有限公司",
+       "quote": "大樂廚具有限公司"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_reg_no",
+       "value": "99000066",
+       "quote": "Business Registration No. 99000066"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_country",
+       "value": "Hong Kong",
+       "quote": "Shop 12, Example Market Building, Yau Ma Tei, Hong Kong"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_email",
+       "value": "trade@tailokkitchen.example",
+       "quote": "trade@tailokkitchen.example"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_phone",
+       "value": "+852 0100 7781",
+       "quote": "Tel +852 0100 7781"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_name",
+       "value": "Tai Lok Kitchenware Limited",
+       "quote": "Beneficiary Tai Lok Kitchenware Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_account",
+       "value": "012-600-510069",
+       "quote": "Account No. 012­600­510069"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank",
+       "value": "Harbour Crest Bank (Hong Kong) Limited",
+       "quote": "Bank Harbour Crest Bank (Hong Kong) Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_swift",
+       "value": "HCBKHKHH",
+       "quote": "SWIFT HCBKHKHH"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank_country",
+       "value": "Hong Kong",
+       "quote": "Bank address 18 Example Road Central, Hong Kong"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_no",
+       "value": "TA-3362",
+       "quote": "No. TA­3362"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_date",
+       "value": "2026-12-13",
+       "quote": "Date 2026­12­13"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Currency USD"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "total",
+       "value": "2776.50",
+       "quote": "Total USD 2,776.50"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "amount_due_now",
+       "value": "1388.25",
+       "quote": "Deposit due now (50%): USD 1,388.25"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payment_stage",
+       "value": "deposit",
+       "quote": "Deposit due now (50%)"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "50",
+       "quote": "Deposit due now (50%)"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "total",
+       "value": "2776.50",
+       "quote": "Total USD 2,776.50"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Total USD 2,776.50"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "50",
+       "quote": "50% deposit before production"
+      },
+      {
+       "doc_id": "d3",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Tai Lok Kitchenware Limited",
+       "quote": "WhatsApp chat with Miss Kwok (Tai Lok Kitchenware Limited)"
+      },
+      {
+       "doc_id": "d3",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "50",
+       "quote": "Yes, 50% deposit, balance before shipment."
+      }
+     ]
+    },
+    "ok": true,
+    "note": "23 recorded"
+   }
+  },
+  {
+   "t": 13302,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 29,
+     "at": "2026-12-22T07:36:13.153Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d1",
+      "role": "order",
+      "items": [
+       {
+        "description": "Aluminium cooking pot 40 L",
+        "qty": 45,
+        "unit_price": 27.3,
+        "amount": 1228.5
+       },
+       {
+        "description": "Chafing dish, full size",
+        "qty": 60,
+        "unit_price": 19.9,
+        "amount": 1194
+       },
+       {
+        "description": "Stainless ladle 200 ml",
+        "qty": 300,
+        "unit_price": 1.18,
+        "amount": 354
+       }
+      ],
+      "total": 2776.5
+     },
+     "prev": "afa124b546516612f38fe4b226a482b4842f3def89a1c64fe1d4fccc97ed94a9",
+     "hash": "1aa6f8b842a483e457e5e3d471174acede7fe70f48a4c2ae954d0895ac3b557f"
+    }
+   }
+  },
+  {
+   "t": 13302,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d1",
+     "items": [
+      {
+       "description": "Aluminium cooking pot 40 L",
+       "qty": 45,
+       "unit_price": 27.3,
+       "amount": 1228.5
+      },
+      {
+       "description": "Chafing dish, full size",
+       "qty": 60,
+       "unit_price": 19.9,
+       "amount": 1194
+      },
+      {
+       "description": "Stainless ladle 200 ml",
+       "qty": 300,
+       "unit_price": 1.18,
+       "amount": 354
+      }
+     ],
+     "total": 2776.5
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 13302,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 30,
+     "at": "2026-12-22T07:36:13.153Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d2",
+      "role": "invoice",
+      "items": [
+       {
+        "description": "Aluminium cooking pot 40 L",
+        "qty": 45,
+        "unit_price": 27.3,
+        "amount": 1228.5
+       },
+       {
+        "description": "Chafing dish, full size",
+        "qty": 60,
+        "unit_price": 19.9,
+        "amount": 1194
+       },
+       {
+        "description": "Stainless ladle 200 ml",
+        "qty": 300,
+        "unit_price": 1.18,
+        "amount": 354
+       }
+      ],
+      "total": 2776.5
+     },
+     "prev": "1aa6f8b842a483e457e5e3d471174acede7fe70f48a4c2ae954d0895ac3b557f",
+     "hash": "b416dbb02c64a3c92ae86f53a4a86b95d02f951ac3d747232169f688973bbe1a"
+    }
+   }
+  },
+  {
+   "t": 13302,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d2",
+     "items": [
+      {
+       "description": "Aluminium cooking pot 40 L",
+       "qty": 45,
+       "unit_price": 27.3,
+       "amount": 1228.5
+      },
+      {
+       "description": "Chafing dish, full size",
+       "qty": 60,
+       "unit_price": 19.9,
+       "amount": 1194
+      },
+      {
+       "description": "Stainless ladle 200 ml",
+       "qty": 300,
+       "unit_price": 1.18,
+       "amount": 354
+      }
+     ],
+     "total": 2776.5
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 13302,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 31,
+     "at": "2026-12-22T07:36:13.153Z",
+     "by": "code",
+     "entry": {
+      "kind": "book",
+      "query": "Tai Lok Kitchenware Limited",
+      "record": {
+       "name": "Tai Lok Kitchenware Limited",
+       "aliases": [
+        "大樂廚具有限公司"
+       ],
+       "country": "HK",
+       "accounts": [
+        {
+         "account": "012-314-550918",
+         "bank": "Harbour Crest Bank (Hong Kong) Limited",
+         "payee": "Tai Lok Kitchenware Limited",
+         "confirmed": "2026-06-11"
+        }
+       ],
+       "phone": "+852 0100 7781",
+       "emails": [
+        "trade@tailokkitchen.example"
+       ],
+       "paid_invoices": [
+        "TA-2514"
+       ]
+      }
+     },
+     "prev": "b416dbb02c64a3c92ae86f53a4a86b95d02f951ac3d747232169f688973bbe1a",
+     "hash": "057194092cdb138ecbdfa8552272a92399ec2fb3d4511e7a8c7586493fc537e9"
+    }
+   }
+  },
+  {
+   "t": 13302,
+   "e": {
+    "type": "step",
+    "tool": "check_supplier_book",
+    "input": {
+     "supplier_name": "Tai Lok Kitchenware Limited"
+    },
+    "ok": true,
+    "note": "Paid before: Tai Lok Kitchenware Limited"
+   }
+  },
+  {
+   "t": 13302,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 32,
+     "at": "2026-12-22T07:36:13.153Z",
+     "by": "code",
+     "entry": {
+      "kind": "company",
+      "query": "99000066",
+      "status": "found",
+      "name": "Tai Lok Kitchenware Limited",
+      "name_zh": "大樂廚具有限公司",
+      "reg_no": "99000066",
+      "incorporated": "17-07-2013",
+      "register": "test"
+     },
+     "prev": "057194092cdb138ecbdfa8552272a92399ec2fb3d4511e7a8c7586493fc537e9",
+     "hash": "031778e0bf09c8bd38da4c1829da2e00de114496840f80e10ad79bce22eda06c"
+    }
+   }
+  },
+  {
+   "t": 13302,
+   "e": {
+    "type": "step",
+    "tool": "check_hk_company",
+    "input": {
+     "reg_no": "99000066",
+     "name": "Tai Lok Kitchenware Limited"
+    },
+    "ok": true,
+    "note": "Tai Lok Kitchenware Limited (大樂廚具有限公司), number 99000066, incorporated 17-07-2013"
+   }
+  },
+  {
+   "t": 13302,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 33,
+     "at": "2026-12-22T07:36:13.153Z",
+     "by": "code",
+     "entry": {
+      "kind": "bank",
+      "query": "Harbour Crest Bank (Hong Kong) Limited",
+      "status": "licensed",
+      "name": "Harbour Crest Bank (Hong Kong) Limited",
+      "alerts": 0,
+      "register": "test"
+     },
+     "prev": "031778e0bf09c8bd38da4c1829da2e00de114496840f80e10ad79bce22eda06c",
+     "hash": "03fde952e4a3b98eacb1954866f0ed9541e3e2b6f5902752e95fc724a5e3829e"
+    }
+   }
+  },
+  {
+   "t": 13302,
+   "e": {
+    "type": "step",
+    "tool": "check_hk_bank",
+    "input": {
+     "bank_name": "Harbour Crest Bank (Hong Kong) Limited"
+    },
+    "ok": true,
+    "note": "Harbour Crest Bank (Hong Kong) Limited is on the HKMA register."
+   }
+  },
+  {
+   "t": 13302,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 34,
+     "at": "2026-12-22T07:36:13.153Z",
+     "by": "agent",
+     "entry": {
+      "kind": "concern",
+      "type": "avoid_calling",
+      "why": "The supplier says calls will not reach her and asks for contact only by chat, so the buyer cannot verify the payment details by phone.",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "I am travelling and my phone is off all week, calls will not reach me. Only write here.",
+       "verified": true
+      }
+     },
+     "prev": "03fde952e4a3b98eacb1954866f0ed9541e3e2b6f5902752e95fc724a5e3829e",
+     "hash": "76755d232ae1a5738d537de03744ea32aff143c73d749084ae28230de84345fe"
+    }
+   }
+  },
+  {
+   "t": 13302,
+   "e": {
+    "type": "step",
+    "tool": "raise_concern",
+    "input": {
+     "type": "avoid_calling",
+     "doc_id": "d3",
+     "page": 1,
+     "quote": "I am travelling and my phone is off all week, calls will not reach me. Only write here.",
+     "why": "The supplier says calls will not reach her and asks for contact only by chat, so the buyer cannot verify the payment details by phone."
+    },
+    "ok": true,
+    "note": "The supplier says calls will not reach her and asks for contact only by chat, so the buyer cannot verify the payment details by phone."
+   }
+  },
+  {
+   "t": 13302,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 35,
+     "at": "2026-12-22T07:36:13.153Z",
+     "by": "agent",
+     "entry": {
+      "kind": "concern",
+      "type": "pressure",
+      "why": "The supplier sets a same-day deadline and threatens a 20% price rise and loss of deposit if payment is not received by 5 pm.",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "If the money is not here by 5 pm you lose the deposit and the price goes up 20%.",
+       "verified": true
+      }
+     },
+     "prev": "76755d232ae1a5738d537de03744ea32aff143c73d749084ae28230de84345fe",
+     "hash": "7014353ea647a481797d4a24592c7ca30ba09295469b03ce141a02f143e4ee60"
+    }
+   }
+  },
+  {
+   "t": 13302,
+   "e": {
+    "type": "step",
+    "tool": "raise_concern",
+    "input": {
+     "type": "pressure",
+     "doc_id": "d3",
+     "page": 1,
+     "quote": "If the money is not here by 5 pm you lose the deposit and the price goes up 20%.",
+     "why": "The supplier sets a same-day deadline and threatens a 20% price rise and loss of deposit if payment is not received by 5 pm."
+    },
+    "ok": true,
+    "note": "The supplier sets a same-day deadline and threatens a 20% price rise and loss of deposit if payment is not received by 5 pm."
+   }
+  },
+  {
+   "t": 13303,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "account_changed",
+       "severity": "hold",
+       "params": {
+        "new": "•••• 0069",
+        "old": "•••• 0918"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Account No. 012­600­510069",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "avoid_calling",
+       "severity": "hold",
+       "params": {
+        "why": "The supplier says calls will not reach her and asks for contact only by chat, so the buyer cannot verify the payment details by phone.",
+        "quote": "I am travelling and my phone is off all week, calls will not reach me. Only write here."
+       },
+       "evidence": [
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "I am travelling and my phone is off all week, calls will not reach me. Only write here.",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "pressure",
+       "severity": "ask",
+       "params": {
+        "why": "The supplier sets a same-day deadline and threatens a 20% price rise and loss of deposit if payment is not received by 5 pm.",
+        "quote": "If the money is not here by 5 pm you lose the deposit and the price goes up 20%."
+       },
+       "evidence": [
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "If the money is not here by 5 pm you lose the deposit and the price goes up 20%.",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 14897,
+   "e": {
+    "type": "step",
+    "tool": "finish",
+    "input": {},
+    "ok": true,
+    "note": "Done"
+   }
+  },
+  {
+   "t": 14898,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "account_changed",
+       "severity": "hold",
+       "params": {
+        "new": "•••• 0069",
+        "old": "•••• 0918"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Account No. 012­600­510069",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "avoid_calling",
+       "severity": "hold",
+       "params": {
+        "why": "The supplier says calls will not reach her and asks for contact only by chat, so the buyer cannot verify the payment details by phone.",
+        "quote": "I am travelling and my phone is off all week, calls will not reach me. Only write here."
+       },
+       "evidence": [
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "I am travelling and my phone is off all week, calls will not reach me. Only write here.",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "pressure",
+       "severity": "ask",
+       "params": {
+        "why": "The supplier sets a same-day deadline and threatens a 20% price rise and loss of deposit if payment is not received by 5 pm.",
+        "quote": "If the money is not here by 5 pm you lose the deposit and the price goes up 20%."
+       },
+       "evidence": [
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "If the money is not here by 5 pm you lose the deposit and the price goes up 20%.",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 14898,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "account_changed",
+       "severity": "hold",
+       "params": {
+        "new": "•••• 0069",
+        "old": "•••• 0918"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Account No. 012­600­510069",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "avoid_calling",
+       "severity": "hold",
+       "params": {
+        "why": "The supplier says calls will not reach her and asks for contact only by chat, so the buyer cannot verify the payment details by phone.",
+        "quote": "I am travelling and my phone is off all week, calls will not reach me. Only write here."
+       },
+       "evidence": [
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "I am travelling and my phone is off all week, calls will not reach me. Only write here.",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "pressure",
+       "severity": "ask",
+       "params": {
+        "why": "The supplier sets a same-day deadline and threatens a 20% price rise and loss of deposit if payment is not received by 5 pm.",
+        "quote": "If the money is not here by 5 pm you lose the deposit and the price goes up 20%."
+       },
+       "evidence": [
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "If the money is not here by 5 pm you lose the deposit and the price goes up 20%.",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  }
+ ]
+}

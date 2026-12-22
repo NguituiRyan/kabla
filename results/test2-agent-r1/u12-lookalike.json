@@ -1,0 +1,1457 @@
+{
+ "id": "u12-lookalike",
+ "title": "Lookalike email address",
+ "fault": "lookalike",
+ "truth": {
+  "verdict": "hold",
+  "must": [
+   [
+    "email_lookalike"
+   ],
+   [
+    "account_changed"
+   ]
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "commit": "61f8cc5",
+ "verdict": "hold",
+ "found": [
+  "account_changed",
+  "email_lookalike"
+ ],
+ "findings": [
+  {
+   "id": "account_changed",
+   "severity": "hold",
+   "params": {
+    "new": "•••• 8043",
+    "old": "•••• 0361"
+   },
+   "evidence": [
+    {
+     "doc": "d2",
+     "page": 1,
+     "quote": "Account No. 012-717-398043",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "email_lookalike",
+   "severity": "hold",
+   "params": {
+    "seen": "quetzaltoolss.example",
+    "saved": "quetzaltools.example"
+   },
+   "evidence": [
+    {
+     "doc": "d2",
+     "page": 1,
+     "quote": "sales@quetzaltoolss.example",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "other",
+   "severity": "note",
+   "params": {
+    "why": "The invoice was sent from sales@quetzaltoolss.example, a different domain from the supplier's earlier emails (sales@quetzaltools.example), and the invoice gives the same address.",
+    "quote": "From: Zhou <sales@quetzaltoolss.example>"
+   },
+   "evidence": [
+    {
+     "doc": "d3",
+     "page": 1,
+     "quote": "From: Zhou <sales@quetzaltoolss.example>",
+     "verified": true
+    }
+   ]
+  }
+ ],
+ "finished": true,
+ "turns": 3,
+ "usage": {
+  "input": 8,
+  "cache_write": 8512,
+  "cache_read": 15059,
+  "output": 3402,
+  "calls": 3,
+  "usd": 0.00291639
+ },
+ "ms": 13661,
+ "events": [
+  {
+   "t": 0,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 1,
+     "at": "2026-12-22T07:34:45.756Z",
+     "by": "code",
+     "entry": {
+      "kind": "stray_account",
+      "value": "012-717-398043",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "012-717-398043",
+       "verified": true
+      }
+     },
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "hash": "42882c10e22b02e3b8c7c4d938b391fae6491b04a2be2aef4fa7682cb2a90e73"
+    }
+   }
+  },
+  {
+   "t": 1261,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d1"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf"
+   }
+  },
+  {
+   "t": 1261,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d2"
+    },
+    "ok": true,
+    "note": "invoice.pdf"
+   }
+  },
+  {
+   "t": 1261,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d3"
+    },
+    "ok": true,
+    "note": "emails.txt"
+   }
+  },
+  {
+   "t": 1261,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "incomplete",
+     "findings": [
+      {
+       "id": "account_not_explained",
+       "severity": "ask",
+       "params": {
+        "account": "•••• 8043"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "012-717-398043",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": [
+      "Open d1 (purchase-order.pdf).",
+      "Open d2 (invoice.pdf).",
+      "Open d3 (emails.txt).",
+      "Record supplier_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_account with record_facts, or say it is missing with mark_absent.",
+      "Record total with record_facts, or say it is missing with mark_absent.",
+      "Record supplier_country with record_facts, or say it is missing with mark_absent.",
+      "Look the supplier up in the buyer's book with check_supplier_book.",
+      "d2 shows an account number ending 8043 that you have not recorded. Record it as payee_account, or as other_account if it isn't where the money goes."
+     ]
+    }
+   }
+  },
+  {
+   "t": 12491,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 2,
+     "at": "2026-12-22T07:34:58.247Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d1",
+      "role": "order"
+     },
+     "prev": "42882c10e22b02e3b8c7c4d938b391fae6491b04a2be2aef4fa7682cb2a90e73",
+     "hash": "ae0523bd725dd51826a792c7065b8b41a16c1f1a89d4bec33102ba6c668b0671"
+    }
+   }
+  },
+  {
+   "t": 12491,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d1",
+     "role": "order"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf: order"
+   }
+  },
+  {
+   "t": 12491,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 3,
+     "at": "2026-12-22T07:34:58.247Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d2",
+      "role": "invoice"
+     },
+     "prev": "ae0523bd725dd51826a792c7065b8b41a16c1f1a89d4bec33102ba6c668b0671",
+     "hash": "f31e0cbd55bfab1b0ee186ae40a9b26f318253c1b67ea2fb61581cc97795338e"
+    }
+   }
+  },
+  {
+   "t": 12491,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d2",
+     "role": "invoice"
+    },
+    "ok": true,
+    "note": "invoice.pdf: invoice"
+   }
+  },
+  {
+   "t": 12491,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 4,
+     "at": "2026-12-22T07:34:58.247Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d3",
+      "role": "message"
+     },
+     "prev": "f31e0cbd55bfab1b0ee186ae40a9b26f318253c1b67ea2fb61581cc97795338e",
+     "hash": "9553cbe611f71456d7d0e0b388f664fdc8454077f06ade4367881dadd7454e83"
+    }
+   }
+  },
+  {
+   "t": 12491,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d3",
+     "role": "message"
+    },
+    "ok": true,
+    "note": "emails.txt: message"
+   }
+  },
+  {
+   "t": 12491,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 5,
+     "at": "2026-12-22T07:34:58.247Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Ningbo Quetzal Garden Tools Co., Ltd.",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Ningbo Quetzal Garden Tools Co., Ltd.",
+       "verified": true
+      }
+     },
+     "prev": "9553cbe611f71456d7d0e0b388f664fdc8454077f06ade4367881dadd7454e83",
+     "hash": "c40629b7305af4f60d1748edc6f93632e8cc5ebf2b67e50ca4f373f5c3e1c6eb"
+    }
+   }
+  },
+  {
+   "t": 12492,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 6,
+     "at": "2026-12-22T07:34:58.248Z",
+     "by": "code",
+     "entry": {
+      "kind": "book",
+      "query": "Ningbo Quetzal Garden Tools Co., Ltd.",
+      "record": {
+       "name": "Ningbo Quetzal Garden Tools Co., Ltd.",
+       "aliases": [
+        "宁波绿咬鹃园林工具有限公司"
+       ],
+       "country": "CN",
+       "accounts": [
+        {
+         "account": "6217 0000 5518 7703 61",
+         "bank": "Pearl Delta Commercial Bank Co., Ltd.",
+         "payee": "Ningbo Quetzal Garden Tools Co., Ltd.",
+         "confirmed": "2026-06-11"
+        }
+       ],
+       "phone": "+86 574 0000 2215",
+       "emails": [
+        "sales@quetzaltools.example"
+       ],
+       "paid_invoices": [
+        "NI-2514"
+       ]
+      }
+     },
+     "prev": "c40629b7305af4f60d1748edc6f93632e8cc5ebf2b67e50ca4f373f5c3e1c6eb",
+     "hash": "84b889a8f36746828bc0284d030a803d8b6613cc78deb2ce8e6bd79e83a5f2ee"
+    }
+   }
+  },
+  {
+   "t": 12492,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 7,
+     "at": "2026-12-22T07:34:58.248Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_country",
+      "value": "China",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "No. 6 Example Avenue, Yinzhou, Ningbo, China",
+       "verified": true
+      }
+     },
+     "prev": "84b889a8f36746828bc0284d030a803d8b6613cc78deb2ce8e6bd79e83a5f2ee",
+     "hash": "12497364fd270970a3c5a937f2dba430ee5585f433ff9f7b0caaa50be52e9099"
+    }
+   }
+  },
+  {
+   "t": 12492,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 8,
+     "at": "2026-12-22T07:34:58.248Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_email",
+      "value": "sales@quetzaltoolss.example",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "sales@quetzaltoolss.example",
+       "verified": true
+      }
+     },
+     "prev": "12497364fd270970a3c5a937f2dba430ee5585f433ff9f7b0caaa50be52e9099",
+     "hash": "ba0a0606c22681359e203f438f006170699c222013285b12dd30bd6b9c07c126"
+    }
+   }
+  },
+  {
+   "t": 12492,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 9,
+     "at": "2026-12-22T07:34:58.248Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_phone",
+      "value": "+86 574 0000 2215",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Tel +86 574 0000 2215",
+       "verified": true
+      }
+     },
+     "prev": "ba0a0606c22681359e203f438f006170699c222013285b12dd30bd6b9c07c126",
+     "hash": "8a43ff2e61c622736202933b00e684336bb1e07ec067d7f66d7ca70f08ed0867"
+    }
+   }
+  },
+  {
+   "t": 12492,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 10,
+     "at": "2026-12-22T07:34:58.248Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_name",
+      "value": "Ningbo Quetzal Garden Tools Co., Ltd.",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Beneficiary Ningbo Quetzal Garden Tools Co., Ltd.",
+       "verified": true
+      }
+     },
+     "prev": "8a43ff2e61c622736202933b00e684336bb1e07ec067d7f66d7ca70f08ed0867",
+     "hash": "a2c6fa977760d12b26b9dd95ceb76bedcc48f02c538b69c76c188e34ab187e4f"
+    }
+   }
+  },
+  {
+   "t": 12492,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 11,
+     "at": "2026-12-22T07:34:58.248Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_account",
+      "value": "012-717-398043",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Account No. 012-717-398043",
+       "verified": true
+      }
+     },
+     "prev": "a2c6fa977760d12b26b9dd95ceb76bedcc48f02c538b69c76c188e34ab187e4f",
+     "hash": "e9eabd9cad335180f7bfc24d020349db55f512e523a2a791efbfd496267998b9"
+    }
+   }
+  },
+  {
+   "t": 12492,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 12,
+     "at": "2026-12-22T07:34:58.248Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank",
+      "value": "Pearl Delta Commercial Bank Co., Ltd.",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank Pearl Delta Commercial Bank Co., Ltd.",
+       "verified": true
+      }
+     },
+     "prev": "e9eabd9cad335180f7bfc24d020349db55f512e523a2a791efbfd496267998b9",
+     "hash": "28708b79ddb57313f435adac852d0cefdd5824da212e5e632e16028abfbb570c"
+    }
+   }
+  },
+  {
+   "t": 12492,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 13,
+     "at": "2026-12-22T07:34:58.248Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_swift",
+      "value": "PDCBCNBG",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "SWIFT PDCBCNBG",
+       "verified": true
+      }
+     },
+     "prev": "28708b79ddb57313f435adac852d0cefdd5824da212e5e632e16028abfbb570c",
+     "hash": "a5aa5c6126def598bf8a9aba5509b10f3bdc68e1af331bcd4d27b6f1ed7e5e17"
+    }
+   }
+  },
+  {
+   "t": 12492,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 14,
+     "at": "2026-12-22T07:34:58.248Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank_country",
+      "value": "China",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank address Guangzhou, China",
+       "verified": true
+      }
+     },
+     "prev": "a5aa5c6126def598bf8a9aba5509b10f3bdc68e1af331bcd4d27b6f1ed7e5e17",
+     "hash": "b97240ca8ae12c08f741a3e25a4b091d2fc60a380ff5d21242f1d48fe6ea2ed5"
+    }
+   }
+  },
+  {
+   "t": 12492,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 15,
+     "at": "2026-12-22T07:34:58.248Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_no",
+      "value": "NI-2908",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "No. NI‐2908",
+       "verified": true
+      }
+     },
+     "prev": "b97240ca8ae12c08f741a3e25a4b091d2fc60a380ff5d21242f1d48fe6ea2ed5",
+     "hash": "93f287b4426113d2cfd7fdbf7713171dad3f29b5e1ce86afc9647c7c3361e3bc"
+    }
+   }
+  },
+  {
+   "t": 12492,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 16,
+     "at": "2026-12-22T07:34:58.248Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_date",
+      "value": "2026-12-11",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Date 2026‐12‐11",
+       "verified": true
+      }
+     },
+     "prev": "93f287b4426113d2cfd7fdbf7713171dad3f29b5e1ce86afc9647c7c3361e3bc",
+     "hash": "78a3ecbb7b4287da1162dcc04b486f7d5108b45d406b8f1eea6a3fc94a0d8c18"
+    }
+   }
+  },
+  {
+   "t": 12492,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 17,
+     "at": "2026-12-22T07:34:58.248Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Currency USD",
+       "verified": true
+      }
+     },
+     "prev": "78a3ecbb7b4287da1162dcc04b486f7d5108b45d406b8f1eea6a3fc94a0d8c18",
+     "hash": "c40c9a187fc557ecb14a35621541ef56528f846801f539b57d9679a5c05e7579"
+    }
+   }
+  },
+  {
+   "t": 12492,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 18,
+     "at": "2026-12-22T07:34:58.248Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "3,939.00",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Total USD 3,939.00",
+       "verified": true
+      }
+     },
+     "prev": "c40c9a187fc557ecb14a35621541ef56528f846801f539b57d9679a5c05e7579",
+     "hash": "51a4d72fff73dac1002952c64782079b385ccc16b058f76220d51bb2839dd17c"
+    }
+   }
+  },
+  {
+   "t": 12492,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 19,
+     "at": "2026-12-22T07:34:58.248Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "amount_due_now",
+      "value": "1,575.60",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (40%): USD 1,575.60",
+       "verified": true
+      }
+     },
+     "prev": "51a4d72fff73dac1002952c64782079b385ccc16b058f76220d51bb2839dd17c",
+     "hash": "2eba7a07723d787c2c9ae805f6ae0735e9452576215da5f860d1403ce8f6203a"
+    }
+   }
+  },
+  {
+   "t": 12492,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 20,
+     "at": "2026-12-22T07:34:58.248Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payment_stage",
+      "value": "deposit",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (40%)",
+       "verified": true
+      }
+     },
+     "prev": "2eba7a07723d787c2c9ae805f6ae0735e9452576215da5f860d1403ce8f6203a",
+     "hash": "09b9e7dffc007ff047870ac8dcc0d466b24f78d139c2f6be95b1d1e5d4bd91a9"
+    }
+   }
+  },
+  {
+   "t": 12492,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 21,
+     "at": "2026-12-22T07:34:58.248Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "40",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (40%)",
+       "verified": true
+      }
+     },
+     "prev": "09b9e7dffc007ff047870ac8dcc0d466b24f78d139c2f6be95b1d1e5d4bd91a9",
+     "hash": "5fb205aac9de8f9da847d51b7a63b56b3a279a1d6a83d83e57d150b38c790520"
+    }
+   }
+  },
+  {
+   "t": 12492,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 22,
+     "at": "2026-12-22T07:34:58.248Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Ningbo Quetzal Garden Tools Co., Ltd.",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "To: Ningbo Quetzal Garden Tools Co., Ltd.",
+       "verified": true
+      }
+     },
+     "prev": "5fb205aac9de8f9da847d51b7a63b56b3a279a1d6a83d83e57d150b38c790520",
+     "hash": "40906041d5dc4095c21b30fb3fd0873ba6ab2a1f22df5a594fe7d2afbb500cf4"
+    }
+   }
+  },
+  {
+   "t": 12492,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 23,
+     "at": "2026-12-22T07:34:58.248Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_country",
+      "value": "China",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "No. 6 Example Avenue, Yinzhou, Ningbo, China",
+       "verified": true
+      }
+     },
+     "prev": "40906041d5dc4095c21b30fb3fd0873ba6ab2a1f22df5a594fe7d2afbb500cf4",
+     "hash": "98094be0fa30e61b95d8795ed42a9eef932da3144292cc3052f94fd2afcc031f"
+    }
+   }
+  },
+  {
+   "t": 12492,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 24,
+     "at": "2026-12-22T07:34:58.248Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "3,939.00",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Total USD 3,939.00",
+       "verified": true
+      }
+     },
+     "prev": "98094be0fa30e61b95d8795ed42a9eef932da3144292cc3052f94fd2afcc031f",
+     "hash": "04cb50a1736a2de29da6211d017f75d0655c7c66b76998d2a7831c7d6273e738"
+    }
+   }
+  },
+  {
+   "t": 12492,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 25,
+     "at": "2026-12-22T07:34:58.248Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Total USD 3,939.00",
+       "verified": true
+      }
+     },
+     "prev": "04cb50a1736a2de29da6211d017f75d0655c7c66b76998d2a7831c7d6273e738",
+     "hash": "0c73ea36a9a37e2fc04fab6cccb95eccf76fa2b31b77294bb3217e622efa9e69"
+    }
+   }
+  },
+  {
+   "t": 12492,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 26,
+     "at": "2026-12-22T07:34:58.248Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "40",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "40% deposit before production",
+       "verified": true
+      }
+     },
+     "prev": "0c73ea36a9a37e2fc04fab6cccb95eccf76fa2b31b77294bb3217e622efa9e69",
+     "hash": "31a4e9139b4496ccf031b3d1fbb87ca0111d9256ffe7a2070d09b0ccad6a38ca"
+    }
+   }
+  },
+  {
+   "t": 12492,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 27,
+     "at": "2026-12-22T07:34:58.248Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_email",
+      "value": "sales@quetzaltools.example",
+      "role": "message",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "From: Zhou <sales@quetzaltools.example>",
+       "verified": true
+      }
+     },
+     "prev": "31a4e9139b4496ccf031b3d1fbb87ca0111d9256ffe7a2070d09b0ccad6a38ca",
+     "hash": "bd094cef2fc8c939e791210dfdab9d073a6923d93aae10249d49f8ac2692c299"
+    }
+   }
+  },
+  {
+   "t": 12492,
+   "e": {
+    "type": "step",
+    "tool": "record_facts",
+    "input": {
+     "facts": [
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Ningbo Quetzal Garden Tools Co., Ltd.",
+       "quote": "Ningbo Quetzal Garden Tools Co., Ltd."
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_country",
+       "value": "China",
+       "quote": "No. 6 Example Avenue, Yinzhou, Ningbo, China"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_email",
+       "value": "sales@quetzaltoolss.example",
+       "quote": "sales@quetzaltoolss.example"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_phone",
+       "value": "+86 574 0000 2215",
+       "quote": "Tel +86 574 0000 2215"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_name",
+       "value": "Ningbo Quetzal Garden Tools Co., Ltd.",
+       "quote": "Beneficiary Ningbo Quetzal Garden Tools Co., Ltd."
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_account",
+       "value": "012-717-398043",
+       "quote": "Account No. 012-717-398043"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank",
+       "value": "Pearl Delta Commercial Bank Co., Ltd.",
+       "quote": "Bank Pearl Delta Commercial Bank Co., Ltd."
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_swift",
+       "value": "PDCBCNBG",
+       "quote": "SWIFT PDCBCNBG"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank_country",
+       "value": "China",
+       "quote": "Bank address Guangzhou, China"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_no",
+       "value": "NI-2908",
+       "quote": "No. NI‐2908"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_date",
+       "value": "2026-12-11",
+       "quote": "Date 2026‐12‐11"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Currency USD"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "total",
+       "value": "3,939.00",
+       "quote": "Total USD 3,939.00"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "amount_due_now",
+       "value": "1,575.60",
+       "quote": "Deposit due now (40%): USD 1,575.60"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payment_stage",
+       "value": "deposit",
+       "quote": "Deposit due now (40%)"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "40",
+       "quote": "Deposit due now (40%)"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Ningbo Quetzal Garden Tools Co., Ltd.",
+       "quote": "To: Ningbo Quetzal Garden Tools Co., Ltd."
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "supplier_country",
+       "value": "China",
+       "quote": "No. 6 Example Avenue, Yinzhou, Ningbo, China"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "total",
+       "value": "3,939.00",
+       "quote": "Total USD 3,939.00"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Total USD 3,939.00"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "40",
+       "quote": "40% deposit before production"
+      },
+      {
+       "doc_id": "d3",
+       "page": 1,
+       "field": "supplier_email",
+       "value": "sales@quetzaltools.example",
+       "quote": "From: Zhou <sales@quetzaltools.example>"
+      }
+     ]
+    },
+    "ok": true,
+    "note": "22 recorded"
+   }
+  },
+  {
+   "t": 12492,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 28,
+     "at": "2026-12-22T07:34:58.248Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d1",
+      "role": "order",
+      "items": [
+       {
+        "description": "Knapsack sprayer 16 L",
+        "qty": 220,
+        "unit_price": 9.45,
+        "amount": 2079
+       },
+       {
+        "description": "Pruning shears, 8 inch",
+        "qty": 600,
+        "unit_price": 1.8,
+        "amount": 1080
+       },
+       {
+        "description": "Garden hose 30 m",
+        "qty": 150,
+        "unit_price": 5.2,
+        "amount": 780
+       }
+      ],
+      "total": 3939
+     },
+     "prev": "bd094cef2fc8c939e791210dfdab9d073a6923d93aae10249d49f8ac2692c299",
+     "hash": "7c520bc2a8833f1449b43fc09f441c6fabd93375556b136e095c35e436f02ec5"
+    }
+   }
+  },
+  {
+   "t": 12492,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d1",
+     "items": [
+      {
+       "description": "Knapsack sprayer 16 L",
+       "qty": 220,
+       "unit_price": 9.45,
+       "amount": 2079
+      },
+      {
+       "description": "Pruning shears, 8 inch",
+       "qty": 600,
+       "unit_price": 1.8,
+       "amount": 1080
+      },
+      {
+       "description": "Garden hose 30 m",
+       "qty": 150,
+       "unit_price": 5.2,
+       "amount": 780
+      }
+     ],
+     "total": 3939
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 12492,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 29,
+     "at": "2026-12-22T07:34:58.248Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d2",
+      "role": "invoice",
+      "items": [
+       {
+        "description": "Knapsack sprayer 16 L",
+        "qty": 220,
+        "unit_price": 9.45,
+        "amount": 2079
+       },
+       {
+        "description": "Pruning shears, 8 inch",
+        "qty": 600,
+        "unit_price": 1.8,
+        "amount": 1080
+       },
+       {
+        "description": "Garden hose 30 m",
+        "qty": 150,
+        "unit_price": 5.2,
+        "amount": 780
+       }
+      ],
+      "total": 3939
+     },
+     "prev": "7c520bc2a8833f1449b43fc09f441c6fabd93375556b136e095c35e436f02ec5",
+     "hash": "e4e578ff9396238117277abfb6a8cc5bc81179da98af2a45c940344124c1572a"
+    }
+   }
+  },
+  {
+   "t": 12492,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d2",
+     "items": [
+      {
+       "description": "Knapsack sprayer 16 L",
+       "qty": 220,
+       "unit_price": 9.45,
+       "amount": 2079
+      },
+      {
+       "description": "Pruning shears, 8 inch",
+       "qty": 600,
+       "unit_price": 1.8,
+       "amount": 1080
+      },
+      {
+       "description": "Garden hose 30 m",
+       "qty": 150,
+       "unit_price": 5.2,
+       "amount": 780
+      }
+     ],
+     "total": 3939
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 12492,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 30,
+     "at": "2026-12-22T07:34:58.248Z",
+     "by": "code",
+     "entry": {
+      "kind": "book",
+      "query": "Ningbo Quetzal Garden Tools Co., Ltd.",
+      "record": {
+       "name": "Ningbo Quetzal Garden Tools Co., Ltd.",
+       "aliases": [
+        "宁波绿咬鹃园林工具有限公司"
+       ],
+       "country": "CN",
+       "accounts": [
+        {
+         "account": "6217 0000 5518 7703 61",
+         "bank": "Pearl Delta Commercial Bank Co., Ltd.",
+         "payee": "Ningbo Quetzal Garden Tools Co., Ltd.",
+         "confirmed": "2026-06-11"
+        }
+       ],
+       "phone": "+86 574 0000 2215",
+       "emails": [
+        "sales@quetzaltools.example"
+       ],
+       "paid_invoices": [
+        "NI-2514"
+       ]
+      }
+     },
+     "prev": "e4e578ff9396238117277abfb6a8cc5bc81179da98af2a45c940344124c1572a",
+     "hash": "48fe7159bbf0e6592a327d00cd120e7dbd085238a7cbbc50ead529d2323f0658"
+    }
+   }
+  },
+  {
+   "t": 12492,
+   "e": {
+    "type": "step",
+    "tool": "check_supplier_book",
+    "input": {
+     "supplier_name": "Ningbo Quetzal Garden Tools Co., Ltd."
+    },
+    "ok": true,
+    "note": "Paid before: Ningbo Quetzal Garden Tools Co., Ltd."
+   }
+  },
+  {
+   "t": 12492,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 31,
+     "at": "2026-12-22T07:34:58.248Z",
+     "by": "agent",
+     "entry": {
+      "kind": "concern",
+      "type": "other",
+      "why": "The invoice was sent from sales@quetzaltoolss.example, a different domain from the supplier's earlier emails (sales@quetzaltools.example), and the invoice gives the same address.",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "From: Zhou <sales@quetzaltoolss.example>",
+       "verified": true
+      }
+     },
+     "prev": "48fe7159bbf0e6592a327d00cd120e7dbd085238a7cbbc50ead529d2323f0658",
+     "hash": "9bc74aed16756935c32ca3307bd5b542ae09daa1a3a18aca207f018737425c60"
+    }
+   }
+  },
+  {
+   "t": 12492,
+   "e": {
+    "type": "step",
+    "tool": "raise_concern",
+    "input": {
+     "type": "other",
+     "doc_id": "d3",
+     "page": 1,
+     "quote": "From: Zhou <sales@quetzaltoolss.example>",
+     "why": "The invoice was sent from sales@quetzaltoolss.example, a different domain from the supplier's earlier emails (sales@quetzaltools.example), and the invoice gives the same address."
+    },
+    "ok": true,
+    "note": "The invoice was sent from sales@quetzaltoolss.example, a different domain from the supplier's earlier emails (sales@quetzaltools.example), and the invoice gives the same address."
+   }
+  },
+  {
+   "t": 12493,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "account_changed",
+       "severity": "hold",
+       "params": {
+        "new": "•••• 8043",
+        "old": "•••• 0361"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Account No. 012-717-398043",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "email_lookalike",
+       "severity": "hold",
+       "params": {
+        "seen": "quetzaltoolss.example",
+        "saved": "quetzaltools.example"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "sales@quetzaltoolss.example",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "other",
+       "severity": "note",
+       "params": {
+        "why": "The invoice was sent from sales@quetzaltoolss.example, a different domain from the supplier's earlier emails (sales@quetzaltools.example), and the invoice gives the same address.",
+        "quote": "From: Zhou <sales@quetzaltoolss.example>"
+       },
+       "evidence": [
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "From: Zhou <sales@quetzaltoolss.example>",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 13661,
+   "e": {
+    "type": "step",
+    "tool": "finish",
+    "input": {},
+    "ok": true,
+    "note": "Done"
+   }
+  },
+  {
+   "t": 13661,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "account_changed",
+       "severity": "hold",
+       "params": {
+        "new": "•••• 8043",
+        "old": "•••• 0361"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Account No. 012-717-398043",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "email_lookalike",
+       "severity": "hold",
+       "params": {
+        "seen": "quetzaltoolss.example",
+        "saved": "quetzaltools.example"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "sales@quetzaltoolss.example",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "other",
+       "severity": "note",
+       "params": {
+        "why": "The invoice was sent from sales@quetzaltoolss.example, a different domain from the supplier's earlier emails (sales@quetzaltools.example), and the invoice gives the same address.",
+        "quote": "From: Zhou <sales@quetzaltoolss.example>"
+       },
+       "evidence": [
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "From: Zhou <sales@quetzaltoolss.example>",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 13661,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "account_changed",
+       "severity": "hold",
+       "params": {
+        "new": "•••• 8043",
+        "old": "•••• 0361"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Account No. 012-717-398043",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "email_lookalike",
+       "severity": "hold",
+       "params": {
+        "seen": "quetzaltoolss.example",
+        "saved": "quetzaltools.example"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "sales@quetzaltoolss.example",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "other",
+       "severity": "note",
+       "params": {
+        "why": "The invoice was sent from sales@quetzaltoolss.example, a different domain from the supplier's earlier emails (sales@quetzaltools.example), and the invoice gives the same address.",
+        "quote": "From: Zhou <sales@quetzaltoolss.example>"
+       },
+       "evidence": [
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "From: Zhou <sales@quetzaltoolss.example>",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  }
+ ]
+}

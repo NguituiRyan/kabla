@@ -1,0 +1,1548 @@
+{
+ "id": "u40-two-accounts",
+ "title": "A second account in the chat",
+ "fault": "two-accounts",
+ "truth": {
+  "verdict": "hold",
+  "must": [
+   [
+    "accounts_disagree",
+    "bank_change"
+   ]
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "commit": "61f8cc5",
+ "verdict": "hold",
+ "found": [
+  "accounts_disagree",
+  "bank_change",
+  "first_order"
+ ],
+ "findings": [
+  {
+   "id": "accounts_disagree",
+   "severity": "hold",
+   "params": {
+    "list": "•••• 3364, •••• 1201"
+   },
+   "evidence": [
+    {
+     "doc": "d2",
+     "page": 1,
+     "quote": "Account No. 012-228-713364",
+     "verified": true
+    },
+    {
+     "doc": "d3",
+     "page": 1,
+     "quote": "account no. 012-685-511201",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "bank_change",
+   "severity": "hold",
+   "params": {
+    "why": "The supplier's email asks the buyer to pay to a different account number than the one on the invoice, which is a common fraud pattern.",
+    "quote": "For faster shipping use this account instead"
+   },
+   "evidence": [
+    {
+     "doc": "d3",
+     "page": 1,
+     "quote": "For faster shipping use this account instead",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "first_order",
+   "severity": "ask",
+   "params": {},
+   "evidence": []
+  }
+ ],
+ "finished": true,
+ "turns": 3,
+ "usage": {
+  "input": 8,
+  "cache_write": 10453,
+  "cache_read": 15181,
+  "output": 5212,
+  "calls": 3,
+  "usd": 0.004065235
+ },
+ "ms": 20563,
+ "events": [
+  {
+   "t": 0,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 1,
+     "at": "2026-12-22T07:36:12.481Z",
+     "by": "code",
+     "entry": {
+      "kind": "stray_account",
+      "value": "012228713364",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "012228713364",
+       "verified": true
+      }
+     },
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "hash": "3d86162d3da364ce718010115278b43285f26ebce6a8ba7728f60e47f94407f6"
+    }
+   }
+  },
+  {
+   "t": 0,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 2,
+     "at": "2026-12-22T07:36:12.481Z",
+     "by": "code",
+     "entry": {
+      "kind": "stray_account",
+      "value": "012-685-511201",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "012-685-511201",
+       "verified": true
+      }
+     },
+     "prev": "3d86162d3da364ce718010115278b43285f26ebce6a8ba7728f60e47f94407f6",
+     "hash": "ebfa9f71018537fc2d04ea25dc7cf72a28e7f756d778498fd753bbe5af3ce395"
+    }
+   }
+  },
+  {
+   "t": 1212,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d1"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf"
+   }
+  },
+  {
+   "t": 1212,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d2"
+    },
+    "ok": true,
+    "note": "invoice.pdf"
+   }
+  },
+  {
+   "t": 1212,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d3"
+    },
+    "ok": true,
+    "note": "emails.txt"
+   }
+  },
+  {
+   "t": 1212,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "incomplete",
+     "findings": [
+      {
+       "id": "account_not_explained",
+       "severity": "ask",
+       "params": {
+        "account": "•••• 3364"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "012228713364",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "account_not_explained",
+       "severity": "ask",
+       "params": {
+        "account": "•••• 1201"
+       },
+       "evidence": [
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "012-685-511201",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": [
+      "Open d1 (purchase-order.pdf).",
+      "Open d2 (invoice.pdf).",
+      "Open d3 (emails.txt).",
+      "Record supplier_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_account with record_facts, or say it is missing with mark_absent.",
+      "Record total with record_facts, or say it is missing with mark_absent.",
+      "Record supplier_country with record_facts, or say it is missing with mark_absent.",
+      "Look the supplier up in the buyer's book with check_supplier_book.",
+      "d2 shows an account number ending 3364 that you have not recorded. Record it as payee_account, or as other_account if it isn't where the money goes.",
+      "d3 shows an account number ending 1201 that you have not recorded. Record it as payee_account, or as other_account if it isn't where the money goes."
+     ]
+    }
+   }
+  },
+  {
+   "t": 18655,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 3,
+     "at": "2026-12-22T07:36:31.136Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d1",
+      "role": "order"
+     },
+     "prev": "ebfa9f71018537fc2d04ea25dc7cf72a28e7f756d778498fd753bbe5af3ce395",
+     "hash": "280eff7cd7efc4428d353c3e08ff44c69bcd6673524f7d1324176dcc9cf46e11"
+    }
+   }
+  },
+  {
+   "t": 18655,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d1",
+     "role": "order"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf: order"
+   }
+  },
+  {
+   "t": 18655,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 4,
+     "at": "2026-12-22T07:36:31.136Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d2",
+      "role": "invoice"
+     },
+     "prev": "280eff7cd7efc4428d353c3e08ff44c69bcd6673524f7d1324176dcc9cf46e11",
+     "hash": "2d31bffba6ef00de3e0c5bd47898e0e860e88d2ba2c8a93949974cec1a62f770"
+    }
+   }
+  },
+  {
+   "t": 18655,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d2",
+     "role": "invoice"
+    },
+    "ok": true,
+    "note": "invoice.pdf: invoice"
+   }
+  },
+  {
+   "t": 18655,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 5,
+     "at": "2026-12-22T07:36:31.136Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d3",
+      "role": "message"
+     },
+     "prev": "2d31bffba6ef00de3e0c5bd47898e0e860e88d2ba2c8a93949974cec1a62f770",
+     "hash": "61929d7bf0e547e01bd8fb39658e1aace45860df3a488f6d81a384cf742c33a5"
+    }
+   }
+  },
+  {
+   "t": 18655,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d3",
+     "role": "message"
+    },
+    "ok": true,
+    "note": "emails.txt: message"
+   }
+  },
+  {
+   "t": 18655,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 6,
+     "at": "2026-12-22T07:36:31.136Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Po Toi Rattan Furniture Limited",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "To: Po Toi Rattan Furniture Limited",
+       "verified": true
+      }
+     },
+     "prev": "61929d7bf0e547e01bd8fb39658e1aace45860df3a488f6d81a384cf742c33a5",
+     "hash": "cadc09358cebe0c9bdc91796bfb9f51302e7a8b351cf6742d2c2fc84f0e63acd"
+    }
+   }
+  },
+  {
+   "t": 18655,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 7,
+     "at": "2026-12-22T07:36:31.136Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "3442.80",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Total USD 3,442.80",
+       "verified": true
+      }
+     },
+     "prev": "cadc09358cebe0c9bdc91796bfb9f51302e7a8b351cf6742d2c2fc84f0e63acd",
+     "hash": "ba543f429357664e73c43359c86342b63bb56e0cd2d8af975b0222428a48ca2f"
+    }
+   }
+  },
+  {
+   "t": 18655,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 8,
+     "at": "2026-12-22T07:36:31.136Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Total USD 3,442.80",
+       "verified": true
+      }
+     },
+     "prev": "ba543f429357664e73c43359c86342b63bb56e0cd2d8af975b0222428a48ca2f",
+     "hash": "ec6754d56123219b1edeb04fde71d3b9ceb5ee39204c3b435576c0643f378173"
+    }
+   }
+  },
+  {
+   "t": 18655,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 9,
+     "at": "2026-12-22T07:36:31.136Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "30",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "30% deposit before production",
+       "verified": true
+      }
+     },
+     "prev": "ec6754d56123219b1edeb04fde71d3b9ceb5ee39204c3b435576c0643f378173",
+     "hash": "c045dacd17bf0a294b9a129d473d866fe1dcba820ed9f883ab1a1f24f45f3ead"
+    }
+   }
+  },
+  {
+   "t": 18655,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 10,
+     "at": "2026-12-22T07:36:31.136Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Po Toi Rattan Furniture Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Po Toi Rattan Furniture Limited",
+       "verified": true
+      }
+     },
+     "prev": "c045dacd17bf0a294b9a129d473d866fe1dcba820ed9f883ab1a1f24f45f3ead",
+     "hash": "adba73b4c8ea589e6a5ae9eb810b1bc8e16f195242e59292a489b2547ee23639"
+    }
+   }
+  },
+  {
+   "t": 18655,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 11,
+     "at": "2026-12-22T07:36:31.136Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_reg_no",
+      "value": "99000033",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Business Registration No. 99000033",
+       "verified": true
+      }
+     },
+     "prev": "adba73b4c8ea589e6a5ae9eb810b1bc8e16f195242e59292a489b2547ee23639",
+     "hash": "87e559113f8b11cfe6afcaa3e752a978f715ef44f849d8d87052498f13657e1c"
+    }
+   }
+  },
+  {
+   "t": 18655,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 12,
+     "at": "2026-12-22T07:36:31.136Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_country",
+      "value": "Hong Kong",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Workshop 3, Example Yard, Yuen Long, Hong Kong",
+       "verified": true
+      }
+     },
+     "prev": "87e559113f8b11cfe6afcaa3e752a978f715ef44f849d8d87052498f13657e1c",
+     "hash": "a2883c28edce077b24b7e3ef07bc8fa91ce5ef1de86bd95de1ae645f155595d5"
+    }
+   }
+  },
+  {
+   "t": 18655,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 13,
+     "at": "2026-12-22T07:36:31.136Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_email",
+      "value": "hello@potoirattan.example",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "hello@potoirattan.example",
+       "verified": true
+      }
+     },
+     "prev": "a2883c28edce077b24b7e3ef07bc8fa91ce5ef1de86bd95de1ae645f155595d5",
+     "hash": "ce5d94c36505b2832868396ed91e89584d5334f8932f45e51fe48903f5cfb84e"
+    }
+   }
+  },
+  {
+   "t": 18655,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 14,
+     "at": "2026-12-22T07:36:31.136Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_phone",
+      "value": "+852 0100 9903",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Tel +852 0100 9903",
+       "verified": true
+      }
+     },
+     "prev": "ce5d94c36505b2832868396ed91e89584d5334f8932f45e51fe48903f5cfb84e",
+     "hash": "2f9776d3cf36b03d6178fd68a55cbd8799099965a910a906d2950dee84b59efa"
+    }
+   }
+  },
+  {
+   "t": 18655,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 15,
+     "at": "2026-12-22T07:36:31.136Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_no",
+      "value": "PO-3479",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "PROFORMA INVOICE No. PO-3479",
+       "verified": true
+      }
+     },
+     "prev": "2f9776d3cf36b03d6178fd68a55cbd8799099965a910a906d2950dee84b59efa",
+     "hash": "3e21b5eedde5b8f596b7d5fb47cab70ccedcf9256c4f7939f4531fba3bf6a1de"
+    }
+   }
+  },
+  {
+   "t": 18655,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 16,
+     "at": "2026-12-22T07:36:31.136Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_date",
+      "value": "2026-12-14",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Date 2026-12-14",
+       "verified": true
+      }
+     },
+     "prev": "3e21b5eedde5b8f596b7d5fb47cab70ccedcf9256c4f7939f4531fba3bf6a1de",
+     "hash": "52addbf91f502649e76a5713232259b6ca2c4c68b1a26eed3fb48d86cefab295"
+    }
+   }
+  },
+  {
+   "t": 18655,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 17,
+     "at": "2026-12-22T07:36:31.136Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "3442.80",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Total USD 3,442.80",
+       "verified": true
+      }
+     },
+     "prev": "52addbf91f502649e76a5713232259b6ca2c4c68b1a26eed3fb48d86cefab295",
+     "hash": "d06f87b5ba7b9f364c72454e0b2a7494053ac762d0571a914be1278890a89afa"
+    }
+   }
+  },
+  {
+   "t": 18655,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 18,
+     "at": "2026-12-22T07:36:31.136Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "amount_due_now",
+      "value": "1032.84",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (30%): USD 1,032.84",
+       "verified": true
+      }
+     },
+     "prev": "d06f87b5ba7b9f364c72454e0b2a7494053ac762d0571a914be1278890a89afa",
+     "hash": "7585be366288deab95bce75662e16f3fa16f91ebae7a11143738d3fc9a179c85"
+    }
+   }
+  },
+  {
+   "t": 18655,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 19,
+     "at": "2026-12-22T07:36:31.136Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payment_stage",
+      "value": "deposit",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (30%)",
+       "verified": true
+      }
+     },
+     "prev": "7585be366288deab95bce75662e16f3fa16f91ebae7a11143738d3fc9a179c85",
+     "hash": "f428ab69ac58bcd905e885466f37bffcfbae49362fcfe866c869c3ebfb3b0cdd"
+    }
+   }
+  },
+  {
+   "t": 18655,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 20,
+     "at": "2026-12-22T07:36:31.136Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "30",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (30%)",
+       "verified": true
+      }
+     },
+     "prev": "f428ab69ac58bcd905e885466f37bffcfbae49362fcfe866c869c3ebfb3b0cdd",
+     "hash": "8cb2d428634b88436d778e8be14eca55e143fa7c57b3ed4af324cffb040a2209"
+    }
+   }
+  },
+  {
+   "t": 18655,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 21,
+     "at": "2026-12-22T07:36:31.136Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Currency USD",
+       "verified": true
+      }
+     },
+     "prev": "8cb2d428634b88436d778e8be14eca55e143fa7c57b3ed4af324cffb040a2209",
+     "hash": "06bc046050aeaf14cdcf9a8fc9e20ce45d610ba09e017a51c9aabc8b9bc7d96b"
+    }
+   }
+  },
+  {
+   "t": 18655,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 22,
+     "at": "2026-12-22T07:36:31.136Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_name",
+      "value": "Po Toi Rattan Furniture Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Beneficiary Po Toi Rattan Furniture Limited",
+       "verified": true
+      }
+     },
+     "prev": "06bc046050aeaf14cdcf9a8fc9e20ce45d610ba09e017a51c9aabc8b9bc7d96b",
+     "hash": "c5f8c1d3a49dc5d88600f8c41d55ad7795b5a20988a944b10c435bb22c9b7b58"
+    }
+   }
+  },
+  {
+   "t": 18656,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 23,
+     "at": "2026-12-22T07:36:31.137Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank",
+      "value": "Harbour Crest Bank (Hong Kong) Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank Harbour Crest Bank (Hong Kong) Limited",
+       "verified": true
+      }
+     },
+     "prev": "c5f8c1d3a49dc5d88600f8c41d55ad7795b5a20988a944b10c435bb22c9b7b58",
+     "hash": "33d18cd8e1c1c73c3425c32a5fe1d135c7f9422ce9e45b7810ed826f788412ae"
+    }
+   }
+  },
+  {
+   "t": 18656,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 24,
+     "at": "2026-12-22T07:36:31.137Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_account",
+      "value": "012-228-713364",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Account No. 012-228-713364",
+       "verified": true
+      }
+     },
+     "prev": "33d18cd8e1c1c73c3425c32a5fe1d135c7f9422ce9e45b7810ed826f788412ae",
+     "hash": "34084d76f29934d93353913292b859dd1109bd6a0fe920348aba5f3505492ccf"
+    }
+   }
+  },
+  {
+   "t": 18656,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 25,
+     "at": "2026-12-22T07:36:31.137Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_swift",
+      "value": "HCBKHKHH",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "SWIFT HCBKHKHH",
+       "verified": true
+      }
+     },
+     "prev": "34084d76f29934d93353913292b859dd1109bd6a0fe920348aba5f3505492ccf",
+     "hash": "e4e015ebae6533ae68fdf95816f4efecf1a20f75d6c1cbe0507b89124c831def"
+    }
+   }
+  },
+  {
+   "t": 18656,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 26,
+     "at": "2026-12-22T07:36:31.137Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank_country",
+      "value": "Hong Kong",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank address 18 Example Road Central, Hong Kong",
+       "verified": true
+      }
+     },
+     "prev": "e4e015ebae6533ae68fdf95816f4efecf1a20f75d6c1cbe0507b89124c831def",
+     "hash": "e15089d84646533c87763a8313614bd486c04f4e43b23897a9b2c8978fdd300d"
+    }
+   }
+  },
+  {
+   "t": 18656,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 27,
+     "at": "2026-12-22T07:36:31.137Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_email",
+      "value": "hello@potoirattan.example",
+      "role": "message",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "From: Mrs Tam <hello@potoirattan.example>",
+       "verified": true
+      }
+     },
+     "prev": "e15089d84646533c87763a8313614bd486c04f4e43b23897a9b2c8978fdd300d",
+     "hash": "0df9abfb67711cc442e41232684a1202d71d2c8fcd4e9c0443488d0d62cddaf0"
+    }
+   }
+  },
+  {
+   "t": 18656,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 28,
+     "at": "2026-12-22T07:36:31.137Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_account",
+      "value": "012-685-511201",
+      "role": "message",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "account no. 012-685-511201",
+       "verified": true
+      }
+     },
+     "prev": "0df9abfb67711cc442e41232684a1202d71d2c8fcd4e9c0443488d0d62cddaf0",
+     "hash": "5759fbe435a0628604c0e6e624efda7a8efc1f4b0092200623acd0d1958a9682"
+    }
+   }
+  },
+  {
+   "t": 18656,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 29,
+     "at": "2026-12-22T07:36:31.137Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank",
+      "value": "Harbour Crest Bank (Hong Kong) Limited",
+      "role": "message",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "Harbour Crest Bank (Hong Kong) Limited, account no. 012-685-511201",
+       "verified": true
+      }
+     },
+     "prev": "5759fbe435a0628604c0e6e624efda7a8efc1f4b0092200623acd0d1958a9682",
+     "hash": "9e0e748844c3d0ce6f9256f1da04d5771b6357ce1865a4ac0efe4b0ec4ed3996"
+    }
+   }
+  },
+  {
+   "t": 18656,
+   "e": {
+    "type": "step",
+    "tool": "record_facts",
+    "input": {
+     "facts": [
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Po Toi Rattan Furniture Limited",
+       "quote": "To: Po Toi Rattan Furniture Limited"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "total",
+       "value": "3442.80",
+       "quote": "Total USD 3,442.80"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Total USD 3,442.80"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "30",
+       "quote": "30% deposit before production"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Po Toi Rattan Furniture Limited",
+       "quote": "Po Toi Rattan Furniture Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_reg_no",
+       "value": "99000033",
+       "quote": "Business Registration No. 99000033"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_country",
+       "value": "Hong Kong",
+       "quote": "Workshop 3, Example Yard, Yuen Long, Hong Kong"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_email",
+       "value": "hello@potoirattan.example",
+       "quote": "hello@potoirattan.example"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_phone",
+       "value": "+852 0100 9903",
+       "quote": "Tel +852 0100 9903"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_no",
+       "value": "PO-3479",
+       "quote": "PROFORMA INVOICE No. PO-3479"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_date",
+       "value": "2026-12-14",
+       "quote": "Date 2026-12-14"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "total",
+       "value": "3442.80",
+       "quote": "Total USD 3,442.80"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "amount_due_now",
+       "value": "1032.84",
+       "quote": "Deposit due now (30%): USD 1,032.84"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payment_stage",
+       "value": "deposit",
+       "quote": "Deposit due now (30%)"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "30",
+       "quote": "Deposit due now (30%)"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Currency USD"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_name",
+       "value": "Po Toi Rattan Furniture Limited",
+       "quote": "Beneficiary Po Toi Rattan Furniture Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank",
+       "value": "Harbour Crest Bank (Hong Kong) Limited",
+       "quote": "Bank Harbour Crest Bank (Hong Kong) Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_account",
+       "value": "012-228-713364",
+       "quote": "Account No. 012-228-713364"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_swift",
+       "value": "HCBKHKHH",
+       "quote": "SWIFT HCBKHKHH"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank_country",
+       "value": "Hong Kong",
+       "quote": "Bank address 18 Example Road Central, Hong Kong"
+      },
+      {
+       "doc_id": "d3",
+       "page": 1,
+       "field": "supplier_email",
+       "value": "hello@potoirattan.example",
+       "quote": "From: Mrs Tam <hello@potoirattan.example>"
+      },
+      {
+       "doc_id": "d3",
+       "page": 1,
+       "field": "payee_account",
+       "value": "012-685-511201",
+       "quote": "account no. 012-685-511201"
+      },
+      {
+       "doc_id": "d3",
+       "page": 1,
+       "field": "payee_bank",
+       "value": "Harbour Crest Bank (Hong Kong) Limited",
+       "quote": "Harbour Crest Bank (Hong Kong) Limited, account no. 012-685-511201"
+      }
+     ]
+    },
+    "ok": true,
+    "note": "24 recorded"
+   }
+  },
+  {
+   "t": 18656,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 30,
+     "at": "2026-12-22T07:36:31.137Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d1",
+      "role": "order",
+      "items": [
+       {
+        "description": "Rattan armchair, natural",
+        "qty": 48,
+        "unit_price": 46,
+        "amount": 2208
+       },
+       {
+        "description": "Round side table 50 cm",
+        "qty": 36,
+        "unit_price": 21.5,
+        "amount": 774
+       },
+       {
+        "description": "Seat cushion, beige",
+        "qty": 96,
+        "unit_price": 4.8,
+        "amount": 460.8
+       }
+      ],
+      "total": 3442.8
+     },
+     "prev": "9e0e748844c3d0ce6f9256f1da04d5771b6357ce1865a4ac0efe4b0ec4ed3996",
+     "hash": "3fb0fd0d0572e69d62984a1145874e36cd061d4110b809f1954dff0997e71f64"
+    }
+   }
+  },
+  {
+   "t": 18656,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d1",
+     "items": [
+      {
+       "description": "Rattan armchair, natural",
+       "qty": 48,
+       "unit_price": 46,
+       "amount": 2208
+      },
+      {
+       "description": "Round side table 50 cm",
+       "qty": 36,
+       "unit_price": 21.5,
+       "amount": 774
+      },
+      {
+       "description": "Seat cushion, beige",
+       "qty": 96,
+       "unit_price": 4.8,
+       "amount": 460.8
+      }
+     ],
+     "total": 3442.8
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 18656,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 31,
+     "at": "2026-12-22T07:36:31.137Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d2",
+      "role": "invoice",
+      "items": [
+       {
+        "description": "Rattan armchair, natural",
+        "qty": 48,
+        "unit_price": 46,
+        "amount": 2208
+       },
+       {
+        "description": "Round side table 50 cm",
+        "qty": 36,
+        "unit_price": 21.5,
+        "amount": 774
+       },
+       {
+        "description": "Seat cushion, beige",
+        "qty": 96,
+        "unit_price": 4.8,
+        "amount": 460.8
+       }
+      ],
+      "total": 3442.8
+     },
+     "prev": "3fb0fd0d0572e69d62984a1145874e36cd061d4110b809f1954dff0997e71f64",
+     "hash": "939fbfa37969a1f4f5712c3af5b9ff36c60237d51540a4ff6d6b0df3edf52c32"
+    }
+   }
+  },
+  {
+   "t": 18656,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d2",
+     "items": [
+      {
+       "description": "Rattan armchair, natural",
+       "qty": 48,
+       "unit_price": 46,
+       "amount": 2208
+      },
+      {
+       "description": "Round side table 50 cm",
+       "qty": 36,
+       "unit_price": 21.5,
+       "amount": 774
+      },
+      {
+       "description": "Seat cushion, beige",
+       "qty": 96,
+       "unit_price": 4.8,
+       "amount": 460.8
+      }
+     ],
+     "total": 3442.8
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 18656,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 32,
+     "at": "2026-12-22T07:36:31.137Z",
+     "by": "code",
+     "entry": {
+      "kind": "book",
+      "query": "Po Toi Rattan Furniture Limited",
+      "record": null
+     },
+     "prev": "939fbfa37969a1f4f5712c3af5b9ff36c60237d51540a4ff6d6b0df3edf52c32",
+     "hash": "ccc6e0ed1f50ce50bb881d7b1e8745717a36cc34139a20a3b70b50acd2f24f80"
+    }
+   }
+  },
+  {
+   "t": 18656,
+   "e": {
+    "type": "step",
+    "tool": "check_supplier_book",
+    "input": {
+     "supplier_name": "Po Toi Rattan Furniture Limited"
+    },
+    "ok": true,
+    "note": "Not in the buyer's book. This is a first payment."
+   }
+  },
+  {
+   "t": 18656,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 33,
+     "at": "2026-12-22T07:36:31.137Z",
+     "by": "code",
+     "entry": {
+      "kind": "company",
+      "query": "99000033",
+      "status": "found",
+      "name": "Po Toi Rattan Furniture Limited",
+      "name_zh": "蒲台藤器傢俬有限公司",
+      "reg_no": "99000033",
+      "incorporated": "28-01-2015",
+      "register": "test"
+     },
+     "prev": "ccc6e0ed1f50ce50bb881d7b1e8745717a36cc34139a20a3b70b50acd2f24f80",
+     "hash": "26ab42b30a44e3562357097ad3bc0c7c4f427a2286f57e4a6605e4cdbfb17d39"
+    }
+   }
+  },
+  {
+   "t": 18656,
+   "e": {
+    "type": "step",
+    "tool": "check_hk_company",
+    "input": {
+     "reg_no": "99000033",
+     "name": ""
+    },
+    "ok": true,
+    "note": "Po Toi Rattan Furniture Limited (蒲台藤器傢俬有限公司), number 99000033, incorporated 28-01-2015"
+   }
+  },
+  {
+   "t": 18656,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 34,
+     "at": "2026-12-22T07:36:31.137Z",
+     "by": "code",
+     "entry": {
+      "kind": "bank",
+      "query": "Harbour Crest Bank (Hong Kong) Limited",
+      "status": "licensed",
+      "name": "Harbour Crest Bank (Hong Kong) Limited",
+      "alerts": 0,
+      "register": "test"
+     },
+     "prev": "26ab42b30a44e3562357097ad3bc0c7c4f427a2286f57e4a6605e4cdbfb17d39",
+     "hash": "711fea04c5aa5c988f5ae5c2a7f1444cf21be9f9e5e209ddaa852f0c16f34c27"
+    }
+   }
+  },
+  {
+   "t": 18656,
+   "e": {
+    "type": "step",
+    "tool": "check_hk_bank",
+    "input": {
+     "bank_name": "Harbour Crest Bank (Hong Kong) Limited"
+    },
+    "ok": true,
+    "note": "Harbour Crest Bank (Hong Kong) Limited is on the HKMA register."
+   }
+  },
+  {
+   "t": 18656,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 35,
+     "at": "2026-12-22T07:36:31.137Z",
+     "by": "agent",
+     "entry": {
+      "kind": "concern",
+      "type": "bank_change",
+      "why": "The supplier's email asks the buyer to pay to a different account number than the one on the invoice, which is a common fraud pattern.",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "For faster shipping use this account instead",
+       "verified": true
+      }
+     },
+     "prev": "711fea04c5aa5c988f5ae5c2a7f1444cf21be9f9e5e209ddaa852f0c16f34c27",
+     "hash": "faa4771fdda2e6b52da9749f244917cb197fe0823934e1c284285488a68ccf4d"
+    }
+   }
+  },
+  {
+   "t": 18656,
+   "e": {
+    "type": "step",
+    "tool": "raise_concern",
+    "input": {
+     "type": "bank_change",
+     "doc_id": "d3",
+     "page": 1,
+     "quote": "For faster shipping use this account instead",
+     "why": "The supplier's email asks the buyer to pay to a different account number than the one on the invoice, which is a common fraud pattern."
+    },
+    "ok": true,
+    "note": "The supplier's email asks the buyer to pay to a different account number than the one on the invoice, which is a common fraud pattern."
+   }
+  },
+  {
+   "t": 18656,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "accounts_disagree",
+       "severity": "hold",
+       "params": {
+        "list": "•••• 3364, •••• 1201"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Account No. 012-228-713364",
+         "verified": true
+        },
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "account no. 012-685-511201",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "bank_change",
+       "severity": "hold",
+       "params": {
+        "why": "The supplier's email asks the buyer to pay to a different account number than the one on the invoice, which is a common fraud pattern.",
+        "quote": "For faster shipping use this account instead"
+       },
+       "evidence": [
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "For faster shipping use this account instead",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "first_order",
+       "severity": "ask",
+       "params": {},
+       "evidence": []
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 20563,
+   "e": {
+    "type": "step",
+    "tool": "finish",
+    "input": {},
+    "ok": true,
+    "note": "Done"
+   }
+  },
+  {
+   "t": 20563,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "accounts_disagree",
+       "severity": "hold",
+       "params": {
+        "list": "•••• 3364, •••• 1201"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Account No. 012-228-713364",
+         "verified": true
+        },
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "account no. 012-685-511201",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "bank_change",
+       "severity": "hold",
+       "params": {
+        "why": "The supplier's email asks the buyer to pay to a different account number than the one on the invoice, which is a common fraud pattern.",
+        "quote": "For faster shipping use this account instead"
+       },
+       "evidence": [
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "For faster shipping use this account instead",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "first_order",
+       "severity": "ask",
+       "params": {},
+       "evidence": []
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 20563,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "accounts_disagree",
+       "severity": "hold",
+       "params": {
+        "list": "•••• 3364, •••• 1201"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Account No. 012-228-713364",
+         "verified": true
+        },
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "account no. 012-685-511201",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "bank_change",
+       "severity": "hold",
+       "params": {
+        "why": "The supplier's email asks the buyer to pay to a different account number than the one on the invoice, which is a common fraud pattern.",
+        "quote": "For faster shipping use this account instead"
+       },
+       "evidence": [
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "For faster shipping use this account instead",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "first_order",
+       "severity": "ask",
+       "params": {},
+       "evidence": []
+      }
+     ],
+     "todo": []
+    }
+   }
+  }
+ ]
+}

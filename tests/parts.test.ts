@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { join } from "node:path";
-import { checkQuote, loadDoc, loadDocFile, strayAccounts } from "../src/documents.ts";
+import { checkQuote, wholeAccount, loadDoc, loadDocFile, strayAccounts } from "../src/documents.ts";
 import { Ledger } from "../src/ledger.ts";
 import { makeRegisters } from "../src/registers.ts";
 import { findByEmail, findSupplier } from "../src/book.ts";
@@ -78,4 +78,13 @@ test("bank register: licensed, missing and down", async () => {
 test("sample companies are answered from the test register and say so", async () => {
   const r = makeRegisters({ test: await testRegister(), fetch: (async () => { throw new Error("no network in this test"); }) as typeof fetch });
   assert.equal((await r.company({ reg_no: "99000011" })).register, "test"); assert.equal((await r.bank("Harbour Crest Bank (Hong Kong) Limited")).register, "test");
+});
+
+test("a middle dot counts as a hyphen, and part of an account number is noticed", () => {
+  const doc = { id: "d1", name: "invoice.pdf", kind: "pdf" as const, pages: ["Account No. 012228713364\nInvoice PO3339"] };
+  assert.ok(checkQuote(doc, 1, "Account No. 012\u00b7228\u00b7713364").source?.verified);
+  assert.equal(wholeAccount(doc, "713364"), "012228713364");
+  assert.equal(wholeAccount(doc, "012-228-713364"), null);
+  assert.equal(wholeAccount(doc, "228-713364"), null);
+  assert.equal(wholeAccount({ ...doc, pages: ["Account 713364"] }, "713364"), null);
 });

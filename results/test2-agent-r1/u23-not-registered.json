@@ -1,0 +1,1552 @@
+{
+ "id": "u23-not-registered",
+ "title": "Seller not on the company register",
+ "fault": "not-registered",
+ "truth": {
+  "verdict": "ask",
+  "must": [
+   [
+    "company_not_found"
+   ]
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "commit": "61f8cc5",
+ "verdict": "ask",
+ "found": [
+  "first_order",
+  "company_not_found"
+ ],
+ "findings": [
+  {
+   "id": "first_order",
+   "severity": "ask",
+   "params": {},
+   "evidence": []
+  },
+  {
+   "id": "company_not_found",
+   "severity": "ask",
+   "params": {
+    "name": "Sai Ying Pun Okapi Goods Limited"
+   },
+   "evidence": [
+    {
+     "doc": "d2",
+     "page": 1,
+     "quote": "Sai Ying Pun Okapi Goods Limited",
+     "verified": true
+    },
+    {
+     "doc": "d1",
+     "page": 1,
+     "quote": "To: Sai Ying Pun Okapi Goods Limited",
+     "verified": true
+    },
+    {
+     "doc": "d3",
+     "page": 1,
+     "quote": "WhatsApp chat with Mrs Tam (Sai Ying Pun Okapi Goods Limited)",
+     "verified": true
+    }
+   ]
+  }
+ ],
+ "finished": true,
+ "turns": 5,
+ "usage": {
+  "input": 12,
+  "cache_write": 9657,
+  "cache_read": 36666,
+  "output": 4230,
+  "calls": 5,
+  "usd": 0.0036899850000000002
+ },
+ "ms": 41465,
+ "events": [
+  {
+   "t": 0,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 1,
+     "at": "2026-12-22T07:35:17.441Z",
+     "by": "code",
+     "entry": {
+      "kind": "stray_account",
+      "value": "012228713364",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "012228713364",
+       "verified": true
+      }
+     },
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "hash": "a0ac50c2d0fc0988e8313335c124eed0f69804b138df4bd2dea698166f2dbefa"
+    }
+   }
+  },
+  {
+   "t": 1104,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d1"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf"
+   }
+  },
+  {
+   "t": 1104,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d2"
+    },
+    "ok": true,
+    "note": "invoice.pdf"
+   }
+  },
+  {
+   "t": 1104,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d3"
+    },
+    "ok": true,
+    "note": "whatsapp-chat.txt"
+   }
+  },
+  {
+   "t": 1105,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "incomplete",
+     "findings": [
+      {
+       "id": "account_not_explained",
+       "severity": "ask",
+       "params": {
+        "account": "•••• 3364"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "012228713364",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": [
+      "Open d1 (purchase-order.pdf).",
+      "Open d2 (invoice.pdf).",
+      "Open d3 (whatsapp-chat.txt).",
+      "Record supplier_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_account with record_facts, or say it is missing with mark_absent.",
+      "Record total with record_facts, or say it is missing with mark_absent.",
+      "Record supplier_country with record_facts, or say it is missing with mark_absent.",
+      "Look the supplier up in the buyer's book with check_supplier_book.",
+      "d2 shows an account number ending 3364 that you have not recorded. Record it as payee_account, or as other_account if it isn't where the money goes."
+     ]
+    }
+   }
+  },
+  {
+   "t": 3881,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 2,
+     "at": "2026-12-22T07:35:21.322Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d1",
+      "role": "order"
+     },
+     "prev": "a0ac50c2d0fc0988e8313335c124eed0f69804b138df4bd2dea698166f2dbefa",
+     "hash": "d4fe77f2b98edca79957d23bb9543f44ea98c080fd10fa2f15784d2d5350d489"
+    }
+   }
+  },
+  {
+   "t": 3881,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d1",
+     "role": "order"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf: order"
+   }
+  },
+  {
+   "t": 3881,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 3,
+     "at": "2026-12-22T07:35:21.322Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d2",
+      "role": "invoice"
+     },
+     "prev": "d4fe77f2b98edca79957d23bb9543f44ea98c080fd10fa2f15784d2d5350d489",
+     "hash": "b6bbf7fac1513b33499cdf5720dcd4fb0b8261f7bf78a797f46227815eb48b65"
+    }
+   }
+  },
+  {
+   "t": 3881,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d2",
+     "role": "invoice"
+    },
+    "ok": true,
+    "note": "invoice.pdf: invoice"
+   }
+  },
+  {
+   "t": 3881,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 4,
+     "at": "2026-12-22T07:35:21.322Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d3",
+      "role": "message"
+     },
+     "prev": "b6bbf7fac1513b33499cdf5720dcd4fb0b8261f7bf78a797f46227815eb48b65",
+     "hash": "2406dac47fed7d2d036172cf613f541c82f78ecbbeb7e3a0ecea7e3da1326571"
+    }
+   }
+  },
+  {
+   "t": 3881,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d3",
+     "role": "message"
+    },
+    "ok": true,
+    "note": "whatsapp-chat.txt: message"
+   }
+  },
+  {
+   "t": 3881,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 5,
+     "at": "2026-12-22T07:35:21.322Z",
+     "by": "code",
+     "entry": {
+      "kind": "book",
+      "query": "Sai Ying Pun Okapi Goods Limited",
+      "record": null
+     },
+     "prev": "2406dac47fed7d2d036172cf613f541c82f78ecbbeb7e3a0ecea7e3da1326571",
+     "hash": "a8f54141e8bf5555fa65266d0b09e37ed4b3df6123759fba63858ec69a636d45"
+    }
+   }
+  },
+  {
+   "t": 3881,
+   "e": {
+    "type": "step",
+    "tool": "check_supplier_book",
+    "input": {
+     "supplier_name": "Sai Ying Pun Okapi Goods Limited"
+    },
+    "ok": true,
+    "note": "Not in the buyer's book. This is a first payment."
+   }
+  },
+  {
+   "t": 27352,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 6,
+     "at": "2026-12-22T07:35:44.792Z",
+     "by": "code",
+     "entry": {
+      "kind": "company",
+      "query": "Sai Ying Pun Okapi Goods Limited",
+      "status": "not_found",
+      "register": "live"
+     },
+     "prev": "a8f54141e8bf5555fa65266d0b09e37ed4b3df6123759fba63858ec69a636d45",
+     "hash": "300677a19c63767b2ac1edb664bab252408fe7620238a60124ec4dfa5d4c6782"
+    }
+   }
+  },
+  {
+   "t": 27352,
+   "e": {
+    "type": "step",
+    "tool": "check_hk_company",
+    "input": {
+     "reg_no": "",
+     "name": "Sai Ying Pun Okapi Goods Limited"
+    },
+    "ok": true,
+    "note": "No live company matches Sai Ying Pun Okapi Goods Limited."
+   }
+  },
+  {
+   "t": 27352,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 7,
+     "at": "2026-12-22T07:35:44.793Z",
+     "by": "code",
+     "entry": {
+      "kind": "bank",
+      "query": "Harbour Crest Bank (Hong Kong) Limited",
+      "status": "licensed",
+      "name": "Harbour Crest Bank (Hong Kong) Limited",
+      "alerts": 0,
+      "register": "test"
+     },
+     "prev": "300677a19c63767b2ac1edb664bab252408fe7620238a60124ec4dfa5d4c6782",
+     "hash": "40ec0dc4daee3c292563904cc657c98bbe0978452dd155d4902ca7803c5bb809"
+    }
+   }
+  },
+  {
+   "t": 27352,
+   "e": {
+    "type": "step",
+    "tool": "check_hk_bank",
+    "input": {
+     "bank_name": "Harbour Crest Bank (Hong Kong) Limited"
+    },
+    "ok": true,
+    "note": "Harbour Crest Bank (Hong Kong) Limited is on the HKMA register."
+   }
+  },
+  {
+   "t": 27352,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "incomplete",
+     "findings": [
+      {
+       "id": "first_order",
+       "severity": "ask",
+       "params": {},
+       "evidence": []
+      },
+      {
+       "id": "account_not_explained",
+       "severity": "ask",
+       "params": {
+        "account": "•••• 3364"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "012228713364",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": [
+      "Record supplier_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_account with record_facts, or say it is missing with mark_absent.",
+      "Record total with record_facts, or say it is missing with mark_absent.",
+      "Record supplier_country with record_facts, or say it is missing with mark_absent.",
+      "Record the line items of the invoice with record_items.",
+      "Record the line items of the order with record_items.",
+      "d2 shows an account number ending 3364 that you have not recorded. Record it as payee_account, or as other_account if it isn't where the money goes."
+     ]
+    }
+   }
+  },
+  {
+   "t": 38072,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 8,
+     "at": "2026-12-22T07:35:55.513Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Sai Ying Pun Okapi Goods Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Sai Ying Pun Okapi Goods Limited",
+       "verified": true
+      }
+     },
+     "prev": "40ec0dc4daee3c292563904cc657c98bbe0978452dd155d4902ca7803c5bb809",
+     "hash": "a9f03670aab3fc1f9b046e45918120815b1280d3b7ca45ea1c017ba88c7388d5"
+    }
+   }
+  },
+  {
+   "t": 38072,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 9,
+     "at": "2026-12-22T07:35:55.513Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_country",
+      "value": "Hong Kong",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Workshop 3, Example Yard, Yuen Long, Hong Kong",
+       "verified": true
+      }
+     },
+     "prev": "a9f03670aab3fc1f9b046e45918120815b1280d3b7ca45ea1c017ba88c7388d5",
+     "hash": "ddaf1c69b16cdc9aaa73952cd924eee9ae3d11f22d499c73777afd9797d45e88"
+    }
+   }
+  },
+  {
+   "t": 38072,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 10,
+     "at": "2026-12-22T07:35:55.513Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_email",
+      "value": "sales@saiyingpunokapi.example",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "sales@saiyingpunokapi.example",
+       "verified": true
+      }
+     },
+     "prev": "ddaf1c69b16cdc9aaa73952cd924eee9ae3d11f22d499c73777afd9797d45e88",
+     "hash": "3c1f5540ccc53ff321dcdb671d337f2c5c58beca0261db048e4f5e76e0d057c2"
+    }
+   }
+  },
+  {
+   "t": 38072,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 11,
+     "at": "2026-12-22T07:35:55.513Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_phone",
+      "value": "+852 0100 9903",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Tel +852 0100 9903",
+       "verified": true
+      }
+     },
+     "prev": "3c1f5540ccc53ff321dcdb671d337f2c5c58beca0261db048e4f5e76e0d057c2",
+     "hash": "762ac9d54690adadfc92171ff184413b01f92c6f50a60333d891c27c8cfa042c"
+    }
+   }
+  },
+  {
+   "t": 38072,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 12,
+     "at": "2026-12-22T07:35:55.513Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_name",
+      "value": "Sai Ying Pun Okapi Goods Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Beneficiary Sai Ying Pun Okapi Goods Limited",
+       "verified": true
+      }
+     },
+     "prev": "762ac9d54690adadfc92171ff184413b01f92c6f50a60333d891c27c8cfa042c",
+     "hash": "0378c6e1f87fd450766a7a92e92014e8f7a99c0190bb587be80d09d5ee2ba6ed"
+    }
+   }
+  },
+  {
+   "t": 38072,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 13,
+     "at": "2026-12-22T07:35:55.513Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_account",
+      "value": "012-228-713364",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Account No. 012-228-713364",
+       "verified": true
+      }
+     },
+     "prev": "0378c6e1f87fd450766a7a92e92014e8f7a99c0190bb587be80d09d5ee2ba6ed",
+     "hash": "28b213c1116c1c893d58a2291259398f22ca67233eed2449eab3c3ad832c9136"
+    }
+   }
+  },
+  {
+   "t": 38072,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 14,
+     "at": "2026-12-22T07:35:55.513Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank",
+      "value": "Harbour Crest Bank (Hong Kong) Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank Harbour Crest Bank (Hong Kong) Limited",
+       "verified": true
+      }
+     },
+     "prev": "28b213c1116c1c893d58a2291259398f22ca67233eed2449eab3c3ad832c9136",
+     "hash": "4bdd5167a2aee7802c0e49ace04ef784615d8713b86ff852452809b5301ebfc2"
+    }
+   }
+  },
+  {
+   "t": 38072,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 15,
+     "at": "2026-12-22T07:35:55.513Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_swift",
+      "value": "HCBKHKHH",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "SWIFT HCBKHKHH",
+       "verified": true
+      }
+     },
+     "prev": "4bdd5167a2aee7802c0e49ace04ef784615d8713b86ff852452809b5301ebfc2",
+     "hash": "a54de4c31fe153bd18228d9b8f80092dccc3a95d318b46535ee0c10c6c8bda89"
+    }
+   }
+  },
+  {
+   "t": 38073,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 16,
+     "at": "2026-12-22T07:35:55.513Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank_country",
+      "value": "Hong Kong",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank address 18 Example Road Central, Hong Kong",
+       "verified": true
+      }
+     },
+     "prev": "a54de4c31fe153bd18228d9b8f80092dccc3a95d318b46535ee0c10c6c8bda89",
+     "hash": "afc451087a83b78dfd59d151ea57d90107237819f92bc57fc70180b2fba40657"
+    }
+   }
+  },
+  {
+   "t": 38073,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 17,
+     "at": "2026-12-22T07:35:55.514Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_no",
+      "value": "PO-2829",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "No. PO-2829",
+       "verified": true
+      }
+     },
+     "prev": "afc451087a83b78dfd59d151ea57d90107237819f92bc57fc70180b2fba40657",
+     "hash": "fbb273536c2f14e2d0005a6acc39301a17ed4a5d113f43f9e23afe4522f98c58"
+    }
+   }
+  },
+  {
+   "t": 38073,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 18,
+     "at": "2026-12-22T07:35:55.514Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_date",
+      "value": "2026-12-14",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Date 2026-12-14",
+       "verified": true
+      }
+     },
+     "prev": "fbb273536c2f14e2d0005a6acc39301a17ed4a5d113f43f9e23afe4522f98c58",
+     "hash": "984ce9a7a6ad293cbe065cb786ac1853b1f58378ad4f25a4a6c4c8cb0de43066"
+    }
+   }
+  },
+  {
+   "t": 38073,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 19,
+     "at": "2026-12-22T07:35:55.514Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Currency USD",
+       "verified": true
+      }
+     },
+     "prev": "984ce9a7a6ad293cbe065cb786ac1853b1f58378ad4f25a4a6c4c8cb0de43066",
+     "hash": "887ee7ad75a2c68fa6079fe95cd7a428b1a1245692fabb7181bd04dfcc22ba93"
+    }
+   }
+  },
+  {
+   "t": 38073,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 20,
+     "at": "2026-12-22T07:35:55.514Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "3442.80",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Total USD 3,442.80",
+       "verified": true
+      }
+     },
+     "prev": "887ee7ad75a2c68fa6079fe95cd7a428b1a1245692fabb7181bd04dfcc22ba93",
+     "hash": "73bb87237088bd12bd1482b8ddcf7b8954ea1aa560e886508b0e8d3ff1bc0b3b"
+    }
+   }
+  },
+  {
+   "t": 38073,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 21,
+     "at": "2026-12-22T07:35:55.514Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "amount_due_now",
+      "value": "1721.40",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (50%): USD 1,721.40",
+       "verified": true
+      }
+     },
+     "prev": "73bb87237088bd12bd1482b8ddcf7b8954ea1aa560e886508b0e8d3ff1bc0b3b",
+     "hash": "1888e837300f4c5394f4185d19bd49b277fe7d65fdbe3b512cc7723f8d4ed944"
+    }
+   }
+  },
+  {
+   "t": 38073,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 22,
+     "at": "2026-12-22T07:35:55.514Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payment_stage",
+      "value": "deposit",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (50%)",
+       "verified": true
+      }
+     },
+     "prev": "1888e837300f4c5394f4185d19bd49b277fe7d65fdbe3b512cc7723f8d4ed944",
+     "hash": "cbf14ff1444686b6bf9e6135e1dc9c64e834aa4a97ed13eb3a979152951719dc"
+    }
+   }
+  },
+  {
+   "t": 38073,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 23,
+     "at": "2026-12-22T07:35:55.514Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "50",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (50%): USD 1,721.40",
+       "verified": true
+      }
+     },
+     "prev": "cbf14ff1444686b6bf9e6135e1dc9c64e834aa4a97ed13eb3a979152951719dc",
+     "hash": "8604b71b3063b0ec6346217997e4d9cd5025c9bdc03f44d629a4d9391ec9bff6"
+    }
+   }
+  },
+  {
+   "t": 38073,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 24,
+     "at": "2026-12-22T07:35:55.514Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Sai Ying Pun Okapi Goods Limited",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "To: Sai Ying Pun Okapi Goods Limited",
+       "verified": true
+      }
+     },
+     "prev": "8604b71b3063b0ec6346217997e4d9cd5025c9bdc03f44d629a4d9391ec9bff6",
+     "hash": "bdc75c36179e7b46deb166ecdb7c4d5dfd345924b305eeb18f62938de8fec197"
+    }
+   }
+  },
+  {
+   "t": 38073,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 25,
+     "at": "2026-12-22T07:35:55.514Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "3442.80",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Total USD 3,442.80",
+       "verified": true
+      }
+     },
+     "prev": "bdc75c36179e7b46deb166ecdb7c4d5dfd345924b305eeb18f62938de8fec197",
+     "hash": "6eeb9d1d4bde90f5b6430445490a422a6139de4e9eba3764d42f3a768fcc6eeb"
+    }
+   }
+  },
+  {
+   "t": 38073,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 26,
+     "at": "2026-12-22T07:35:55.514Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Total USD 3,442.80",
+       "verified": true
+      }
+     },
+     "prev": "6eeb9d1d4bde90f5b6430445490a422a6139de4e9eba3764d42f3a768fcc6eeb",
+     "hash": "d0be39aa6d93856c867ac5ceeb4b3013a9ce0d407e5b65cea75f8798354e06d5"
+    }
+   }
+  },
+  {
+   "t": 38073,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 27,
+     "at": "2026-12-22T07:35:55.514Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "50",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "50% deposit before production",
+       "verified": true
+      }
+     },
+     "prev": "d0be39aa6d93856c867ac5ceeb4b3013a9ce0d407e5b65cea75f8798354e06d5",
+     "hash": "3b2f1b19d6e518292d96853d1519051431ffae601e593e339c48f39c224bca7b"
+    }
+   }
+  },
+  {
+   "t": 38073,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 28,
+     "at": "2026-12-22T07:35:55.514Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Sai Ying Pun Okapi Goods Limited",
+      "role": "message",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "WhatsApp chat with Mrs Tam (Sai Ying Pun Okapi Goods Limited)",
+       "verified": true
+      }
+     },
+     "prev": "3b2f1b19d6e518292d96853d1519051431ffae601e593e339c48f39c224bca7b",
+     "hash": "d84254d1b478ded8a89ecda226cbb306570ca1cd3207c4491ee20eefe3634803"
+    }
+   }
+  },
+  {
+   "t": 38073,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 29,
+     "at": "2026-12-22T07:35:55.514Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "50",
+      "role": "message",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "Yes, 50% deposit, balance before shipment.",
+       "verified": true
+      }
+     },
+     "prev": "d84254d1b478ded8a89ecda226cbb306570ca1cd3207c4491ee20eefe3634803",
+     "hash": "3842bd955f78091a1f98076bb83c2ca2ccce67eb97bdac2739e50bd2ffd91a10"
+    }
+   }
+  },
+  {
+   "t": 38073,
+   "e": {
+    "type": "step",
+    "tool": "record_facts",
+    "input": {
+     "facts": [
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Sai Ying Pun Okapi Goods Limited",
+       "quote": "Sai Ying Pun Okapi Goods Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_country",
+       "value": "Hong Kong",
+       "quote": "Workshop 3, Example Yard, Yuen Long, Hong Kong"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_email",
+       "value": "sales@saiyingpunokapi.example",
+       "quote": "sales@saiyingpunokapi.example"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_phone",
+       "value": "+852 0100 9903",
+       "quote": "Tel +852 0100 9903"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_name",
+       "value": "Sai Ying Pun Okapi Goods Limited",
+       "quote": "Beneficiary Sai Ying Pun Okapi Goods Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_account",
+       "value": "012-228-713364",
+       "quote": "Account No. 012-228-713364"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank",
+       "value": "Harbour Crest Bank (Hong Kong) Limited",
+       "quote": "Bank Harbour Crest Bank (Hong Kong) Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_swift",
+       "value": "HCBKHKHH",
+       "quote": "SWIFT HCBKHKHH"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank_country",
+       "value": "Hong Kong",
+       "quote": "Bank address 18 Example Road Central, Hong Kong"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_no",
+       "value": "PO-2829",
+       "quote": "No. PO-2829"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_date",
+       "value": "2026-12-14",
+       "quote": "Date 2026-12-14"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Currency USD"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "total",
+       "value": "3442.80",
+       "quote": "Total USD 3,442.80"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "amount_due_now",
+       "value": "1721.40",
+       "quote": "Deposit due now (50%): USD 1,721.40"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payment_stage",
+       "value": "deposit",
+       "quote": "Deposit due now (50%)"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "50",
+       "quote": "Deposit due now (50%): USD 1,721.40"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Sai Ying Pun Okapi Goods Limited",
+       "quote": "To: Sai Ying Pun Okapi Goods Limited"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "total",
+       "value": "3442.80",
+       "quote": "Total USD 3,442.80"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Total USD 3,442.80"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "50",
+       "quote": "50% deposit before production"
+      },
+      {
+       "doc_id": "d3",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Sai Ying Pun Okapi Goods Limited",
+       "quote": "WhatsApp chat with Mrs Tam (Sai Ying Pun Okapi Goods Limited)"
+      },
+      {
+       "doc_id": "d3",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "50",
+       "quote": "Yes, 50% deposit, balance before shipment."
+      }
+     ]
+    },
+    "ok": true,
+    "note": "22 recorded"
+   }
+  },
+  {
+   "t": 38073,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 30,
+     "at": "2026-12-22T07:35:55.514Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d1",
+      "role": "order",
+      "items": [
+       {
+        "description": "Rattan armchair, natural",
+        "qty": 48,
+        "unit_price": 46,
+        "amount": 2208
+       },
+       {
+        "description": "Round side table 50 cm",
+        "qty": 36,
+        "unit_price": 21.5,
+        "amount": 774
+       },
+       {
+        "description": "Seat cushion, beige",
+        "qty": 96,
+        "unit_price": 4.8,
+        "amount": 460.8
+       }
+      ],
+      "total": 3442.8
+     },
+     "prev": "3842bd955f78091a1f98076bb83c2ca2ccce67eb97bdac2739e50bd2ffd91a10",
+     "hash": "484ed64bb7cb917d9813b430ac257a3f98d564b1576eeeb46bd836ec056249cc"
+    }
+   }
+  },
+  {
+   "t": 38073,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d1",
+     "items": [
+      {
+       "description": "Rattan armchair, natural",
+       "qty": 48,
+       "unit_price": 46,
+       "amount": 2208
+      },
+      {
+       "description": "Round side table 50 cm",
+       "qty": 36,
+       "unit_price": 21.5,
+       "amount": 774
+      },
+      {
+       "description": "Seat cushion, beige",
+       "qty": 96,
+       "unit_price": 4.8,
+       "amount": 460.8
+      }
+     ],
+     "total": 3442.8
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 38073,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 31,
+     "at": "2026-12-22T07:35:55.514Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d2",
+      "role": "invoice",
+      "items": [
+       {
+        "description": "Rattan armchair, natural",
+        "qty": 48,
+        "unit_price": 46,
+        "amount": 2208
+       },
+       {
+        "description": "Round side table 50 cm",
+        "qty": 36,
+        "unit_price": 21.5,
+        "amount": 774
+       },
+       {
+        "description": "Seat cushion, beige",
+        "qty": 96,
+        "unit_price": 4.8,
+        "amount": 460.8
+       }
+      ],
+      "total": 3442.8
+     },
+     "prev": "484ed64bb7cb917d9813b430ac257a3f98d564b1576eeeb46bd836ec056249cc",
+     "hash": "50f13735ef01929815d73a652493912c690bd8a460c8b26e33d3656e0a36fb66"
+    }
+   }
+  },
+  {
+   "t": 38073,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d2",
+     "items": [
+      {
+       "description": "Rattan armchair, natural",
+       "qty": 48,
+       "unit_price": 46,
+       "amount": 2208
+      },
+      {
+       "description": "Round side table 50 cm",
+       "qty": 36,
+       "unit_price": 21.5,
+       "amount": 774
+      },
+      {
+       "description": "Seat cushion, beige",
+       "qty": 96,
+       "unit_price": 4.8,
+       "amount": 460.8
+      }
+     ],
+     "total": 3442.8
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 38073,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 32,
+     "at": "2026-12-22T07:35:55.514Z",
+     "by": "agent",
+     "entry": {
+      "kind": "absent",
+      "field": "supplier_reg_no",
+      "doc": "d2",
+      "why": "No business registration number is printed on the invoice."
+     },
+     "prev": "50f13735ef01929815d73a652493912c690bd8a460c8b26e33d3656e0a36fb66",
+     "hash": "fbc3b1d58b66ffd7b6070148ffe874c083ea4d3aed3a663e1f428e4a953d33fe"
+    }
+   }
+  },
+  {
+   "t": 38073,
+   "e": {
+    "type": "step",
+    "tool": "mark_absent",
+    "input": {
+     "field": "supplier_reg_no",
+     "doc_id": "d2",
+     "why": "No business registration number is printed on the invoice."
+    },
+    "ok": true,
+    "note": "supplier_reg_no not shown"
+   }
+  },
+  {
+   "t": 38073,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 33,
+     "at": "2026-12-22T07:35:55.514Z",
+     "by": "agent",
+     "entry": {
+      "kind": "absent",
+      "field": "supplier_name_zh",
+      "doc": "d2",
+      "why": "No Chinese name is printed on the invoice."
+     },
+     "prev": "fbc3b1d58b66ffd7b6070148ffe874c083ea4d3aed3a663e1f428e4a953d33fe",
+     "hash": "90a18847efa1f8f1f4b2efab4d2183ee1af54195342a74361d8192f470e37031"
+    }
+   }
+  },
+  {
+   "t": 38073,
+   "e": {
+    "type": "step",
+    "tool": "mark_absent",
+    "input": {
+     "field": "supplier_name_zh",
+     "doc_id": "d2",
+     "why": "No Chinese name is printed on the invoice."
+    },
+    "ok": true,
+    "note": "supplier_name_zh not shown"
+   }
+  },
+  {
+   "t": 38073,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "ask",
+     "findings": [
+      {
+       "id": "first_order",
+       "severity": "ask",
+       "params": {},
+       "evidence": []
+      },
+      {
+       "id": "company_not_found",
+       "severity": "ask",
+       "params": {
+        "name": "Sai Ying Pun Okapi Goods Limited"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Sai Ying Pun Okapi Goods Limited",
+         "verified": true
+        },
+        {
+         "doc": "d1",
+         "page": 1,
+         "quote": "To: Sai Ying Pun Okapi Goods Limited",
+         "verified": true
+        },
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "WhatsApp chat with Mrs Tam (Sai Ying Pun Okapi Goods Limited)",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 40589,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 34,
+     "at": "2026-12-22T07:35:58.030Z",
+     "by": "agent",
+     "entry": {
+      "kind": "concern",
+      "type": "other",
+      "why": "The Hong Kong Companies Registry shows no live company matching this seller's name, and this is the first payment to them, so confirm the company's identity before paying.",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Sai Ying Pun Okapi Goods Limited",
+       "verified": true
+      }
+     },
+     "prev": "90a18847efa1f8f1f4b2efab4d2183ee1af54195342a74361d8192f470e37031",
+     "hash": "8f0f3636456b277200e4361257550a4694ced5e23abd4f005be9e085bddd764b"
+    }
+   }
+  },
+  {
+   "t": 40589,
+   "e": {
+    "type": "step",
+    "tool": "raise_concern",
+    "input": {
+     "type": "other",
+     "doc_id": "d2",
+     "page": 1,
+     "quote": "Sai Ying Pun Okapi Goods Limited",
+     "why": "The Hong Kong Companies Registry shows no live company matching this seller's name, and this is the first payment to them, so confirm the company's identity before paying."
+    },
+    "ok": true,
+    "note": "The Hong Kong Companies Registry shows no live company matching this seller's name, and this is the first payment to them, so confirm the company's identity before paying."
+   }
+  },
+  {
+   "t": 40589,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "ask",
+     "findings": [
+      {
+       "id": "first_order",
+       "severity": "ask",
+       "params": {},
+       "evidence": []
+      },
+      {
+       "id": "company_not_found",
+       "severity": "ask",
+       "params": {
+        "name": "Sai Ying Pun Okapi Goods Limited"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Sai Ying Pun Okapi Goods Limited",
+         "verified": true
+        },
+        {
+         "doc": "d1",
+         "page": 1,
+         "quote": "To: Sai Ying Pun Okapi Goods Limited",
+         "verified": true
+        },
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "WhatsApp chat with Mrs Tam (Sai Ying Pun Okapi Goods Limited)",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 41464,
+   "e": {
+    "type": "step",
+    "tool": "finish",
+    "input": {},
+    "ok": true,
+    "note": "Done"
+   }
+  },
+  {
+   "t": 41465,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "ask",
+     "findings": [
+      {
+       "id": "first_order",
+       "severity": "ask",
+       "params": {},
+       "evidence": []
+      },
+      {
+       "id": "company_not_found",
+       "severity": "ask",
+       "params": {
+        "name": "Sai Ying Pun Okapi Goods Limited"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Sai Ying Pun Okapi Goods Limited",
+         "verified": true
+        },
+        {
+         "doc": "d1",
+         "page": 1,
+         "quote": "To: Sai Ying Pun Okapi Goods Limited",
+         "verified": true
+        },
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "WhatsApp chat with Mrs Tam (Sai Ying Pun Okapi Goods Limited)",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 41465,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "ask",
+     "findings": [
+      {
+       "id": "first_order",
+       "severity": "ask",
+       "params": {},
+       "evidence": []
+      },
+      {
+       "id": "company_not_found",
+       "severity": "ask",
+       "params": {
+        "name": "Sai Ying Pun Okapi Goods Limited"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Sai Ying Pun Okapi Goods Limited",
+         "verified": true
+        },
+        {
+         "doc": "d1",
+         "page": 1,
+         "quote": "To: Sai Ying Pun Okapi Goods Limited",
+         "verified": true
+        },
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "WhatsApp chat with Mrs Tam (Sai Ying Pun Okapi Goods Limited)",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  }
+ ]
+}

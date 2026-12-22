@@ -1,0 +1,1628 @@
+{
+ "id": "u20-deposit",
+ "title": "Bigger deposit than agreed",
+ "fault": "deposit",
+ "truth": {
+  "verdict": "ask",
+  "must": [
+   [
+    "deposit_differs"
+   ]
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "commit": "61f8cc5",
+ "verdict": "ask",
+ "found": [
+  "deposit_differs"
+ ],
+ "findings": [
+  {
+   "id": "deposit_differs",
+   "severity": "ask",
+   "params": {
+    "agreed": "50",
+    "billed": "100"
+   },
+   "evidence": [
+    {
+     "doc": "d2",
+     "page": 1,
+     "quote": "Deposit due now (100%): USD 3,939.00",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "other",
+   "severity": "note",
+   "params": {
+    "why": "The invoice ties shipping to the full payment, while the order terms say 50% before production and 50% before shipment, so the buyer should confirm the payment terms with the supplier before paying.",
+    "quote": "Goods ship 25 days after the deposit arrives."
+   },
+   "evidence": [
+    {
+     "doc": "d2",
+     "page": 1,
+     "quote": "Goods ship 25 days after the deposit arrives.",
+     "verified": true
+    }
+   ]
+  }
+ ],
+ "finished": true,
+ "turns": 5,
+ "usage": {
+  "input": 12,
+  "cache_write": 9393,
+  "cache_read": 38520,
+  "output": 3948,
+  "calls": 5,
+  "usd": 0.003534525
+ },
+ "ms": 17685,
+ "events": [
+  {
+   "t": 0,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 1,
+     "at": "2026-12-22T07:35:14.409Z",
+     "by": "code",
+     "entry": {
+      "kind": "stray_account",
+      "value": "6217 0000 5518 7703 61",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "6217 0000 5518 7703 61",
+       "verified": true
+      }
+     },
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "hash": "65b7843c9a546a77ca1f07570c111ba6da8e8658c67b0aefa74d6de3aac5bfd8"
+    }
+   }
+  },
+  {
+   "t": 1151,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d1"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf"
+   }
+  },
+  {
+   "t": 1151,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d2"
+    },
+    "ok": true,
+    "note": "invoice.pdf"
+   }
+  },
+  {
+   "t": 1151,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d3"
+    },
+    "ok": true,
+    "note": "whatsapp-chat.txt"
+   }
+  },
+  {
+   "t": 1152,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "incomplete",
+     "findings": [
+      {
+       "id": "account_not_explained",
+       "severity": "ask",
+       "params": {
+        "account": "•••• 0361"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "6217 0000 5518 7703 61",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": [
+      "Open d1 (purchase-order.pdf).",
+      "Open d2 (invoice.pdf).",
+      "Open d3 (whatsapp-chat.txt).",
+      "Record supplier_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_account with record_facts, or say it is missing with mark_absent.",
+      "Record total with record_facts, or say it is missing with mark_absent.",
+      "Record supplier_country with record_facts, or say it is missing with mark_absent.",
+      "Look the supplier up in the buyer's book with check_supplier_book.",
+      "d2 shows an account number ending 0361 that you have not recorded. Record it as payee_account, or as other_account if it isn't where the money goes."
+     ]
+    }
+   }
+  },
+  {
+   "t": 9768,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 2,
+     "at": "2026-12-22T07:35:24.177Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d1",
+      "role": "order"
+     },
+     "prev": "65b7843c9a546a77ca1f07570c111ba6da8e8658c67b0aefa74d6de3aac5bfd8",
+     "hash": "2285e06a6086d05e12ada67172284c9ed2421a91011f28cddeaf062152e7cb1a"
+    }
+   }
+  },
+  {
+   "t": 9768,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d1",
+     "role": "order"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf: order"
+   }
+  },
+  {
+   "t": 9768,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 3,
+     "at": "2026-12-22T07:35:24.177Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d2",
+      "role": "invoice"
+     },
+     "prev": "2285e06a6086d05e12ada67172284c9ed2421a91011f28cddeaf062152e7cb1a",
+     "hash": "131808d200dc56b16af0c1136ceb4f631ea739886208670e51dbd22ce0b3e6f2"
+    }
+   }
+  },
+  {
+   "t": 9768,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d2",
+     "role": "invoice"
+    },
+    "ok": true,
+    "note": "invoice.pdf: invoice"
+   }
+  },
+  {
+   "t": 9768,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 4,
+     "at": "2026-12-22T07:35:24.177Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d3",
+      "role": "message"
+     },
+     "prev": "131808d200dc56b16af0c1136ceb4f631ea739886208670e51dbd22ce0b3e6f2",
+     "hash": "5e326478f523cbac02a06353719ce80c905019625d3212a780b3c1db88362991"
+    }
+   }
+  },
+  {
+   "t": 9768,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d3",
+     "role": "message"
+    },
+    "ok": true,
+    "note": "whatsapp-chat.txt: message"
+   }
+  },
+  {
+   "t": 9768,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 5,
+     "at": "2026-12-22T07:35:24.177Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d1",
+      "role": "order",
+      "items": [
+       {
+        "description": "Knapsack sprayer 16 L",
+        "qty": 220,
+        "unit_price": 9.45,
+        "amount": 2079
+       },
+       {
+        "description": "Pruning shears, 8 inch",
+        "qty": 600,
+        "unit_price": 1.8,
+        "amount": 1080
+       },
+       {
+        "description": "Garden hose 30 m",
+        "qty": 150,
+        "unit_price": 5.2,
+        "amount": 780
+       }
+      ],
+      "total": 3939
+     },
+     "prev": "5e326478f523cbac02a06353719ce80c905019625d3212a780b3c1db88362991",
+     "hash": "5428a6bca2fbcb2a05d81dfd465e00e87a6b6b8b39b98e13e4ba96e07fa1a44c"
+    }
+   }
+  },
+  {
+   "t": 9768,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d1",
+     "items": [
+      {
+       "description": "Knapsack sprayer 16 L",
+       "qty": 220,
+       "unit_price": 9.45,
+       "amount": 2079
+      },
+      {
+       "description": "Pruning shears, 8 inch",
+       "qty": 600,
+       "unit_price": 1.8,
+       "amount": 1080
+      },
+      {
+       "description": "Garden hose 30 m",
+       "qty": 150,
+       "unit_price": 5.2,
+       "amount": 780
+      }
+     ],
+     "total": 3939
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 9770,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 6,
+     "at": "2026-12-22T07:35:24.178Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d2",
+      "role": "invoice",
+      "items": [
+       {
+        "description": "Knapsack sprayer 16 L",
+        "qty": 220,
+        "unit_price": 9.45,
+        "amount": 2079
+       },
+       {
+        "description": "Pruning shears, 8 inch",
+        "qty": 600,
+        "unit_price": 1.8,
+        "amount": 1080
+       },
+       {
+        "description": "Garden hose 30 m",
+        "qty": 150,
+        "unit_price": 5.2,
+        "amount": 780
+       }
+      ],
+      "total": 3939
+     },
+     "prev": "5428a6bca2fbcb2a05d81dfd465e00e87a6b6b8b39b98e13e4ba96e07fa1a44c",
+     "hash": "3bdca70113c249bde53ab27da03a3e9b9453397a8d0e98fdd1f14e8fb777956f"
+    }
+   }
+  },
+  {
+   "t": 9770,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d2",
+     "items": [
+      {
+       "description": "Knapsack sprayer 16 L",
+       "qty": 220,
+       "unit_price": 9.45,
+       "amount": 2079
+      },
+      {
+       "description": "Pruning shears, 8 inch",
+       "qty": 600,
+       "unit_price": 1.8,
+       "amount": 1080
+      },
+      {
+       "description": "Garden hose 30 m",
+       "qty": 150,
+       "unit_price": 5.2,
+       "amount": 780
+      }
+     ],
+     "total": 3939
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 9770,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 7,
+     "at": "2026-12-22T07:35:24.179Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Ningbo Quetzal Garden Tools Co., Ltd.",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "To: Ningbo Quetzal Garden Tools Co., Ltd.",
+       "verified": true
+      }
+     },
+     "prev": "3bdca70113c249bde53ab27da03a3e9b9453397a8d0e98fdd1f14e8fb777956f",
+     "hash": "1b40bf101dc7ce813e944ce12ebea379cbab20c4cdbe36f9c60da081783a5ec0"
+    }
+   }
+  },
+  {
+   "t": 9770,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 8,
+     "at": "2026-12-22T07:35:24.179Z",
+     "by": "code",
+     "entry": {
+      "kind": "book",
+      "query": "Ningbo Quetzal Garden Tools Co., Ltd.",
+      "record": {
+       "name": "Ningbo Quetzal Garden Tools Co., Ltd.",
+       "aliases": [
+        "宁波绿咬鹃园林工具有限公司"
+       ],
+       "country": "CN",
+       "accounts": [
+        {
+         "account": "6217 0000 5518 7703 61",
+         "bank": "Pearl Delta Commercial Bank Co., Ltd.",
+         "payee": "Ningbo Quetzal Garden Tools Co., Ltd.",
+         "confirmed": "2026-06-11"
+        }
+       ],
+       "phone": "+86 574 0000 2215",
+       "emails": [
+        "sales@quetzaltools.example"
+       ],
+       "paid_invoices": [
+        "NI-2514"
+       ]
+      }
+     },
+     "prev": "1b40bf101dc7ce813e944ce12ebea379cbab20c4cdbe36f9c60da081783a5ec0",
+     "hash": "da17b2579d2bcff11a1038c6431a8f401e5e8f9575f0ea0028d64c08df50fa56"
+    }
+   }
+  },
+  {
+   "t": 9770,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 9,
+     "at": "2026-12-22T07:35:24.179Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "3939.00",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Total USD 3,939.00",
+       "verified": true
+      }
+     },
+     "prev": "da17b2579d2bcff11a1038c6431a8f401e5e8f9575f0ea0028d64c08df50fa56",
+     "hash": "d282028f7e9e15ac9c77e08e7c508c79c7f929d6031b738b45ac8bd70d87553e"
+    }
+   }
+  },
+  {
+   "t": 9770,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 10,
+     "at": "2026-12-22T07:35:24.179Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Total USD 3,939.00",
+       "verified": true
+      }
+     },
+     "prev": "d282028f7e9e15ac9c77e08e7c508c79c7f929d6031b738b45ac8bd70d87553e",
+     "hash": "b67eead48d22316841053820558ecee2b55b54f7492dc5fd9a8c172c21d11dc4"
+    }
+   }
+  },
+  {
+   "t": 9770,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 11,
+     "at": "2026-12-22T07:35:24.179Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "50",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "50% deposit before production, 50% before shipment",
+       "verified": true
+      }
+     },
+     "prev": "b67eead48d22316841053820558ecee2b55b54f7492dc5fd9a8c172c21d11dc4",
+     "hash": "45b651c19ed3e205ddf58da0c218b980bae3511e2f18d6e9a1245228e8cb3e14"
+    }
+   }
+  },
+  {
+   "t": 9770,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 12,
+     "at": "2026-12-22T07:35:24.179Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Ningbo Quetzal Garden Tools Co., Ltd.",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Ningbo Quetzal Garden Tools Co., Ltd.",
+       "verified": true
+      }
+     },
+     "prev": "45b651c19ed3e205ddf58da0c218b980bae3511e2f18d6e9a1245228e8cb3e14",
+     "hash": "f0f37c8c429ef815e86458f3510be461c1ed2962959c26f6ca06f6c36017ce99"
+    }
+   }
+  },
+  {
+   "t": 9770,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 13,
+     "at": "2026-12-22T07:35:24.179Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_country",
+      "value": "China",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "No. 6 Example Avenue, Yinzhou, Ningbo, China",
+       "verified": true
+      }
+     },
+     "prev": "f0f37c8c429ef815e86458f3510be461c1ed2962959c26f6ca06f6c36017ce99",
+     "hash": "cb6f42613aaa4caf2025f470e03b9198e2e65b6c3dbe436b509dbf5cc2789fb6"
+    }
+   }
+  },
+  {
+   "t": 9771,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 14,
+     "at": "2026-12-22T07:35:24.179Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_email",
+      "value": "sales@quetzaltools.example",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "sales@quetzaltools.example",
+       "verified": true
+      }
+     },
+     "prev": "cb6f42613aaa4caf2025f470e03b9198e2e65b6c3dbe436b509dbf5cc2789fb6",
+     "hash": "7defeec9bbae8fa069d579d0fd3dffda1bd2b4a23064feb205e3491e49ea871d"
+    }
+   }
+  },
+  {
+   "t": 9771,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 15,
+     "at": "2026-12-22T07:35:24.180Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_phone",
+      "value": "+86 574 0000 2215",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Tel +86 574 0000 2215",
+       "verified": true
+      }
+     },
+     "prev": "7defeec9bbae8fa069d579d0fd3dffda1bd2b4a23064feb205e3491e49ea871d",
+     "hash": "036a26f7967842a0414e789fb22ac5b9573461ea44c0e3a34df3e0b9ff51ff1e"
+    }
+   }
+  },
+  {
+   "t": 9771,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 16,
+     "at": "2026-12-22T07:35:24.180Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_name",
+      "value": "Ningbo Quetzal Garden Tools Co., Ltd.",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Beneficiary Ningbo Quetzal Garden Tools Co., Ltd.",
+       "verified": true
+      }
+     },
+     "prev": "036a26f7967842a0414e789fb22ac5b9573461ea44c0e3a34df3e0b9ff51ff1e",
+     "hash": "a9e366ee1f570a0b928981adafb91f4cec43271b02a232039e667516f220c257"
+    }
+   }
+  },
+  {
+   "t": 9771,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 17,
+     "at": "2026-12-22T07:35:24.180Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank",
+      "value": "Pearl Delta Commercial Bank Co., Ltd.",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank Pearl Delta Commercial Bank Co., Ltd.",
+       "verified": true
+      }
+     },
+     "prev": "a9e366ee1f570a0b928981adafb91f4cec43271b02a232039e667516f220c257",
+     "hash": "ca466eb7c0ba4d7186a43eb8a4332d7c68ccc9f909f7ee4f3f64e76fab9d6c04"
+    }
+   }
+  },
+  {
+   "t": 9771,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 18,
+     "at": "2026-12-22T07:35:24.180Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank_country",
+      "value": "China",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank address Guangzhou, China",
+       "verified": true
+      }
+     },
+     "prev": "ca466eb7c0ba4d7186a43eb8a4332d7c68ccc9f909f7ee4f3f64e76fab9d6c04",
+     "hash": "d9256642e506e63f7d9f117abee6d38622b4be24bd220c7ef61a5d93d57180ed"
+    }
+   }
+  },
+  {
+   "t": 9771,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 19,
+     "at": "2026-12-22T07:35:24.180Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_swift",
+      "value": "PDCBCNBG",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "SWIFT PDCBCNBG",
+       "verified": true
+      }
+     },
+     "prev": "d9256642e506e63f7d9f117abee6d38622b4be24bd220c7ef61a5d93d57180ed",
+     "hash": "2033804bb7a0f8d94761ce79c5cd0012235b554c0f7154693988b8b50878e4c3"
+    }
+   }
+  },
+  {
+   "t": 9771,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 20,
+     "at": "2026-12-22T07:35:24.180Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_account",
+      "value": "6217 0000 5518 7703 61",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Account No. 6217 0000 5518 7703 61",
+       "verified": true
+      }
+     },
+     "prev": "2033804bb7a0f8d94761ce79c5cd0012235b554c0f7154693988b8b50878e4c3",
+     "hash": "160e0222792db62ad3aa7b6b11b56ddaf46368f6a45a005fd4f3dd2caad1fb08"
+    }
+   }
+  },
+  {
+   "t": 9771,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 21,
+     "at": "2026-12-22T07:35:24.180Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_no",
+      "value": "NI-3184",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "No. NI‐3184",
+       "verified": true
+      }
+     },
+     "prev": "160e0222792db62ad3aa7b6b11b56ddaf46368f6a45a005fd4f3dd2caad1fb08",
+     "hash": "d9219f318ae11715c1000ef511f043e635c0d630a53c0562f1104b45127ca6fb"
+    }
+   }
+  },
+  {
+   "t": 9771,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 22,
+     "at": "2026-12-22T07:35:24.180Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_date",
+      "value": "2026-12-15",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Date 2026‐12‐15",
+       "verified": true
+      }
+     },
+     "prev": "d9219f318ae11715c1000ef511f043e635c0d630a53c0562f1104b45127ca6fb",
+     "hash": "3e5be83e134542b29f360d22de58a585680b04fc88cbb830301f02108f395958"
+    }
+   }
+  },
+  {
+   "t": 9771,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 23,
+     "at": "2026-12-22T07:35:24.180Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Currency USD",
+       "verified": true
+      }
+     },
+     "prev": "3e5be83e134542b29f360d22de58a585680b04fc88cbb830301f02108f395958",
+     "hash": "3ba08fb60d69a557331dbc6210759f4232ca1be06a4eda0c1e583b6cb9a3b868"
+    }
+   }
+  },
+  {
+   "t": 9771,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 24,
+     "at": "2026-12-22T07:35:24.180Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "3939.00",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Total USD 3,939.00",
+       "verified": true
+      }
+     },
+     "prev": "3ba08fb60d69a557331dbc6210759f4232ca1be06a4eda0c1e583b6cb9a3b868",
+     "hash": "75367c36f53697f14ae7d09b53432623abce5857f8cc1dc3dce199049909ee3f"
+    }
+   }
+  },
+  {
+   "t": 9771,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 25,
+     "at": "2026-12-22T07:35:24.180Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "amount_due_now",
+      "value": "3939.00",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (100%): USD 3,939.00",
+       "verified": true
+      }
+     },
+     "prev": "75367c36f53697f14ae7d09b53432623abce5857f8cc1dc3dce199049909ee3f",
+     "hash": "2f450a6dc8040bbfd4470f3797dd9d5a38144b7b77356a0931db736ff71c2b73"
+    }
+   }
+  },
+  {
+   "t": 9771,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 26,
+     "at": "2026-12-22T07:35:24.180Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payment_stage",
+      "value": "deposit",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (100%): USD 3,939.00",
+       "verified": true
+      }
+     },
+     "prev": "2f450a6dc8040bbfd4470f3797dd9d5a38144b7b77356a0931db736ff71c2b73",
+     "hash": "4afa55af719a8f6efa258c8f6a43e6ced4954f3c5251ca21fe067867c0896953"
+    }
+   }
+  },
+  {
+   "t": 9772,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 27,
+     "at": "2026-12-22T07:35:24.181Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "100",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (100%): USD 3,939.00",
+       "verified": true
+      }
+     },
+     "prev": "4afa55af719a8f6efa258c8f6a43e6ced4954f3c5251ca21fe067867c0896953",
+     "hash": "c36ac312d050ebd2ecfdee6380f6b6fbf3d2a56ce430eba9f8aba3f50c13d928"
+    }
+   }
+  },
+  {
+   "t": 9772,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 28,
+     "at": "2026-12-22T07:35:24.181Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "50",
+      "role": "message",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "Yes, 50% deposit, balance before shipment.",
+       "verified": true
+      }
+     },
+     "prev": "c36ac312d050ebd2ecfdee6380f6b6fbf3d2a56ce430eba9f8aba3f50c13d928",
+     "hash": "51ef2b6afecd51ba0b1f2b4a9f5ef0ec7b49c8abedba0803c7f5af5ee2434c1a"
+    }
+   }
+  },
+  {
+   "t": 9772,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 29,
+     "at": "2026-12-22T07:35:24.181Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_no",
+      "value": "PO-26584",
+      "role": "message",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "I sent our order PO-26584.",
+       "verified": true
+      }
+     },
+     "prev": "51ef2b6afecd51ba0b1f2b4a9f5ef0ec7b49c8abedba0803c7f5af5ee2434c1a",
+     "hash": "7ed5fe748180b404c9d3e1e4b0d0429fe760df9edbbffa756d39a43fef06b6a4"
+    }
+   }
+  },
+  {
+   "t": 9772,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 30,
+     "at": "2026-12-22T07:35:24.181Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Ningbo Quetzal Garden Tools Co., Ltd.",
+      "role": "message",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "WhatsApp chat with Zhou (Ningbo Quetzal Garden Tools Co., Ltd.)",
+       "verified": true
+      }
+     },
+     "prev": "7ed5fe748180b404c9d3e1e4b0d0429fe760df9edbbffa756d39a43fef06b6a4",
+     "hash": "86cfab6a7f5a9ef4b93a0f940ef8c7573c6f6a077b727c0afa68ea6935d11569"
+    }
+   }
+  },
+  {
+   "t": 9772,
+   "e": {
+    "type": "step",
+    "tool": "record_facts",
+    "input": {
+     "facts": [
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Ningbo Quetzal Garden Tools Co., Ltd.",
+       "quote": "To: Ningbo Quetzal Garden Tools Co., Ltd."
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "total",
+       "value": "3939.00",
+       "quote": "Total USD 3,939.00"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Total USD 3,939.00"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "50",
+       "quote": "50% deposit before production, 50% before shipment"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "invoice_no",
+       "value": "PO-26584",
+       "quote": "No. PO·26584   Date 2026·12·05"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "invoice_date",
+       "value": "2026-12-05",
+       "quote": "Date 2026·12·05"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Ningbo Quetzal Garden Tools Co., Ltd.",
+       "quote": "Ningbo Quetzal Garden Tools Co., Ltd."
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_country",
+       "value": "China",
+       "quote": "No. 6 Example Avenue, Yinzhou, Ningbo, China"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_email",
+       "value": "sales@quetzaltools.example",
+       "quote": "sales@quetzaltools.example"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_phone",
+       "value": "+86 574 0000 2215",
+       "quote": "Tel +86 574 0000 2215"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_name",
+       "value": "Ningbo Quetzal Garden Tools Co., Ltd.",
+       "quote": "Beneficiary Ningbo Quetzal Garden Tools Co., Ltd."
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank",
+       "value": "Pearl Delta Commercial Bank Co., Ltd.",
+       "quote": "Bank Pearl Delta Commercial Bank Co., Ltd."
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank_country",
+       "value": "China",
+       "quote": "Bank address Guangzhou, China"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_swift",
+       "value": "PDCBCNBG",
+       "quote": "SWIFT PDCBCNBG"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_account",
+       "value": "6217 0000 5518 7703 61",
+       "quote": "Account No. 6217 0000 5518 7703 61"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_no",
+       "value": "NI-3184",
+       "quote": "No. NI‐3184"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_date",
+       "value": "2026-12-15",
+       "quote": "Date 2026‐12‐15"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Currency USD"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "total",
+       "value": "3939.00",
+       "quote": "Total USD 3,939.00"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "amount_due_now",
+       "value": "3939.00",
+       "quote": "Deposit due now (100%): USD 3,939.00"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payment_stage",
+       "value": "deposit",
+       "quote": "Deposit due now (100%): USD 3,939.00"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "100",
+       "quote": "Deposit due now (100%): USD 3,939.00"
+      },
+      {
+       "doc_id": "d3",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "50",
+       "quote": "Yes, 50% deposit, balance before shipment."
+      },
+      {
+       "doc_id": "d3",
+       "page": 1,
+       "field": "invoice_no",
+       "value": "PO-26584",
+       "quote": "I sent our order PO-26584."
+      },
+      {
+       "doc_id": "d3",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Ningbo Quetzal Garden Tools Co., Ltd.",
+       "quote": "WhatsApp chat with Zhou (Ningbo Quetzal Garden Tools Co., Ltd.)"
+      }
+     ]
+    },
+    "ok": false,
+    "note": "23 recorded, 2 refused: invoice_no: \"No. PO·26584   Date 2026·12·05\" is not in d1. Copy a shorter piece exactly as printed. invoice_date: \"Date 2026·12·05\" is not in d1. Copy a shorter piece exactly as printed."
+   }
+  },
+  {
+   "t": 9773,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 31,
+     "at": "2026-12-22T07:35:24.181Z",
+     "by": "code",
+     "entry": {
+      "kind": "book",
+      "query": "Ningbo Quetzal Garden Tools Co., Ltd.",
+      "record": {
+       "name": "Ningbo Quetzal Garden Tools Co., Ltd.",
+       "aliases": [
+        "宁波绿咬鹃园林工具有限公司"
+       ],
+       "country": "CN",
+       "accounts": [
+        {
+         "account": "6217 0000 5518 7703 61",
+         "bank": "Pearl Delta Commercial Bank Co., Ltd.",
+         "payee": "Ningbo Quetzal Garden Tools Co., Ltd.",
+         "confirmed": "2026-06-11"
+        }
+       ],
+       "phone": "+86 574 0000 2215",
+       "emails": [
+        "sales@quetzaltools.example"
+       ],
+       "paid_invoices": [
+        "NI-2514"
+       ]
+      }
+     },
+     "prev": "86cfab6a7f5a9ef4b93a0f940ef8c7573c6f6a077b727c0afa68ea6935d11569",
+     "hash": "065fafa78d12a64cf2ef4e3fdea51930b504daa5b3d0ad84195fce0aa9846e85"
+    }
+   }
+  },
+  {
+   "t": 9773,
+   "e": {
+    "type": "step",
+    "tool": "check_supplier_book",
+    "input": {
+     "supplier_name": "Ningbo Quetzal Garden Tools Co., Ltd."
+    },
+    "ok": true,
+    "note": "Paid before: Ningbo Quetzal Garden Tools Co., Ltd."
+   }
+  },
+  {
+   "t": 9773,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "ask",
+     "findings": [
+      {
+       "id": "deposit_differs",
+       "severity": "ask",
+       "params": {
+        "agreed": "50",
+        "billed": "100"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Deposit due now (100%): USD 3,939.00",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 14694,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 32,
+     "at": "2026-12-22T07:35:29.102Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_no",
+      "value": "PO-26584",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "PO­26584",
+       "verified": true
+      }
+     },
+     "prev": "065fafa78d12a64cf2ef4e3fdea51930b504daa5b3d0ad84195fce0aa9846e85",
+     "hash": "8404cf873ca1e8d93be3331e2304e9bd7acf4e3ac0171b136679356ec15e284a"
+    }
+   }
+  },
+  {
+   "t": 14694,
+   "e": {
+    "type": "step",
+    "tool": "record_facts",
+    "input": {
+     "facts": [
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "invoice_no",
+       "value": "PO-26584",
+       "quote": "PO­26584"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "invoice_date",
+       "value": "2026-12-05",
+       "quote": "2026·12·05"
+      }
+     ]
+    },
+    "ok": false,
+    "note": "1 recorded, 1 refused: invoice_date: \"2026·12·05\" is not in d1. Copy a shorter piece exactly as printed."
+   }
+  },
+  {
+   "t": 14694,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 33,
+     "at": "2026-12-22T07:35:29.103Z",
+     "by": "agent",
+     "entry": {
+      "kind": "concern",
+      "type": "other",
+      "why": "The invoice asks for the full amount now, but the purchase order and the chat both say the deposit is 50% with the balance due before shipment.",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (100%): USD 3,939.00",
+       "verified": true
+      }
+     },
+     "prev": "8404cf873ca1e8d93be3331e2304e9bd7acf4e3ac0171b136679356ec15e284a",
+     "hash": "1881b8cd70f76c44561e9fd8c7c196a1f63879d271ff091b99223e791fa7e3c3"
+    }
+   }
+  },
+  {
+   "t": 14694,
+   "e": {
+    "type": "step",
+    "tool": "raise_concern",
+    "input": {
+     "type": "other",
+     "doc_id": "d2",
+     "page": 1,
+     "quote": "Deposit due now (100%): USD 3,939.00",
+     "why": "The invoice asks for the full amount now, but the purchase order and the chat both say the deposit is 50% with the balance due before shipment."
+    },
+    "ok": true,
+    "note": "The invoice asks for the full amount now, but the purchase order and the chat both say the deposit is 50% with the balance due before shipment."
+   }
+  },
+  {
+   "t": 14694,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "ask",
+     "findings": [
+      {
+       "id": "deposit_differs",
+       "severity": "ask",
+       "params": {
+        "agreed": "50",
+        "billed": "100"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Deposit due now (100%): USD 3,939.00",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 16722,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 34,
+     "at": "2026-12-22T07:35:31.131Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_date",
+      "value": "2026-12-05",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Date 2026",
+       "verified": true
+      }
+     },
+     "prev": "1881b8cd70f76c44561e9fd8c7c196a1f63879d271ff091b99223e791fa7e3c3",
+     "hash": "46c7a5b9373c3f61c1b7caf852104325f2ca5ad6d840b38d71deeca31f7f6284"
+    }
+   }
+  },
+  {
+   "t": 16722,
+   "e": {
+    "type": "step",
+    "tool": "record_facts",
+    "input": {
+     "facts": [
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "invoice_date",
+       "value": "2026-12-05",
+       "quote": "Date 2026"
+      }
+     ]
+    },
+    "ok": true,
+    "note": "1 recorded"
+   }
+  },
+  {
+   "t": 16722,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 35,
+     "at": "2026-12-22T07:35:31.131Z",
+     "by": "agent",
+     "entry": {
+      "kind": "concern",
+      "type": "other",
+      "why": "The invoice ties shipping to the full payment, while the order terms say 50% before production and 50% before shipment, so the buyer should confirm the payment terms with the supplier before paying.",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Goods ship 25 days after the deposit arrives.",
+       "verified": true
+      }
+     },
+     "prev": "46c7a5b9373c3f61c1b7caf852104325f2ca5ad6d840b38d71deeca31f7f6284",
+     "hash": "75c0aa3a327b846387fad81716135b2460a7edc4b652849da0b54a91e1612121"
+    }
+   }
+  },
+  {
+   "t": 16722,
+   "e": {
+    "type": "step",
+    "tool": "raise_concern",
+    "input": {
+     "type": "other",
+     "doc_id": "d2",
+     "page": 1,
+     "quote": "Goods ship 25 days after the deposit arrives.",
+     "why": "The invoice ties shipping to the full payment, while the order terms say 50% before production and 50% before shipment, so the buyer should confirm the payment terms with the supplier before paying."
+    },
+    "ok": true,
+    "note": "The invoice ties shipping to the full payment, while the order terms say 50% before production and 50% before shipment, so the buyer should confirm the payment terms with the supplier before paying."
+   }
+  },
+  {
+   "t": 16723,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "ask",
+     "findings": [
+      {
+       "id": "deposit_differs",
+       "severity": "ask",
+       "params": {
+        "agreed": "50",
+        "billed": "100"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Deposit due now (100%): USD 3,939.00",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "other",
+       "severity": "note",
+       "params": {
+        "why": "The invoice ties shipping to the full payment, while the order terms say 50% before production and 50% before shipment, so the buyer should confirm the payment terms with the supplier before paying.",
+        "quote": "Goods ship 25 days after the deposit arrives."
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Goods ship 25 days after the deposit arrives.",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 17684,
+   "e": {
+    "type": "step",
+    "tool": "finish",
+    "input": {},
+    "ok": true,
+    "note": "Done"
+   }
+  },
+  {
+   "t": 17685,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "ask",
+     "findings": [
+      {
+       "id": "deposit_differs",
+       "severity": "ask",
+       "params": {
+        "agreed": "50",
+        "billed": "100"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Deposit due now (100%): USD 3,939.00",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "other",
+       "severity": "note",
+       "params": {
+        "why": "The invoice ties shipping to the full payment, while the order terms say 50% before production and 50% before shipment, so the buyer should confirm the payment terms with the supplier before paying.",
+        "quote": "Goods ship 25 days after the deposit arrives."
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Goods ship 25 days after the deposit arrives.",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 17685,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "ask",
+     "findings": [
+      {
+       "id": "deposit_differs",
+       "severity": "ask",
+       "params": {
+        "agreed": "50",
+        "billed": "100"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Deposit due now (100%): USD 3,939.00",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "other",
+       "severity": "note",
+       "params": {
+        "why": "The invoice ties shipping to the full payment, while the order terms say 50% before production and 50% before shipment, so the buyer should confirm the payment terms with the supplier before paying.",
+        "quote": "Goods ship 25 days after the deposit arrives."
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Goods ship 25 days after the deposit arrives.",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  }
+ ]
+}

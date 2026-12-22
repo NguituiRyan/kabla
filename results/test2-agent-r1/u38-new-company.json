@@ -1,0 +1,1481 @@
+{
+ "id": "u38-new-company",
+ "title": "Company is a few months old",
+ "fault": "new-company",
+ "truth": {
+  "verdict": "ask",
+  "must": [
+   [
+    "company_very_new"
+   ]
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "commit": "61f8cc5",
+ "verdict": "ask",
+ "found": [
+  "first_order",
+  "company_very_new"
+ ],
+ "findings": [
+  {
+   "id": "first_order",
+   "severity": "ask",
+   "params": {},
+   "evidence": []
+  },
+  {
+   "id": "company_very_new",
+   "severity": "ask",
+   "params": {
+    "date": "03-08-2026"
+   },
+   "evidence": []
+  },
+  {
+   "id": "other",
+   "severity": "note",
+   "params": {
+    "why": "The Companies Registry shows this seller was incorporated on 03-08-2026, which does not fit a claim of trading since 2009; ask the seller to explain before paying.",
+    "quote": "Trusted exporter since 2009."
+   },
+   "evidence": [
+    {
+     "doc": "d2",
+     "page": 1,
+     "quote": "Trusted exporter since 2009.",
+     "verified": true
+    }
+   ]
+  }
+ ],
+ "finished": true,
+ "turns": 4,
+ "usage": {
+  "input": 10,
+  "cache_write": 8601,
+  "cache_read": 26593,
+  "output": 3360,
+  "calls": 4,
+  "usd": 0.003022055
+ },
+ "ms": 14614,
+ "events": [
+  {
+   "t": 0,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 1,
+     "at": "2026-12-22T07:36:05.227Z",
+     "by": "code",
+     "entry": {
+      "kind": "stray_account",
+      "value": "012314550918",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "012314550918",
+       "verified": true
+      }
+     },
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "hash": "39061f2c25bb5a2b611be2d938190d3cacd408a679c12137b9bcb0dd22997e1b"
+    }
+   }
+  },
+  {
+   "t": 1272,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d1"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf"
+   }
+  },
+  {
+   "t": 1272,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d2"
+    },
+    "ok": true,
+    "note": "invoice.pdf"
+   }
+  },
+  {
+   "t": 1272,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d3"
+    },
+    "ok": true,
+    "note": "whatsapp-chat.txt"
+   }
+  },
+  {
+   "t": 1272,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "incomplete",
+     "findings": [
+      {
+       "id": "account_not_explained",
+       "severity": "ask",
+       "params": {
+        "account": "•••• 0918"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "012314550918",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": [
+      "Open d1 (purchase-order.pdf).",
+      "Open d2 (invoice.pdf).",
+      "Open d3 (whatsapp-chat.txt).",
+      "Record supplier_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_account with record_facts, or say it is missing with mark_absent.",
+      "Record total with record_facts, or say it is missing with mark_absent.",
+      "Record supplier_country with record_facts, or say it is missing with mark_absent.",
+      "Look the supplier up in the buyer's book with check_supplier_book.",
+      "d2 shows an account number ending 0918 that you have not recorded. Record it as payee_account, or as other_account if it isn't where the money goes."
+     ]
+    }
+   }
+  },
+  {
+   "t": 11467,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 2,
+     "at": "2026-12-22T07:36:16.694Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d1",
+      "role": "order"
+     },
+     "prev": "39061f2c25bb5a2b611be2d938190d3cacd408a679c12137b9bcb0dd22997e1b",
+     "hash": "8d76cf7480e235a9e02b1f1593bf2321c007e5ad3d9a5e8ed64cc28366a14cfd"
+    }
+   }
+  },
+  {
+   "t": 11467,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d1",
+     "role": "order"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf: order"
+   }
+  },
+  {
+   "t": 11467,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 3,
+     "at": "2026-12-22T07:36:16.694Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d2",
+      "role": "invoice"
+     },
+     "prev": "8d76cf7480e235a9e02b1f1593bf2321c007e5ad3d9a5e8ed64cc28366a14cfd",
+     "hash": "f6d3a66c9560e85a9c21a7966667d28c7346e00b53a56f39753dfd0d6d3cc612"
+    }
+   }
+  },
+  {
+   "t": 11467,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d2",
+     "role": "invoice"
+    },
+    "ok": true,
+    "note": "invoice.pdf: invoice"
+   }
+  },
+  {
+   "t": 11467,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 4,
+     "at": "2026-12-22T07:36:16.694Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d3",
+      "role": "message"
+     },
+     "prev": "f6d3a66c9560e85a9c21a7966667d28c7346e00b53a56f39753dfd0d6d3cc612",
+     "hash": "7f2edb3e8c146c228bf4c3c42ba75e6252943f1a5d179b293635554a3abb21f5"
+    }
+   }
+  },
+  {
+   "t": 11467,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d3",
+     "role": "message"
+    },
+    "ok": true,
+    "note": "whatsapp-chat.txt: message"
+   }
+  },
+  {
+   "t": 11467,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 5,
+     "at": "2026-12-22T07:36:16.694Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Ma On Shan Ibis Supplies Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Ma On Shan Ibis Supplies Limited",
+       "verified": true
+      }
+     },
+     "prev": "7f2edb3e8c146c228bf4c3c42ba75e6252943f1a5d179b293635554a3abb21f5",
+     "hash": "be275373cb8e64814b43b4aa1c4787d7b96177af75d852955026ff04cb28613b"
+    }
+   }
+  },
+  {
+   "t": 11467,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 6,
+     "at": "2026-12-22T07:36:16.694Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_reg_no",
+      "value": "99000089",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Business Registration No. 99000089",
+       "verified": true
+      }
+     },
+     "prev": "be275373cb8e64814b43b4aa1c4787d7b96177af75d852955026ff04cb28613b",
+     "hash": "cea80830cb9e85497e8458fd2840443ad97faabc47150a26f5eb81c7091444ad"
+    }
+   }
+  },
+  {
+   "t": 11467,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 7,
+     "at": "2026-12-22T07:36:16.694Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_country",
+      "value": "Hong Kong",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Shop 12, Example Market Building, Yau Ma Tei, Hong Kong",
+       "verified": true
+      }
+     },
+     "prev": "cea80830cb9e85497e8458fd2840443ad97faabc47150a26f5eb81c7091444ad",
+     "hash": "0eb7bc875933f9e287c5d881cbb4e2aae15490677eb280ca51a7276499ebfbed"
+    }
+   }
+  },
+  {
+   "t": 11467,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 8,
+     "at": "2026-12-22T07:36:16.694Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_email",
+      "value": "sales@mosibis.example",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "sales@mosibis.example",
+       "verified": true
+      }
+     },
+     "prev": "0eb7bc875933f9e287c5d881cbb4e2aae15490677eb280ca51a7276499ebfbed",
+     "hash": "01b9e943c325dcd0514fd48293800da97f4e7a8c81cedc32c1c31bdbacaa1ff9"
+    }
+   }
+  },
+  {
+   "t": 11467,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 9,
+     "at": "2026-12-22T07:36:16.694Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_phone",
+      "value": "+852 0100 7781",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Tel +852 0100 7781",
+       "verified": true
+      }
+     },
+     "prev": "01b9e943c325dcd0514fd48293800da97f4e7a8c81cedc32c1c31bdbacaa1ff9",
+     "hash": "65afa095a60e642619d08de6a24e60a5f479db5756c9253fc5218aa8e0853156"
+    }
+   }
+  },
+  {
+   "t": 11467,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 10,
+     "at": "2026-12-22T07:36:16.694Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_no",
+      "value": "TA-3116",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "No. TA­3116",
+       "verified": true
+      }
+     },
+     "prev": "65afa095a60e642619d08de6a24e60a5f479db5756c9253fc5218aa8e0853156",
+     "hash": "cc6db8277f6ad663c2f531679eed74a3ec544a84b015dfc9f9c61fd5ff4e28ea"
+    }
+   }
+  },
+  {
+   "t": 11467,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 11,
+     "at": "2026-12-22T07:36:16.694Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_date",
+      "value": "2026-12-16",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Date 2026­12­16",
+       "verified": true
+      }
+     },
+     "prev": "cc6db8277f6ad663c2f531679eed74a3ec544a84b015dfc9f9c61fd5ff4e28ea",
+     "hash": "9260ba4e294b1ea95951a3933c1798e717111c1148dfe46d958041ab4f4b84bc"
+    }
+   }
+  },
+  {
+   "t": 11467,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 12,
+     "at": "2026-12-22T07:36:16.694Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Currency USD",
+       "verified": true
+      }
+     },
+     "prev": "9260ba4e294b1ea95951a3933c1798e717111c1148dfe46d958041ab4f4b84bc",
+     "hash": "4c6b8be9b63b9c1d20ad07b29d3af1f6e1486fcbb8bc7385afaabf304fd09221"
+    }
+   }
+  },
+  {
+   "t": 11467,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 13,
+     "at": "2026-12-22T07:36:16.694Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "2776.50",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Total USD 2,776.50",
+       "verified": true
+      }
+     },
+     "prev": "4c6b8be9b63b9c1d20ad07b29d3af1f6e1486fcbb8bc7385afaabf304fd09221",
+     "hash": "75cfc93a6fcc89d018bec17334ac593c51ff8605a911bd7a15e2419cc6440524"
+    }
+   }
+  },
+  {
+   "t": 11467,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 14,
+     "at": "2026-12-22T07:36:16.694Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "amount_due_now",
+      "value": "1388.25",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (50%): USD 1,388.25",
+       "verified": true
+      }
+     },
+     "prev": "75cfc93a6fcc89d018bec17334ac593c51ff8605a911bd7a15e2419cc6440524",
+     "hash": "3c150d40a722cbb2972420262072302973ca93b9568357b87c5e8e1d9e5cd27b"
+    }
+   }
+  },
+  {
+   "t": 11467,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 15,
+     "at": "2026-12-22T07:36:16.694Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payment_stage",
+      "value": "deposit",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (50%)",
+       "verified": true
+      }
+     },
+     "prev": "3c150d40a722cbb2972420262072302973ca93b9568357b87c5e8e1d9e5cd27b",
+     "hash": "9a30ed042452a0508aebcb4ea8f0ef0cb91f9a8d6784f2083d98ff53c353ca0f"
+    }
+   }
+  },
+  {
+   "t": 11467,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 16,
+     "at": "2026-12-22T07:36:16.694Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "50",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (50%): USD 1,388.25",
+       "verified": true
+      }
+     },
+     "prev": "9a30ed042452a0508aebcb4ea8f0ef0cb91f9a8d6784f2083d98ff53c353ca0f",
+     "hash": "6d3fdedd7ad549cebd015550d2a6cf5e26aaf582caf518bd52a870fd9e4a2ad0"
+    }
+   }
+  },
+  {
+   "t": 11467,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 17,
+     "at": "2026-12-22T07:36:16.694Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_name",
+      "value": "Ma On Shan Ibis Supplies Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Beneficiary Ma On Shan Ibis Supplies Limited",
+       "verified": true
+      }
+     },
+     "prev": "6d3fdedd7ad549cebd015550d2a6cf5e26aaf582caf518bd52a870fd9e4a2ad0",
+     "hash": "8b28de1499fae8b1a2682fc1265631ad446ae85fd3a22eb957e52b72dc516103"
+    }
+   }
+  },
+  {
+   "t": 11467,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 18,
+     "at": "2026-12-22T07:36:16.694Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank",
+      "value": "Harbour Crest Bank (Hong Kong) Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank Harbour Crest Bank (Hong Kong) Limited",
+       "verified": true
+      }
+     },
+     "prev": "8b28de1499fae8b1a2682fc1265631ad446ae85fd3a22eb957e52b72dc516103",
+     "hash": "c008a2fc9da79e4b21968696a6d2360550f68c74ec5e927e6af0d58d0e3de30a"
+    }
+   }
+  },
+  {
+   "t": 11467,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 19,
+     "at": "2026-12-22T07:36:16.694Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_account",
+      "value": "012-314-550918",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Account No. 012­314­550918",
+       "verified": true
+      }
+     },
+     "prev": "c008a2fc9da79e4b21968696a6d2360550f68c74ec5e927e6af0d58d0e3de30a",
+     "hash": "408362ca6f4e1e52631a5166567fa551f16566f2178e32c33301161a54af3224"
+    }
+   }
+  },
+  {
+   "t": 11467,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 20,
+     "at": "2026-12-22T07:36:16.694Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_swift",
+      "value": "HCBKHKHH",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "SWIFT HCBKHKHH",
+       "verified": true
+      }
+     },
+     "prev": "408362ca6f4e1e52631a5166567fa551f16566f2178e32c33301161a54af3224",
+     "hash": "bd04da8a3fd73d6eac7de6c91200b5218ae277c87d55c37f8dcdd44dead9e123"
+    }
+   }
+  },
+  {
+   "t": 11467,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 21,
+     "at": "2026-12-22T07:36:16.694Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank_country",
+      "value": "Hong Kong",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank address 18 Example Road Central, Hong Kong",
+       "verified": true
+      }
+     },
+     "prev": "bd04da8a3fd73d6eac7de6c91200b5218ae277c87d55c37f8dcdd44dead9e123",
+     "hash": "c3493b3e601b636b03d8e72dd4c25b618bead6fed18a021b70add8ad33ea3f79"
+    }
+   }
+  },
+  {
+   "t": 11467,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 22,
+     "at": "2026-12-22T07:36:16.694Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Ma On Shan Ibis Supplies Limited",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "To: Ma On Shan Ibis Supplies Limited",
+       "verified": true
+      }
+     },
+     "prev": "c3493b3e601b636b03d8e72dd4c25b618bead6fed18a021b70add8ad33ea3f79",
+     "hash": "a0b82614aaf731c287052ed6cef608f81c7f59e7c9a77c5a4234f7355aa98c14"
+    }
+   }
+  },
+  {
+   "t": 11467,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 23,
+     "at": "2026-12-22T07:36:16.694Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "2776.50",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Total USD 2,776.50",
+       "verified": true
+      }
+     },
+     "prev": "a0b82614aaf731c287052ed6cef608f81c7f59e7c9a77c5a4234f7355aa98c14",
+     "hash": "418673e41600a8e920bd3e579d91670b5338135ffec897548d0f2c75072bb9ef"
+    }
+   }
+  },
+  {
+   "t": 11467,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 24,
+     "at": "2026-12-22T07:36:16.694Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Total USD 2,776.50",
+       "verified": true
+      }
+     },
+     "prev": "418673e41600a8e920bd3e579d91670b5338135ffec897548d0f2c75072bb9ef",
+     "hash": "5bc5c8bb2c2f5745a04aa16ba5787e54d995bbb87651d0b53af8db5dec20b143"
+    }
+   }
+  },
+  {
+   "t": 11467,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 25,
+     "at": "2026-12-22T07:36:16.694Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "50",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "50% deposit before production",
+       "verified": true
+      }
+     },
+     "prev": "5bc5c8bb2c2f5745a04aa16ba5787e54d995bbb87651d0b53af8db5dec20b143",
+     "hash": "3d7ced250d0486ef3a25adca9d56a9ecfb1b5f9706258a1b5c74384014370815"
+    }
+   }
+  },
+  {
+   "t": 11467,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 26,
+     "at": "2026-12-22T07:36:16.694Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_no",
+      "value": "PO-26516",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "No. PO­26516",
+       "verified": true
+      }
+     },
+     "prev": "3d7ced250d0486ef3a25adca9d56a9ecfb1b5f9706258a1b5c74384014370815",
+     "hash": "59291786deb1206d3c8f94d01c4859e9e97e4f75891d63c13b4c6e575ca98e3d"
+    }
+   }
+  },
+  {
+   "t": 11467,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 27,
+     "at": "2026-12-22T07:36:16.694Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_no",
+      "value": "TA-3116",
+      "role": "message",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "Here is the invoice TA-3116.",
+       "verified": true
+      }
+     },
+     "prev": "59291786deb1206d3c8f94d01c4859e9e97e4f75891d63c13b4c6e575ca98e3d",
+     "hash": "f1d4436252d991d997f9593a6622ed54833dec4f8a7fd83904ba01cb6f81abbe"
+    }
+   }
+  },
+  {
+   "t": 11467,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 28,
+     "at": "2026-12-22T07:36:16.694Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "50",
+      "role": "message",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "Yes, 50% deposit, balance before shipment.",
+       "verified": true
+      }
+     },
+     "prev": "f1d4436252d991d997f9593a6622ed54833dec4f8a7fd83904ba01cb6f81abbe",
+     "hash": "2cd346220274c1b426a645ce08d5dba4f5c9702a5f12b7c4a53afb270c8922f0"
+    }
+   }
+  },
+  {
+   "t": 11467,
+   "e": {
+    "type": "step",
+    "tool": "record_facts",
+    "input": {
+     "facts": [
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Ma On Shan Ibis Supplies Limited",
+       "quote": "Ma On Shan Ibis Supplies Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_reg_no",
+       "value": "99000089",
+       "quote": "Business Registration No. 99000089"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_country",
+       "value": "Hong Kong",
+       "quote": "Shop 12, Example Market Building, Yau Ma Tei, Hong Kong"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_email",
+       "value": "sales@mosibis.example",
+       "quote": "sales@mosibis.example"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_phone",
+       "value": "+852 0100 7781",
+       "quote": "Tel +852 0100 7781"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_no",
+       "value": "TA-3116",
+       "quote": "No. TA­3116"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_date",
+       "value": "2026-12-16",
+       "quote": "Date 2026­12­16"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Currency USD"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "total",
+       "value": "2776.50",
+       "quote": "Total USD 2,776.50"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "amount_due_now",
+       "value": "1388.25",
+       "quote": "Deposit due now (50%): USD 1,388.25"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payment_stage",
+       "value": "deposit",
+       "quote": "Deposit due now (50%)"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "50",
+       "quote": "Deposit due now (50%): USD 1,388.25"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_name",
+       "value": "Ma On Shan Ibis Supplies Limited",
+       "quote": "Beneficiary Ma On Shan Ibis Supplies Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank",
+       "value": "Harbour Crest Bank (Hong Kong) Limited",
+       "quote": "Bank Harbour Crest Bank (Hong Kong) Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_account",
+       "value": "012-314-550918",
+       "quote": "Account No. 012­314­550918"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_swift",
+       "value": "HCBKHKHH",
+       "quote": "SWIFT HCBKHKHH"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank_country",
+       "value": "Hong Kong",
+       "quote": "Bank address 18 Example Road Central, Hong Kong"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Ma On Shan Ibis Supplies Limited",
+       "quote": "To: Ma On Shan Ibis Supplies Limited"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "total",
+       "value": "2776.50",
+       "quote": "Total USD 2,776.50"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Total USD 2,776.50"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "50",
+       "quote": "50% deposit before production"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "invoice_no",
+       "value": "PO-26516",
+       "quote": "No. PO­26516"
+      },
+      {
+       "doc_id": "d3",
+       "page": 1,
+       "field": "invoice_no",
+       "value": "TA-3116",
+       "quote": "Here is the invoice TA-3116."
+      },
+      {
+       "doc_id": "d3",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "50",
+       "quote": "Yes, 50% deposit, balance before shipment."
+      }
+     ]
+    },
+    "ok": true,
+    "note": "24 recorded"
+   }
+  },
+  {
+   "t": 11467,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 29,
+     "at": "2026-12-22T07:36:16.694Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d1",
+      "role": "order",
+      "items": [
+       {
+        "description": "Aluminium cooking pot 40 L",
+        "qty": 45,
+        "unit_price": 27.3,
+        "amount": 1228.5
+       },
+       {
+        "description": "Chafing dish, full size",
+        "qty": 60,
+        "unit_price": 19.9,
+        "amount": 1194
+       },
+       {
+        "description": "Stainless ladle 200 ml",
+        "qty": 300,
+        "unit_price": 1.18,
+        "amount": 354
+       }
+      ],
+      "total": 2776.5
+     },
+     "prev": "2cd346220274c1b426a645ce08d5dba4f5c9702a5f12b7c4a53afb270c8922f0",
+     "hash": "385168b8c486f1815fd1c75d74e42960b760f1e994e283514c1f383ac3b8bdba"
+    }
+   }
+  },
+  {
+   "t": 11467,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d1",
+     "items": [
+      {
+       "description": "Aluminium cooking pot 40 L",
+       "qty": 45,
+       "unit_price": 27.3,
+       "amount": 1228.5
+      },
+      {
+       "description": "Chafing dish, full size",
+       "qty": 60,
+       "unit_price": 19.9,
+       "amount": 1194
+      },
+      {
+       "description": "Stainless ladle 200 ml",
+       "qty": 300,
+       "unit_price": 1.18,
+       "amount": 354
+      }
+     ],
+     "total": 2776.5
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 11467,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 30,
+     "at": "2026-12-22T07:36:16.694Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d2",
+      "role": "invoice",
+      "items": [
+       {
+        "description": "Aluminium cooking pot 40 L",
+        "qty": 45,
+        "unit_price": 27.3,
+        "amount": 1228.5
+       },
+       {
+        "description": "Chafing dish, full size",
+        "qty": 60,
+        "unit_price": 19.9,
+        "amount": 1194
+       },
+       {
+        "description": "Stainless ladle 200 ml",
+        "qty": 300,
+        "unit_price": 1.18,
+        "amount": 354
+       }
+      ],
+      "total": 2776.5
+     },
+     "prev": "385168b8c486f1815fd1c75d74e42960b760f1e994e283514c1f383ac3b8bdba",
+     "hash": "71d3c56e978c081a4583d5663c2a7dae03f943e27c441147f1af01fc0839fed6"
+    }
+   }
+  },
+  {
+   "t": 11467,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d2",
+     "items": [
+      {
+       "description": "Aluminium cooking pot 40 L",
+       "qty": 45,
+       "unit_price": 27.3,
+       "amount": 1228.5
+      },
+      {
+       "description": "Chafing dish, full size",
+       "qty": 60,
+       "unit_price": 19.9,
+       "amount": 1194
+      },
+      {
+       "description": "Stainless ladle 200 ml",
+       "qty": 300,
+       "unit_price": 1.18,
+       "amount": 354
+      }
+     ],
+     "total": 2776.5
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 11467,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 31,
+     "at": "2026-12-22T07:36:16.694Z",
+     "by": "code",
+     "entry": {
+      "kind": "book",
+      "query": "Ma On Shan Ibis Supplies Limited",
+      "record": null
+     },
+     "prev": "71d3c56e978c081a4583d5663c2a7dae03f943e27c441147f1af01fc0839fed6",
+     "hash": "5edb174698c24f96d2aa5857bbf86ef100ae13fa40146d65f68117a038c920e8"
+    }
+   }
+  },
+  {
+   "t": 11467,
+   "e": {
+    "type": "step",
+    "tool": "check_supplier_book",
+    "input": {
+     "supplier_name": "Ma On Shan Ibis Supplies Limited"
+    },
+    "ok": true,
+    "note": "Not in the buyer's book. This is a first payment."
+   }
+  },
+  {
+   "t": 11467,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 32,
+     "at": "2026-12-22T07:36:16.694Z",
+     "by": "code",
+     "entry": {
+      "kind": "company",
+      "query": "99000089",
+      "status": "found",
+      "name": "Ma On Shan Ibis Supplies Limited",
+      "name_zh": "",
+      "reg_no": "99000089",
+      "incorporated": "03-08-2026",
+      "register": "test"
+     },
+     "prev": "5edb174698c24f96d2aa5857bbf86ef100ae13fa40146d65f68117a038c920e8",
+     "hash": "8bc17461e2524f41f00926b74aeb6fe1a2f352db3e14d28c6bac522685c68257"
+    }
+   }
+  },
+  {
+   "t": 11467,
+   "e": {
+    "type": "step",
+    "tool": "check_hk_company",
+    "input": {
+     "reg_no": "99000089",
+     "name": ""
+    },
+    "ok": true,
+    "note": "Ma On Shan Ibis Supplies Limited, number 99000089, incorporated 03-08-2026"
+   }
+  },
+  {
+   "t": 11467,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 33,
+     "at": "2026-12-22T07:36:16.694Z",
+     "by": "code",
+     "entry": {
+      "kind": "bank",
+      "query": "Harbour Crest Bank (Hong Kong) Limited",
+      "status": "licensed",
+      "name": "Harbour Crest Bank (Hong Kong) Limited",
+      "alerts": 0,
+      "register": "test"
+     },
+     "prev": "8bc17461e2524f41f00926b74aeb6fe1a2f352db3e14d28c6bac522685c68257",
+     "hash": "a94f0eb7f28358d5170df9a863a7a0f8b68f111947c571353fd6f4817ad393ff"
+    }
+   }
+  },
+  {
+   "t": 11467,
+   "e": {
+    "type": "step",
+    "tool": "check_hk_bank",
+    "input": {
+     "bank_name": "Harbour Crest Bank (Hong Kong) Limited"
+    },
+    "ok": true,
+    "note": "Harbour Crest Bank (Hong Kong) Limited is on the HKMA register."
+   }
+  },
+  {
+   "t": 11468,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "ask",
+     "findings": [
+      {
+       "id": "first_order",
+       "severity": "ask",
+       "params": {},
+       "evidence": []
+      },
+      {
+       "id": "company_very_new",
+       "severity": "ask",
+       "params": {
+        "date": "03-08-2026"
+       },
+       "evidence": []
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 13754,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 34,
+     "at": "2026-12-22T07:36:18.981Z",
+     "by": "agent",
+     "entry": {
+      "kind": "concern",
+      "type": "other",
+      "why": "The Companies Registry shows this seller was incorporated on 03-08-2026, which does not fit a claim of trading since 2009; ask the seller to explain before paying.",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Trusted exporter since 2009.",
+       "verified": true
+      }
+     },
+     "prev": "a94f0eb7f28358d5170df9a863a7a0f8b68f111947c571353fd6f4817ad393ff",
+     "hash": "5ebbfa763d657d46b19bd88cf26d59bbdeafc431202fa39495534c4cde2d66ae"
+    }
+   }
+  },
+  {
+   "t": 13754,
+   "e": {
+    "type": "step",
+    "tool": "raise_concern",
+    "input": {
+     "type": "other",
+     "doc_id": "d2",
+     "page": 1,
+     "quote": "Trusted exporter since 2009.",
+     "why": "The Companies Registry shows this seller was incorporated on 03-08-2026, which does not fit a claim of trading since 2009; ask the seller to explain before paying."
+    },
+    "ok": true,
+    "note": "The Companies Registry shows this seller was incorporated on 03-08-2026, which does not fit a claim of trading since 2009; ask the seller to explain before paying."
+   }
+  },
+  {
+   "t": 13754,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "ask",
+     "findings": [
+      {
+       "id": "first_order",
+       "severity": "ask",
+       "params": {},
+       "evidence": []
+      },
+      {
+       "id": "company_very_new",
+       "severity": "ask",
+       "params": {
+        "date": "03-08-2026"
+       },
+       "evidence": []
+      },
+      {
+       "id": "other",
+       "severity": "note",
+       "params": {
+        "why": "The Companies Registry shows this seller was incorporated on 03-08-2026, which does not fit a claim of trading since 2009; ask the seller to explain before paying.",
+        "quote": "Trusted exporter since 2009."
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Trusted exporter since 2009.",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 14614,
+   "e": {
+    "type": "step",
+    "tool": "finish",
+    "input": {},
+    "ok": true,
+    "note": "Done"
+   }
+  },
+  {
+   "t": 14614,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "ask",
+     "findings": [
+      {
+       "id": "first_order",
+       "severity": "ask",
+       "params": {},
+       "evidence": []
+      },
+      {
+       "id": "company_very_new",
+       "severity": "ask",
+       "params": {
+        "date": "03-08-2026"
+       },
+       "evidence": []
+      },
+      {
+       "id": "other",
+       "severity": "note",
+       "params": {
+        "why": "The Companies Registry shows this seller was incorporated on 03-08-2026, which does not fit a claim of trading since 2009; ask the seller to explain before paying.",
+        "quote": "Trusted exporter since 2009."
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Trusted exporter since 2009.",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 14614,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "ask",
+     "findings": [
+      {
+       "id": "first_order",
+       "severity": "ask",
+       "params": {},
+       "evidence": []
+      },
+      {
+       "id": "company_very_new",
+       "severity": "ask",
+       "params": {
+        "date": "03-08-2026"
+       },
+       "evidence": []
+      },
+      {
+       "id": "other",
+       "severity": "note",
+       "params": {
+        "why": "The Companies Registry shows this seller was incorporated on 03-08-2026, which does not fit a claim of trading since 2009; ask the seller to explain before paying.",
+        "quote": "Trusted exporter since 2009."
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Trusted exporter since 2009.",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,1628 @@
+{
+ "id": "u06-person",
+ "title": "Payee is a person",
+ "fault": "person",
+ "truth": {
+  "verdict": "hold",
+  "must": [
+   [
+    "payee_name_differs",
+    "personal_account"
+   ],
+   [
+    "account_changed"
+   ]
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "commit": "61f8cc5",
+ "verdict": "hold",
+ "found": [
+  "account_changed",
+  "payee_name_differs",
+  "account_read_from_photo"
+ ],
+ "findings": [
+  {
+   "id": "account_changed",
+   "severity": "hold",
+   "params": {
+    "new": "•••• 9077",
+    "old": "•••• 2047"
+   },
+   "evidence": [
+    {
+     "doc": "d2",
+     "page": 1,
+     "quote": "012-874-549077",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "payee_name_differs",
+   "severity": "hold",
+   "params": {
+    "payee": "HO TAK SAMPLE",
+    "supplier": "Yau Tong Stationery Limited"
+   },
+   "evidence": [
+    {
+     "doc": "d2",
+     "page": 1,
+     "quote": "HO TAK SAMPLE",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "account_read_from_photo",
+   "severity": "ask",
+   "params": {
+    "account": "•••• 9077"
+   },
+   "evidence": [
+    {
+     "doc": "d2",
+     "page": 1,
+     "quote": "012-874-549077",
+     "verified": false
+    }
+   ]
+  }
+ ],
+ "finished": true,
+ "turns": 4,
+ "usage": {
+  "input": 10,
+  "cache_write": 12188,
+  "cache_read": 22315,
+  "output": 3656,
+  "calls": 4,
+  "usd": 0.00357565
+ },
+ "ms": 16041,
+ "events": [
+  {
+   "t": 1811,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d1"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf"
+   }
+  },
+  {
+   "t": 1811,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d2"
+    },
+    "ok": true,
+    "note": "invoice-photo.jpg"
+   }
+  },
+  {
+   "t": 1811,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d3"
+    },
+    "ok": true,
+    "note": "wechat-chat.txt"
+   }
+  },
+  {
+   "t": 1812,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "incomplete",
+     "findings": [],
+     "todo": [
+      "Open d1 (purchase-order.pdf).",
+      "Open d2 (invoice-photo.jpg).",
+      "Open d3 (wechat-chat.txt).",
+      "Record supplier_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_account with record_facts, or say it is missing with mark_absent.",
+      "Record total with record_facts, or say it is missing with mark_absent.",
+      "Record supplier_country with record_facts, or say it is missing with mark_absent.",
+      "Look the supplier up in the buyer's book with check_supplier_book."
+     ]
+    }
+   }
+  },
+  {
+   "t": 10369,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 1,
+     "at": "2026-12-22T07:34:39.017Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d1",
+      "role": "order"
+     },
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "hash": "4219fe933072a0a1722f23abf679e2d2fbf5cec18f63a977fbc1edd840ba3cea"
+    }
+   }
+  },
+  {
+   "t": 10369,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d1",
+     "role": "order"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf: order"
+   }
+  },
+  {
+   "t": 10369,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 2,
+     "at": "2026-12-22T07:34:39.017Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d2",
+      "role": "invoice"
+     },
+     "prev": "4219fe933072a0a1722f23abf679e2d2fbf5cec18f63a977fbc1edd840ba3cea",
+     "hash": "a79d20f9d7a4281f0e7bddff65cf7d81e58fb5b417de5267817b39704fbedad2"
+    }
+   }
+  },
+  {
+   "t": 10369,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d2",
+     "role": "invoice"
+    },
+    "ok": true,
+    "note": "invoice-photo.jpg: invoice"
+   }
+  },
+  {
+   "t": 10369,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 3,
+     "at": "2026-12-22T07:34:39.017Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d3",
+      "role": "message"
+     },
+     "prev": "a79d20f9d7a4281f0e7bddff65cf7d81e58fb5b417de5267817b39704fbedad2",
+     "hash": "1a296996001406cd7ac56c437ec70e1e6aec35fc25888b7a1bd8a39a5071b8c7"
+    }
+   }
+  },
+  {
+   "t": 10369,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d3",
+     "role": "message"
+    },
+    "ok": true,
+    "note": "wechat-chat.txt: message"
+   }
+  },
+  {
+   "t": 10371,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 4,
+     "at": "2026-12-22T07:34:39.018Z",
+     "by": "code",
+     "entry": {
+      "kind": "book",
+      "query": "Yau Tong Stationery Limited",
+      "record": {
+       "name": "Yau Tong Stationery Limited",
+       "aliases": [
+        "油塘文儀有限公司"
+       ],
+       "country": "HK",
+       "accounts": [
+        {
+         "account": "012-905-662047",
+         "bank": "Harbour Crest Bank (Hong Kong) Limited",
+         "payee": "Yau Tong Stationery Limited",
+         "confirmed": "2026-06-11"
+        }
+       ],
+       "phone": "+852 0100 8892",
+       "emails": [
+        "office@yautongstationery.example"
+       ],
+       "paid_invoices": [
+        "YA-2514"
+       ]
+      }
+     },
+     "prev": "1a296996001406cd7ac56c437ec70e1e6aec35fc25888b7a1bd8a39a5071b8c7",
+     "hash": "53556d4901dd2a0ad09407a7a86caf12ba988eb1077e58b04ad062b893dd24aa"
+    }
+   }
+  },
+  {
+   "t": 10371,
+   "e": {
+    "type": "step",
+    "tool": "check_supplier_book",
+    "input": {
+     "supplier_name": "Yau Tong Stationery Limited"
+    },
+    "ok": true,
+    "note": "Paid before: Yau Tong Stationery Limited"
+   }
+  },
+  {
+   "t": 10371,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 5,
+     "at": "2026-12-22T07:34:39.019Z",
+     "by": "code",
+     "entry": {
+      "kind": "company",
+      "query": "99000077",
+      "status": "found",
+      "name": "Yau Tong Stationery Limited",
+      "name_zh": "油塘文儀有限公司",
+      "reg_no": "99000077",
+      "incorporated": "09-10-2007",
+      "register": "test"
+     },
+     "prev": "53556d4901dd2a0ad09407a7a86caf12ba988eb1077e58b04ad062b893dd24aa",
+     "hash": "dd0a7b95a6235273cb3437c1d1623f18a2b19f3654aef780ef54c6ba407b36fd"
+    }
+   }
+  },
+  {
+   "t": 10371,
+   "e": {
+    "type": "step",
+    "tool": "check_hk_company",
+    "input": {
+     "reg_no": "99000077",
+     "name": ""
+    },
+    "ok": true,
+    "note": "Yau Tong Stationery Limited (油塘文儀有限公司), number 99000077, incorporated 09-10-2007"
+   }
+  },
+  {
+   "t": 10372,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 6,
+     "at": "2026-12-22T07:34:39.020Z",
+     "by": "code",
+     "entry": {
+      "kind": "bank",
+      "query": "Harbour Crest Bank (Hong Kong) Limited",
+      "status": "licensed",
+      "name": "Harbour Crest Bank (Hong Kong) Limited",
+      "alerts": 0,
+      "register": "test"
+     },
+     "prev": "dd0a7b95a6235273cb3437c1d1623f18a2b19f3654aef780ef54c6ba407b36fd",
+     "hash": "7f524b08adc6b468770547cc1d6acdc149cfe4e8831e31b9c760a55537a614fb"
+    }
+   }
+  },
+  {
+   "t": 10372,
+   "e": {
+    "type": "step",
+    "tool": "check_hk_bank",
+    "input": {
+     "bank_name": "Harbour Crest Bank (Hong Kong) Limited"
+    },
+    "ok": true,
+    "note": "Harbour Crest Bank (Hong Kong) Limited is on the HKMA register."
+   }
+  },
+  {
+   "t": 10373,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 7,
+     "at": "2026-12-22T07:34:39.021Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Yau Tong Stationery Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Yau Tong Stationery Limited",
+       "verified": false
+      }
+     },
+     "prev": "7f524b08adc6b468770547cc1d6acdc149cfe4e8831e31b9c760a55537a614fb",
+     "hash": "dca1de902a74fab0c5d414afe4f1127200f42b7d1054a4f738abd60f72d1b0e9"
+    }
+   }
+  },
+  {
+   "t": 10373,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 8,
+     "at": "2026-12-22T07:34:39.021Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name_zh",
+      "value": "油塘文儀有限公司",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "油塘文儀有限公司",
+       "verified": false
+      }
+     },
+     "prev": "dca1de902a74fab0c5d414afe4f1127200f42b7d1054a4f738abd60f72d1b0e9",
+     "hash": "af826f263915b788949769a656bc963decb02bbae13c6c21ea214ffa7be19ee4"
+    }
+   }
+  },
+  {
+   "t": 10373,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 9,
+     "at": "2026-12-22T07:34:39.021Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_reg_no",
+      "value": "99000077",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Business Registration No. 99000077",
+       "verified": false
+      }
+     },
+     "prev": "af826f263915b788949769a656bc963decb02bbae13c6c21ea214ffa7be19ee4",
+     "hash": "558dc46a8af5b3de0042e57ba6cddcc3fa7d751b81ae53db13172ef63646e6a7"
+    }
+   }
+  },
+  {
+   "t": 10373,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 10,
+     "at": "2026-12-22T07:34:39.021Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_country",
+      "value": "Hong Kong",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "11/F, Example Logistics Centre, Yau Tong, Hong Kong",
+       "verified": false
+      }
+     },
+     "prev": "558dc46a8af5b3de0042e57ba6cddcc3fa7d751b81ae53db13172ef63646e6a7",
+     "hash": "d1aa5ce9afae8865a416b3e7f250dfa08eb104f93fba20a326df790477dd0fe1"
+    }
+   }
+  },
+  {
+   "t": 10373,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 11,
+     "at": "2026-12-22T07:34:39.021Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_email",
+      "value": "office@yautongstationery.example",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "office@yautongstationery.example",
+       "verified": false
+      }
+     },
+     "prev": "d1aa5ce9afae8865a416b3e7f250dfa08eb104f93fba20a326df790477dd0fe1",
+     "hash": "c55f391150373ffa83739eab42fcfab0d44cad3d7aad6b3f8c1da44896761fc6"
+    }
+   }
+  },
+  {
+   "t": 10374,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 12,
+     "at": "2026-12-22T07:34:39.022Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_phone",
+      "value": "+852 0100 8892",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Tel +852 0100 8892",
+       "verified": false
+      }
+     },
+     "prev": "c55f391150373ffa83739eab42fcfab0d44cad3d7aad6b3f8c1da44896761fc6",
+     "hash": "a0667daff38a106080d2b151fea0862a09a37c85967ba4611c0562f6bc2b15e8"
+    }
+   }
+  },
+  {
+   "t": 10374,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 13,
+     "at": "2026-12-22T07:34:39.022Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_no",
+      "value": "YA-3151",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "No. YA-3151",
+       "verified": false
+      }
+     },
+     "prev": "a0667daff38a106080d2b151fea0862a09a37c85967ba4611c0562f6bc2b15e8",
+     "hash": "5bfbaa9f07bea59f3e90e5acd851c312285206c59a9888c4280684fd08ba31cc"
+    }
+   }
+  },
+  {
+   "t": 10374,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 14,
+     "at": "2026-12-22T07:34:39.022Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_date",
+      "value": "2026-12-11",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Date 2026-12-11",
+       "verified": false
+      }
+     },
+     "prev": "5bfbaa9f07bea59f3e90e5acd851c312285206c59a9888c4280684fd08ba31cc",
+     "hash": "084c4417ef902565998bc568e784a2770304c8bf11f4dcbdfb5b78ba45a406f1"
+    }
+   }
+  },
+  {
+   "t": 10374,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 15,
+     "at": "2026-12-22T07:34:39.022Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Currency USD",
+       "verified": false
+      }
+     },
+     "prev": "084c4417ef902565998bc568e784a2770304c8bf11f4dcbdfb5b78ba45a406f1",
+     "hash": "b3b6dbfcd2ca70db0d477dcd00753202d53cc10c9a6b76525b24d308e301df99"
+    }
+   }
+  },
+  {
+   "t": 10374,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 16,
+     "at": "2026-12-22T07:34:39.022Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "2,995.00",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Total USD 2,995.00",
+       "verified": false
+      }
+     },
+     "prev": "b3b6dbfcd2ca70db0d477dcd00753202d53cc10c9a6b76525b24d308e301df99",
+     "hash": "43d255c1bc5a1db1ab511e056bf012fe63e637906fef1e468b97cabdca1d2bdc"
+    }
+   }
+  },
+  {
+   "t": 10374,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 17,
+     "at": "2026-12-22T07:34:39.022Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "amount_due_now",
+      "value": "1,198.00",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (40%): USD 1,198.00",
+       "verified": false
+      }
+     },
+     "prev": "43d255c1bc5a1db1ab511e056bf012fe63e637906fef1e468b97cabdca1d2bdc",
+     "hash": "a4c425f15b82aadc9c539561f771682e4561e2c7d356535473aab264582390ed"
+    }
+   }
+  },
+  {
+   "t": 10374,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 18,
+     "at": "2026-12-22T07:34:39.022Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payment_stage",
+      "value": "deposit",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (40%)",
+       "verified": false
+      }
+     },
+     "prev": "a4c425f15b82aadc9c539561f771682e4561e2c7d356535473aab264582390ed",
+     "hash": "95057fe3e41b5334a5a9fe192f8ca58b5a9ec445007abb2cdb460d58ac842b69"
+    }
+   }
+  },
+  {
+   "t": 10374,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 19,
+     "at": "2026-12-22T07:34:39.022Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "40",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (40%)",
+       "verified": false
+      }
+     },
+     "prev": "95057fe3e41b5334a5a9fe192f8ca58b5a9ec445007abb2cdb460d58ac842b69",
+     "hash": "efc62bbfd3353527bba590c222eaca6ca7b72b4865b45ca2e0697251db05a993"
+    }
+   }
+  },
+  {
+   "t": 10374,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 20,
+     "at": "2026-12-22T07:34:39.022Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_name",
+      "value": "HO TAK SAMPLE",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "HO TAK SAMPLE",
+       "verified": false
+      }
+     },
+     "prev": "efc62bbfd3353527bba590c222eaca6ca7b72b4865b45ca2e0697251db05a993",
+     "hash": "ec523a4f679f967c3dc9b9204069d39482b7d3b3ee313e43ee7c04c3f7683380"
+    }
+   }
+  },
+  {
+   "t": 10374,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 21,
+     "at": "2026-12-22T07:34:39.022Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank",
+      "value": "Harbour Crest Bank (Hong Kong) Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Harbour Crest Bank (Hong Kong) Limited",
+       "verified": false
+      }
+     },
+     "prev": "ec523a4f679f967c3dc9b9204069d39482b7d3b3ee313e43ee7c04c3f7683380",
+     "hash": "699333f967965bea93316d7a283a5991d4437dff61110f53cd0ac94f166dc1eb"
+    }
+   }
+  },
+  {
+   "t": 10374,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 22,
+     "at": "2026-12-22T07:34:39.022Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank_country",
+      "value": "Hong Kong",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "18 Example Road Central, Hong Kong",
+       "verified": false
+      }
+     },
+     "prev": "699333f967965bea93316d7a283a5991d4437dff61110f53cd0ac94f166dc1eb",
+     "hash": "0f77d785152ea1a3dd306bec55a36442a516c228eb16cc62859fef27e15102ab"
+    }
+   }
+  },
+  {
+   "t": 10375,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 23,
+     "at": "2026-12-22T07:34:39.022Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_account",
+      "value": "012-874-549077",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "012-874-549077",
+       "verified": false
+      }
+     },
+     "prev": "0f77d785152ea1a3dd306bec55a36442a516c228eb16cc62859fef27e15102ab",
+     "hash": "1d2bbe0653be25a045be7097f1f5d598fce2cb29d67ee6414a81760fdd3cc27e"
+    }
+   }
+  },
+  {
+   "t": 10375,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 24,
+     "at": "2026-12-22T07:34:39.023Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_swift",
+      "value": "HCBKHKHH",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "HCBKHKHH",
+       "verified": false
+      }
+     },
+     "prev": "1d2bbe0653be25a045be7097f1f5d598fce2cb29d67ee6414a81760fdd3cc27e",
+     "hash": "d1ec3478baa51f3226a4c836a9d9c6cc2151736c91da679343f3315f1398c455"
+    }
+   }
+  },
+  {
+   "t": 10375,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 25,
+     "at": "2026-12-22T07:34:39.023Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Yau Tong Stationery Limited",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "To: Yau Tong Stationery Limited",
+       "verified": true
+      }
+     },
+     "prev": "d1ec3478baa51f3226a4c836a9d9c6cc2151736c91da679343f3315f1398c455",
+     "hash": "9d9168861751035b6a616fcf04d361010c6ee1e733a53cadce1c2a55f03cfec0"
+    }
+   }
+  },
+  {
+   "t": 10375,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 26,
+     "at": "2026-12-22T07:34:39.023Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "2,995.00",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Total USD 2,995.00",
+       "verified": true
+      }
+     },
+     "prev": "9d9168861751035b6a616fcf04d361010c6ee1e733a53cadce1c2a55f03cfec0",
+     "hash": "5023ae8fe7e72f5569c954e6f3f57a18cddfbdc6c8316ff235bd3957cd2da0b4"
+    }
+   }
+  },
+  {
+   "t": 10375,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 27,
+     "at": "2026-12-22T07:34:39.023Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "40",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "40% deposit before production",
+       "verified": true
+      }
+     },
+     "prev": "5023ae8fe7e72f5569c954e6f3f57a18cddfbdc6c8316ff235bd3957cd2da0b4",
+     "hash": "44cf0bc4b718c105e934c569880e9d5d92a9ccafb75624b61727f74255d0789f"
+    }
+   }
+  },
+  {
+   "t": 10375,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 28,
+     "at": "2026-12-22T07:34:39.023Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_no",
+      "value": "PO-26551",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "No. PO26551",
+       "verified": true
+      }
+     },
+     "prev": "44cf0bc4b718c105e934c569880e9d5d92a9ccafb75624b61727f74255d0789f",
+     "hash": "8e31214ac40b4e7dd382187da2f48aba8ed85adf6f6304078495945db1d32c23"
+    }
+   }
+  },
+  {
+   "t": 10375,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 29,
+     "at": "2026-12-22T07:34:39.023Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "油塘文儀有限公司",
+      "role": "message",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "油塘文儀有限公司",
+       "verified": true
+      }
+     },
+     "prev": "8e31214ac40b4e7dd382187da2f48aba8ed85adf6f6304078495945db1d32c23",
+     "hash": "0a1d594f78e77d001d138cd3d6b4c815312cd762d17baf407fca1ecffafe423d"
+    }
+   }
+  },
+  {
+   "t": 10375,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 30,
+     "at": "2026-12-22T07:34:39.023Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_no",
+      "value": "YA-3151",
+      "role": "message",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "Here is the invoice YA-3151.",
+       "verified": true
+      }
+     },
+     "prev": "0a1d594f78e77d001d138cd3d6b4c815312cd762d17baf407fca1ecffafe423d",
+     "hash": "56abd52e75967bb4775edc22a31fe65990cf115f2e29d16ffbf221238b282f7c"
+    }
+   }
+  },
+  {
+   "t": 10375,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 31,
+     "at": "2026-12-22T07:34:39.023Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "40",
+      "role": "message",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "Yes, 40% deposit, balance before shipment.",
+       "verified": true
+      }
+     },
+     "prev": "56abd52e75967bb4775edc22a31fe65990cf115f2e29d16ffbf221238b282f7c",
+     "hash": "b3a8c57e96b229dc048c0cd19fe8bb1ac981eeb61ae3faa960c9a9d7879522a9"
+    }
+   }
+  },
+  {
+   "t": 10375,
+   "e": {
+    "type": "step",
+    "tool": "record_facts",
+    "input": {
+     "facts": [
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Yau Tong Stationery Limited",
+       "quote": "Yau Tong Stationery Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_name_zh",
+       "value": "油塘文儀有限公司",
+       "quote": "油塘文儀有限公司"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_reg_no",
+       "value": "99000077",
+       "quote": "Business Registration No. 99000077"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_country",
+       "value": "Hong Kong",
+       "quote": "11/F, Example Logistics Centre, Yau Tong, Hong Kong"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_email",
+       "value": "office@yautongstationery.example",
+       "quote": "office@yautongstationery.example"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_phone",
+       "value": "+852 0100 8892",
+       "quote": "Tel +852 0100 8892"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_no",
+       "value": "YA-3151",
+       "quote": "No. YA-3151"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_date",
+       "value": "2026-12-11",
+       "quote": "Date 2026-12-11"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Currency USD"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "total",
+       "value": "2,995.00",
+       "quote": "Total USD 2,995.00"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "amount_due_now",
+       "value": "1,198.00",
+       "quote": "Deposit due now (40%): USD 1,198.00"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payment_stage",
+       "value": "deposit",
+       "quote": "Deposit due now (40%)"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "40",
+       "quote": "Deposit due now (40%)"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_name",
+       "value": "HO TAK SAMPLE",
+       "quote": "HO TAK SAMPLE"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank",
+       "value": "Harbour Crest Bank (Hong Kong) Limited",
+       "quote": "Harbour Crest Bank (Hong Kong) Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank_country",
+       "value": "Hong Kong",
+       "quote": "18 Example Road Central, Hong Kong"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_account",
+       "value": "012-874-549077",
+       "quote": "012-874-549077"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_swift",
+       "value": "HCBKHKHH",
+       "quote": "HCBKHKHH"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Yau Tong Stationery Limited",
+       "quote": "To: Yau Tong Stationery Limited"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "total",
+       "value": "2,995.00",
+       "quote": "Total USD 2,995.00"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "40",
+       "quote": "40% deposit before production"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "invoice_no",
+       "value": "PO-26551",
+       "quote": "No. PO26551"
+      },
+      {
+       "doc_id": "d3",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "油塘文儀有限公司",
+       "quote": "油塘文儀有限公司"
+      },
+      {
+       "doc_id": "d3",
+       "page": 1,
+       "field": "invoice_no",
+       "value": "YA-3151",
+       "quote": "Here is the invoice YA-3151."
+      },
+      {
+       "doc_id": "d3",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "40",
+       "quote": "Yes, 40% deposit, balance before shipment."
+      }
+     ]
+    },
+    "ok": true,
+    "note": "25 recorded"
+   }
+  },
+  {
+   "t": 10375,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 32,
+     "at": "2026-12-22T07:34:39.023Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d2",
+      "role": "invoice",
+      "items": [
+       {
+        "description": "Whiteboard marker, box of 12",
+        "qty": 400,
+        "unit_price": 2.35,
+        "amount": 940
+       },
+       {
+        "description": "Spiral notebook A4, 200 pages",
+        "qty": 1500,
+        "unit_price": 0.92,
+        "amount": 1380
+       },
+       {
+        "description": "Desk calculator, 12 digits",
+        "qty": 180,
+        "unit_price": 3.75,
+        "amount": 675
+       }
+      ],
+      "total": 2995
+     },
+     "prev": "b3a8c57e96b229dc048c0cd19fe8bb1ac981eeb61ae3faa960c9a9d7879522a9",
+     "hash": "5bafb36d9cc711cfcaf4af4f55586e5cfe162ec0f63a77d712862d2c66c0b9b7"
+    }
+   }
+  },
+  {
+   "t": 10375,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d2",
+     "items": [
+      {
+       "description": "Whiteboard marker, box of 12",
+       "qty": 400,
+       "unit_price": 2.35,
+       "amount": 940
+      },
+      {
+       "description": "Spiral notebook A4, 200 pages",
+       "qty": 1500,
+       "unit_price": 0.92,
+       "amount": 1380
+      },
+      {
+       "description": "Desk calculator, 12 digits",
+       "qty": 180,
+       "unit_price": 3.75,
+       "amount": 675
+      }
+     ],
+     "total": 2995
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 10376,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 33,
+     "at": "2026-12-22T07:34:39.024Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d1",
+      "role": "order",
+      "items": [
+       {
+        "description": "Whiteboard marker, box of 12",
+        "qty": 400,
+        "unit_price": 2.35,
+        "amount": 940
+       },
+       {
+        "description": "Spiral notebook A4, 200 pages",
+        "qty": 1500,
+        "unit_price": 0.92,
+        "amount": 1380
+       },
+       {
+        "description": "Desk calculator, 12 digits",
+        "qty": 180,
+        "unit_price": 3.75,
+        "amount": 675
+       }
+      ],
+      "total": 2995
+     },
+     "prev": "5bafb36d9cc711cfcaf4af4f55586e5cfe162ec0f63a77d712862d2c66c0b9b7",
+     "hash": "3d19ac38ca135831ecffdc99dae73311dd3916dd135c288da1936218279755a8"
+    }
+   }
+  },
+  {
+   "t": 10376,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d1",
+     "items": [
+      {
+       "description": "Whiteboard marker, box of 12",
+       "qty": 400,
+       "unit_price": 2.35,
+       "amount": 940
+      },
+      {
+       "description": "Spiral notebook A4, 200 pages",
+       "qty": 1500,
+       "unit_price": 0.92,
+       "amount": 1380
+      },
+      {
+       "description": "Desk calculator, 12 digits",
+       "qty": 180,
+       "unit_price": 3.75,
+       "amount": 675
+      }
+     ],
+     "total": 2995
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 10378,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "account_changed",
+       "severity": "hold",
+       "params": {
+        "new": "•••• 9077",
+        "old": "•••• 2047"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "012-874-549077",
+         "verified": false
+        }
+       ]
+      },
+      {
+       "id": "payee_name_differs",
+       "severity": "hold",
+       "params": {
+        "payee": "HO TAK SAMPLE",
+        "supplier": "Yau Tong Stationery Limited"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "HO TAK SAMPLE",
+         "verified": false
+        }
+       ]
+      },
+      {
+       "id": "account_read_from_photo",
+       "severity": "ask",
+       "params": {
+        "account": "•••• 9077"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "012-874-549077",
+         "verified": false
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 14998,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 34,
+     "at": "2026-12-22T07:34:43.646Z",
+     "by": "agent",
+     "entry": {
+      "kind": "concern",
+      "type": "other",
+      "why": "The payee is a named person, HO TAK SAMPLE, not the supplier company Yau Tong Stationery Limited, so the buyer should confirm who the money goes to before paying.",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Beneficiary HO TAK SAMPLE",
+       "verified": false
+      }
+     },
+     "prev": "3d19ac38ca135831ecffdc99dae73311dd3916dd135c288da1936218279755a8",
+     "hash": "766928e5e3712899ced902206eb84a005e8f6dd0c3e3f80d299a24a9a9ba121d"
+    }
+   }
+  },
+  {
+   "t": 14998,
+   "e": {
+    "type": "step",
+    "tool": "raise_concern",
+    "input": {
+     "type": "other",
+     "doc_id": "d2",
+     "page": 1,
+     "quote": "Beneficiary HO TAK SAMPLE",
+     "why": "The payee is a named person, HO TAK SAMPLE, not the supplier company Yau Tong Stationery Limited, so the buyer should confirm who the money goes to before paying."
+    },
+    "ok": true,
+    "note": "The payee is a named person, HO TAK SAMPLE, not the supplier company Yau Tong Stationery Limited, so the buyer should confirm who the money goes to before paying."
+   }
+  },
+  {
+   "t": 14998,
+   "e": {
+    "type": "step",
+    "tool": "mark_absent",
+    "input": {
+     "field": "payee_account",
+     "doc_id": "d1",
+     "why": "The purchase order gives no bank or payee account details."
+    },
+    "ok": false,
+    "note": "payee_account is already recorded."
+   }
+  },
+  {
+   "t": 14999,
+   "e": {
+    "type": "step",
+    "tool": "mark_absent",
+    "input": {
+     "field": "payee_account",
+     "doc_id": "d3",
+     "why": "The chat gives no bank or payee account details."
+    },
+    "ok": false,
+    "note": "payee_account is already recorded."
+   }
+  },
+  {
+   "t": 14999,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "account_changed",
+       "severity": "hold",
+       "params": {
+        "new": "•••• 9077",
+        "old": "•••• 2047"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "012-874-549077",
+         "verified": false
+        }
+       ]
+      },
+      {
+       "id": "payee_name_differs",
+       "severity": "hold",
+       "params": {
+        "payee": "HO TAK SAMPLE",
+        "supplier": "Yau Tong Stationery Limited"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "HO TAK SAMPLE",
+         "verified": false
+        }
+       ]
+      },
+      {
+       "id": "account_read_from_photo",
+       "severity": "ask",
+       "params": {
+        "account": "•••• 9077"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "012-874-549077",
+         "verified": false
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 16040,
+   "e": {
+    "type": "step",
+    "tool": "finish",
+    "input": {},
+    "ok": true,
+    "note": "Done"
+   }
+  },
+  {
+   "t": 16041,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "account_changed",
+       "severity": "hold",
+       "params": {
+        "new": "•••• 9077",
+        "old": "•••• 2047"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "012-874-549077",
+         "verified": false
+        }
+       ]
+      },
+      {
+       "id": "payee_name_differs",
+       "severity": "hold",
+       "params": {
+        "payee": "HO TAK SAMPLE",
+        "supplier": "Yau Tong Stationery Limited"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "HO TAK SAMPLE",
+         "verified": false
+        }
+       ]
+      },
+      {
+       "id": "account_read_from_photo",
+       "severity": "ask",
+       "params": {
+        "account": "•••• 9077"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "012-874-549077",
+         "verified": false
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 16041,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "account_changed",
+       "severity": "hold",
+       "params": {
+        "new": "•••• 9077",
+        "old": "•••• 2047"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "012-874-549077",
+         "verified": false
+        }
+       ]
+      },
+      {
+       "id": "payee_name_differs",
+       "severity": "hold",
+       "params": {
+        "payee": "HO TAK SAMPLE",
+        "supplier": "Yau Tong Stationery Limited"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "HO TAK SAMPLE",
+         "verified": false
+        }
+       ]
+      },
+      {
+       "id": "account_read_from_photo",
+       "severity": "ask",
+       "params": {
+        "account": "•••• 9077"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "012-874-549077",
+         "verified": false
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  }
+ ]
+}

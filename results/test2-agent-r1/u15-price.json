@@ -1,0 +1,1438 @@
+{
+ "id": "u15-price",
+ "title": "Price higher than ordered",
+ "fault": "price",
+ "truth": {
+  "verdict": "ask",
+  "must": [
+   [
+    "price_differs"
+   ]
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "commit": "61f8cc5",
+ "verdict": "ask",
+ "found": [
+  "price_differs"
+ ],
+ "findings": [
+  {
+   "id": "price_differs",
+   "severity": "ask",
+   "params": {
+    "item": "Chafing dish, full size",
+    "ordered": "19.90",
+    "billed": "22.29"
+   },
+   "evidence": [
+    {
+     "doc": "d2",
+     "page": 1,
+     "quote": "Chafing dish, full size",
+     "verified": true
+    },
+    {
+     "doc": "d1",
+     "page": 1,
+     "quote": "Chafing dish, full size",
+     "verified": true
+    }
+   ]
+  }
+ ],
+ "finished": true,
+ "turns": 4,
+ "usage": {
+  "input": 10,
+  "cache_write": 9362,
+  "cache_read": 26969,
+  "output": 4110,
+  "calls": 4,
+  "usd": 0.00349594
+ },
+ "ms": 17888,
+ "events": [
+  {
+   "t": 1,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 1,
+     "at": "2026-12-22T07:34:59.498Z",
+     "by": "code",
+     "entry": {
+      "kind": "stray_account",
+      "value": "012314550918",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "012314550918",
+       "verified": true
+      }
+     },
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "hash": "aa52d694449d15e43e32e043799f09f16d3cc4a1d90996e61ef5fe95400589f1"
+    }
+   }
+  },
+  {
+   "t": 1149,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d1"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf"
+   }
+  },
+  {
+   "t": 1150,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d2"
+    },
+    "ok": true,
+    "note": "invoice.pdf"
+   }
+  },
+  {
+   "t": 1150,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d3"
+    },
+    "ok": true,
+    "note": "wechat-chat.txt"
+   }
+  },
+  {
+   "t": 1150,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "incomplete",
+     "findings": [
+      {
+       "id": "account_not_explained",
+       "severity": "ask",
+       "params": {
+        "account": "•••• 0918"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "012314550918",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": [
+      "Open d1 (purchase-order.pdf).",
+      "Open d2 (invoice.pdf).",
+      "Open d3 (wechat-chat.txt).",
+      "Record supplier_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_account with record_facts, or say it is missing with mark_absent.",
+      "Record total with record_facts, or say it is missing with mark_absent.",
+      "Record supplier_country with record_facts, or say it is missing with mark_absent.",
+      "Look the supplier up in the buyer's book with check_supplier_book.",
+      "d2 shows an account number ending 0918 that you have not recorded. Record it as payee_account, or as other_account if it isn't where the money goes."
+     ]
+    }
+   }
+  },
+  {
+   "t": 12729,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 2,
+     "at": "2026-12-22T07:35:12.227Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d1",
+      "role": "order"
+     },
+     "prev": "aa52d694449d15e43e32e043799f09f16d3cc4a1d90996e61ef5fe95400589f1",
+     "hash": "1ece64e869aa4074d092b138b3c8b1db6c43a807688eed4dab65d57015a5e852"
+    }
+   }
+  },
+  {
+   "t": 12729,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d1",
+     "role": "order"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf: order"
+   }
+  },
+  {
+   "t": 12729,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 3,
+     "at": "2026-12-22T07:35:12.227Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d2",
+      "role": "invoice"
+     },
+     "prev": "1ece64e869aa4074d092b138b3c8b1db6c43a807688eed4dab65d57015a5e852",
+     "hash": "799fbefb81a4745b347a3c8d4e2f65bb9277865feea68f0813dc58e4a526c29d"
+    }
+   }
+  },
+  {
+   "t": 12729,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d2",
+     "role": "invoice"
+    },
+    "ok": true,
+    "note": "invoice.pdf: invoice"
+   }
+  },
+  {
+   "t": 12729,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 4,
+     "at": "2026-12-22T07:35:12.227Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d3",
+      "role": "message"
+     },
+     "prev": "799fbefb81a4745b347a3c8d4e2f65bb9277865feea68f0813dc58e4a526c29d",
+     "hash": "0a71c084166f0bbbcb12840969f973e4b1ab53fd5f8d563adb44292729ca7883"
+    }
+   }
+  },
+  {
+   "t": 12729,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d3",
+     "role": "message"
+    },
+    "ok": true,
+    "note": "wechat-chat.txt: message"
+   }
+  },
+  {
+   "t": 12729,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 5,
+     "at": "2026-12-22T07:35:12.227Z",
+     "by": "code",
+     "entry": {
+      "kind": "book",
+      "query": "Tai Lok Kitchenware Limited",
+      "record": {
+       "name": "Tai Lok Kitchenware Limited",
+       "aliases": [
+        "大樂廚具有限公司"
+       ],
+       "country": "HK",
+       "accounts": [
+        {
+         "account": "012-314-550918",
+         "bank": "Harbour Crest Bank (Hong Kong) Limited",
+         "payee": "Tai Lok Kitchenware Limited",
+         "confirmed": "2026-06-11"
+        }
+       ],
+       "phone": "+852 0100 7781",
+       "emails": [
+        "trade@tailokkitchen.example"
+       ],
+       "paid_invoices": [
+        "TA-2514"
+       ]
+      }
+     },
+     "prev": "0a71c084166f0bbbcb12840969f973e4b1ab53fd5f8d563adb44292729ca7883",
+     "hash": "4e7470f63be883213b2605330789e54d8f7b3c047bdb2b5aafd907b61a9eec8f"
+    }
+   }
+  },
+  {
+   "t": 12729,
+   "e": {
+    "type": "step",
+    "tool": "check_supplier_book",
+    "input": {
+     "supplier_name": "Tai Lok Kitchenware Limited"
+    },
+    "ok": true,
+    "note": "Paid before: Tai Lok Kitchenware Limited"
+   }
+  },
+  {
+   "t": 12729,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 6,
+     "at": "2026-12-22T07:35:12.227Z",
+     "by": "code",
+     "entry": {
+      "kind": "company",
+      "query": "99000066",
+      "status": "found",
+      "name": "Tai Lok Kitchenware Limited",
+      "name_zh": "大樂廚具有限公司",
+      "reg_no": "99000066",
+      "incorporated": "17-07-2013",
+      "register": "test"
+     },
+     "prev": "4e7470f63be883213b2605330789e54d8f7b3c047bdb2b5aafd907b61a9eec8f",
+     "hash": "b4e0efc1f7dbb2e3f2c8f06bc99c269f3eea83caf4c147d6a3bb6c7ac580d685"
+    }
+   }
+  },
+  {
+   "t": 12730,
+   "e": {
+    "type": "step",
+    "tool": "check_hk_company",
+    "input": {
+     "reg_no": "99000066",
+     "name": "Tai Lok Kitchenware Limited"
+    },
+    "ok": true,
+    "note": "Tai Lok Kitchenware Limited (大樂廚具有限公司), number 99000066, incorporated 17-07-2013"
+   }
+  },
+  {
+   "t": 12730,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 7,
+     "at": "2026-12-22T07:35:12.228Z",
+     "by": "code",
+     "entry": {
+      "kind": "bank",
+      "query": "Harbour Crest Bank (Hong Kong) Limited",
+      "status": "licensed",
+      "name": "Harbour Crest Bank (Hong Kong) Limited",
+      "alerts": 0,
+      "register": "test"
+     },
+     "prev": "b4e0efc1f7dbb2e3f2c8f06bc99c269f3eea83caf4c147d6a3bb6c7ac580d685",
+     "hash": "27bb7f48df51b8ec7d0c87a016f636c17b57ecb8d1a400c5b6e2f3960c23665b"
+    }
+   }
+  },
+  {
+   "t": 12730,
+   "e": {
+    "type": "step",
+    "tool": "check_hk_bank",
+    "input": {
+     "bank_name": "Harbour Crest Bank (Hong Kong) Limited"
+    },
+    "ok": true,
+    "note": "Harbour Crest Bank (Hong Kong) Limited is on the HKMA register."
+   }
+  },
+  {
+   "t": 12730,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 8,
+     "at": "2026-12-22T07:35:12.228Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Tai Lok Kitchenware Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Tai Lok Kitchenware Limited",
+       "verified": true
+      }
+     },
+     "prev": "27bb7f48df51b8ec7d0c87a016f636c17b57ecb8d1a400c5b6e2f3960c23665b",
+     "hash": "ddcce39b307842e48a5d361c44f4f5aba1ed1e4f72326c0403ee9da17e9c2593"
+    }
+   }
+  },
+  {
+   "t": 12730,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 9,
+     "at": "2026-12-22T07:35:12.228Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name_zh",
+      "value": "大樂廚具有限公司",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "大樂廚具有限公司",
+       "verified": true
+      }
+     },
+     "prev": "ddcce39b307842e48a5d361c44f4f5aba1ed1e4f72326c0403ee9da17e9c2593",
+     "hash": "499646ca2ea2e691c229542bcd3ea1dabe3c174f6352613826482f502eb44e4a"
+    }
+   }
+  },
+  {
+   "t": 12730,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 10,
+     "at": "2026-12-22T07:35:12.228Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_reg_no",
+      "value": "99000066",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Business Registration No. 99000066",
+       "verified": true
+      }
+     },
+     "prev": "499646ca2ea2e691c229542bcd3ea1dabe3c174f6352613826482f502eb44e4a",
+     "hash": "b2c7e49a292eb8ef36fd66d200ba1118caf2ff5e2a32b5e829d4ace2991028b4"
+    }
+   }
+  },
+  {
+   "t": 12730,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 11,
+     "at": "2026-12-22T07:35:12.228Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_country",
+      "value": "Hong Kong",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Shop 12, Example Market Building, Yau Ma Tei, Hong Kong",
+       "verified": true
+      }
+     },
+     "prev": "b2c7e49a292eb8ef36fd66d200ba1118caf2ff5e2a32b5e829d4ace2991028b4",
+     "hash": "7d7caf1ec232fe0cd4c76fe0045f8636cd37da852b71493e46264a333224c3a1"
+    }
+   }
+  },
+  {
+   "t": 12730,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 12,
+     "at": "2026-12-22T07:35:12.228Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_email",
+      "value": "trade@tailokkitchen.example",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "trade@tailokkitchen.example",
+       "verified": true
+      }
+     },
+     "prev": "7d7caf1ec232fe0cd4c76fe0045f8636cd37da852b71493e46264a333224c3a1",
+     "hash": "5f0dbed220ea13a470a5df91eb25ce0b43f382c3952c0053ea76c924194f4ea1"
+    }
+   }
+  },
+  {
+   "t": 12730,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 13,
+     "at": "2026-12-22T07:35:12.228Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_phone",
+      "value": "+852 0100 7781",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Tel +852 0100 7781",
+       "verified": true
+      }
+     },
+     "prev": "5f0dbed220ea13a470a5df91eb25ce0b43f382c3952c0053ea76c924194f4ea1",
+     "hash": "97a1a5b585b1f9353018d2a53b88044a60799675534ccbb0464103c5220b2c0f"
+    }
+   }
+  },
+  {
+   "t": 12730,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 14,
+     "at": "2026-12-22T07:35:12.228Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_name",
+      "value": "Tai Lok Kitchenware Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Beneficiary Tai Lok Kitchenware Limited",
+       "verified": true
+      }
+     },
+     "prev": "97a1a5b585b1f9353018d2a53b88044a60799675534ccbb0464103c5220b2c0f",
+     "hash": "e0bb6dfc2fcb4a35f8007471f2667fb4db9adcc2b4beb629ad36bce753ca73ee"
+    }
+   }
+  },
+  {
+   "t": 12730,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 15,
+     "at": "2026-12-22T07:35:12.228Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_account",
+      "value": "012-314-550918",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Account No. 012-314-550918",
+       "verified": true
+      }
+     },
+     "prev": "e0bb6dfc2fcb4a35f8007471f2667fb4db9adcc2b4beb629ad36bce753ca73ee",
+     "hash": "bca147f4760721c4e2186b146d61aa65968a18c1d7b0e10ca22fb64c28667a01"
+    }
+   }
+  },
+  {
+   "t": 12730,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 16,
+     "at": "2026-12-22T07:35:12.228Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank",
+      "value": "Harbour Crest Bank (Hong Kong) Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank Harbour Crest Bank (Hong Kong) Limited",
+       "verified": true
+      }
+     },
+     "prev": "bca147f4760721c4e2186b146d61aa65968a18c1d7b0e10ca22fb64c28667a01",
+     "hash": "7ffc1b42b7dd885bcc398a9b4d3044e282ae05cd1f7a724f5cc94c7194a02e06"
+    }
+   }
+  },
+  {
+   "t": 12730,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 17,
+     "at": "2026-12-22T07:35:12.228Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_swift",
+      "value": "HCBKHKHH",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "SWIFT HCBKHKHH",
+       "verified": true
+      }
+     },
+     "prev": "7ffc1b42b7dd885bcc398a9b4d3044e282ae05cd1f7a724f5cc94c7194a02e06",
+     "hash": "336593d3e58b863234bb4ee351d09dad4bb672433ac04b98072f2631681c5ef1"
+    }
+   }
+  },
+  {
+   "t": 12731,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 18,
+     "at": "2026-12-22T07:35:12.228Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank_country",
+      "value": "Hong Kong",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank address 18 Example Road Central, Hong Kong",
+       "verified": true
+      }
+     },
+     "prev": "336593d3e58b863234bb4ee351d09dad4bb672433ac04b98072f2631681c5ef1",
+     "hash": "67b8aa310a6312f6f5b29f3caa14627877b3c445c13d259dca028bf18fcb3bad"
+    }
+   }
+  },
+  {
+   "t": 12731,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 19,
+     "at": "2026-12-22T07:35:12.229Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_no",
+      "value": "TA-2954",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "No. TA­2954",
+       "verified": true
+      }
+     },
+     "prev": "67b8aa310a6312f6f5b29f3caa14627877b3c445c13d259dca028bf18fcb3bad",
+     "hash": "8c5c8239851690811521bd96eb184746102feb79dc946b2e1769ea5d48bc995a"
+    }
+   }
+  },
+  {
+   "t": 12731,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 20,
+     "at": "2026-12-22T07:35:12.229Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_date",
+      "value": "2026-12-09",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Date 2026­12­09",
+       "verified": true
+      }
+     },
+     "prev": "8c5c8239851690811521bd96eb184746102feb79dc946b2e1769ea5d48bc995a",
+     "hash": "f2c7370a8922dfa3108c5b7118e4a930cc3b52fb9cd3ff3018e8c81528403377"
+    }
+   }
+  },
+  {
+   "t": 12731,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 21,
+     "at": "2026-12-22T07:35:12.229Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Currency USD",
+       "verified": true
+      }
+     },
+     "prev": "f2c7370a8922dfa3108c5b7118e4a930cc3b52fb9cd3ff3018e8c81528403377",
+     "hash": "5e1bd8416fc5c091513043522910fc07c4065d13574705141be5a097a07658c4"
+    }
+   }
+  },
+  {
+   "t": 12731,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 22,
+     "at": "2026-12-22T07:35:12.229Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "2,919.90",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Total USD 2,919.90",
+       "verified": true
+      }
+     },
+     "prev": "5e1bd8416fc5c091513043522910fc07c4065d13574705141be5a097a07658c4",
+     "hash": "dcb48fba8b847a7a6fcefc98d2a9eb537a85934c52ccfa78513f926a9291efe5"
+    }
+   }
+  },
+  {
+   "t": 12731,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 23,
+     "at": "2026-12-22T07:35:12.229Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "amount_due_now",
+      "value": "1,167.96",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (40%): USD 1,167.96",
+       "verified": true
+      }
+     },
+     "prev": "dcb48fba8b847a7a6fcefc98d2a9eb537a85934c52ccfa78513f926a9291efe5",
+     "hash": "321891b232fca1174513a924b1ab637fc2370760eee75ed14cad8ab188ddf9b1"
+    }
+   }
+  },
+  {
+   "t": 12731,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 24,
+     "at": "2026-12-22T07:35:12.229Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payment_stage",
+      "value": "deposit",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (40%)",
+       "verified": true
+      }
+     },
+     "prev": "321891b232fca1174513a924b1ab637fc2370760eee75ed14cad8ab188ddf9b1",
+     "hash": "e5dfc774e5741cdcc9a46de304e68b3d88f5d4a986a8258cf3870a13837a6537"
+    }
+   }
+  },
+  {
+   "t": 12731,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 25,
+     "at": "2026-12-22T07:35:12.229Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "40",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (40%)",
+       "verified": true
+      }
+     },
+     "prev": "e5dfc774e5741cdcc9a46de304e68b3d88f5d4a986a8258cf3870a13837a6537",
+     "hash": "ad2073809bfa2a1b93f67fdf24c626440a5108b0a692b850b2f828fef9f31e91"
+    }
+   }
+  },
+  {
+   "t": 12731,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 26,
+     "at": "2026-12-22T07:35:12.229Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "2,776.50",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Total USD 2,776.50",
+       "verified": true
+      }
+     },
+     "prev": "ad2073809bfa2a1b93f67fdf24c626440a5108b0a692b850b2f828fef9f31e91",
+     "hash": "0402f7f5a758da9ef4c3297f1fdb72aa76ec432a013f2d16ec9af56fb2f14a8b"
+    }
+   }
+  },
+  {
+   "t": 12731,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 27,
+     "at": "2026-12-22T07:35:12.229Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Total USD 2,776.50",
+       "verified": true
+      }
+     },
+     "prev": "0402f7f5a758da9ef4c3297f1fdb72aa76ec432a013f2d16ec9af56fb2f14a8b",
+     "hash": "25debefecafa5538276a1a559bcf9e28083b4e30537dc1875ae6bca09bbb46ba"
+    }
+   }
+  },
+  {
+   "t": 12731,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 28,
+     "at": "2026-12-22T07:35:12.229Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "40",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "40% deposit before production",
+       "verified": true
+      }
+     },
+     "prev": "25debefecafa5538276a1a559bcf9e28083b4e30537dc1875ae6bca09bbb46ba",
+     "hash": "41e5c1930957bc95d0b82d2d131904dea2670d11b3620da8e2a7dce1bc34b51f"
+    }
+   }
+  },
+  {
+   "t": 12731,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 29,
+     "at": "2026-12-22T07:35:12.229Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_no",
+      "value": "TA-2954",
+      "role": "message",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "Here is the invoice TA-2954.",
+       "verified": true
+      }
+     },
+     "prev": "41e5c1930957bc95d0b82d2d131904dea2670d11b3620da8e2a7dce1bc34b51f",
+     "hash": "ca3b8ebf21fb8548e4485309c555f93d3ec0da46a42abb16a957dc1b84ae7698"
+    }
+   }
+  },
+  {
+   "t": 12732,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 30,
+     "at": "2026-12-22T07:35:12.230Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "40",
+      "role": "message",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "Yes, 40% deposit, balance before shipment.",
+       "verified": true
+      }
+     },
+     "prev": "ca3b8ebf21fb8548e4485309c555f93d3ec0da46a42abb16a957dc1b84ae7698",
+     "hash": "125add4574c69493b1604ec1fffe4d2781753b76868427280a2899d62dc4ddc3"
+    }
+   }
+  },
+  {
+   "t": 12732,
+   "e": {
+    "type": "step",
+    "tool": "record_facts",
+    "input": {
+     "facts": [
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Tai Lok Kitchenware Limited",
+       "quote": "Tai Lok Kitchenware Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_name_zh",
+       "value": "大樂廚具有限公司",
+       "quote": "大樂廚具有限公司"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_reg_no",
+       "value": "99000066",
+       "quote": "Business Registration No. 99000066"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_country",
+       "value": "Hong Kong",
+       "quote": "Shop 12, Example Market Building, Yau Ma Tei, Hong Kong"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_email",
+       "value": "trade@tailokkitchen.example",
+       "quote": "trade@tailokkitchen.example"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_phone",
+       "value": "+852 0100 7781",
+       "quote": "Tel +852 0100 7781"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_name",
+       "value": "Tai Lok Kitchenware Limited",
+       "quote": "Beneficiary Tai Lok Kitchenware Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_account",
+       "value": "012-314-550918",
+       "quote": "Account No. 012-314-550918"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank",
+       "value": "Harbour Crest Bank (Hong Kong) Limited",
+       "quote": "Bank Harbour Crest Bank (Hong Kong) Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_swift",
+       "value": "HCBKHKHH",
+       "quote": "SWIFT HCBKHKHH"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank_country",
+       "value": "Hong Kong",
+       "quote": "Bank address 18 Example Road Central, Hong Kong"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_no",
+       "value": "TA-2954",
+       "quote": "No. TA­2954"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_date",
+       "value": "2026-12-09",
+       "quote": "Date 2026­12­09"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Currency USD"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "total",
+       "value": "2,919.90",
+       "quote": "Total USD 2,919.90"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "amount_due_now",
+       "value": "1,167.96",
+       "quote": "Deposit due now (40%): USD 1,167.96"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payment_stage",
+       "value": "deposit",
+       "quote": "Deposit due now (40%)"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "40",
+       "quote": "Deposit due now (40%)"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "total",
+       "value": "2,776.50",
+       "quote": "Total USD 2,776.50"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Total USD 2,776.50"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "40",
+       "quote": "40% deposit before production"
+      },
+      {
+       "doc_id": "d3",
+       "page": 1,
+       "field": "invoice_no",
+       "value": "TA-2954",
+       "quote": "Here is the invoice TA-2954."
+      },
+      {
+       "doc_id": "d3",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "40",
+       "quote": "Yes, 40% deposit, balance before shipment."
+      }
+     ]
+    },
+    "ok": true,
+    "note": "23 recorded"
+   }
+  },
+  {
+   "t": 12732,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 31,
+     "at": "2026-12-22T07:35:12.230Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d1",
+      "role": "order",
+      "items": [
+       {
+        "description": "Aluminium cooking pot 40 L",
+        "qty": 45,
+        "unit_price": 27.3,
+        "amount": 1228.5
+       },
+       {
+        "description": "Chafing dish, full size",
+        "qty": 60,
+        "unit_price": 19.9,
+        "amount": 1194
+       },
+       {
+        "description": "Stainless ladle 200 ml",
+        "qty": 300,
+        "unit_price": 1.18,
+        "amount": 354
+       }
+      ],
+      "total": 2776.5
+     },
+     "prev": "125add4574c69493b1604ec1fffe4d2781753b76868427280a2899d62dc4ddc3",
+     "hash": "baf4e8f471470cce55f363dd74a48da56890e22376d4a96d670accd0047b4483"
+    }
+   }
+  },
+  {
+   "t": 12732,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d1",
+     "items": [
+      {
+       "description": "Aluminium cooking pot 40 L",
+       "qty": 45,
+       "unit_price": 27.3,
+       "amount": 1228.5
+      },
+      {
+       "description": "Chafing dish, full size",
+       "qty": 60,
+       "unit_price": 19.9,
+       "amount": 1194
+      },
+      {
+       "description": "Stainless ladle 200 ml",
+       "qty": 300,
+       "unit_price": 1.18,
+       "amount": 354
+      }
+     ],
+     "total": 2776.5
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 12732,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 32,
+     "at": "2026-12-22T07:35:12.230Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d2",
+      "role": "invoice",
+      "items": [
+       {
+        "description": "Aluminium cooking pot 40 L",
+        "qty": 45,
+        "unit_price": 27.3,
+        "amount": 1228.5
+       },
+       {
+        "description": "Chafing dish, full size",
+        "qty": 60,
+        "unit_price": 22.29,
+        "amount": 1337.4
+       },
+       {
+        "description": "Stainless ladle 200 ml",
+        "qty": 300,
+        "unit_price": 1.18,
+        "amount": 354
+       }
+      ],
+      "total": 2919.9
+     },
+     "prev": "baf4e8f471470cce55f363dd74a48da56890e22376d4a96d670accd0047b4483",
+     "hash": "47246002c35b919deec9d241559a9c7563cd3dd793ee71c0f63f335bed503f2a"
+    }
+   }
+  },
+  {
+   "t": 12732,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d2",
+     "items": [
+      {
+       "description": "Aluminium cooking pot 40 L",
+       "qty": 45,
+       "unit_price": 27.3,
+       "amount": 1228.5
+      },
+      {
+       "description": "Chafing dish, full size",
+       "qty": 60,
+       "unit_price": 22.29,
+       "amount": 1337.4
+      },
+      {
+       "description": "Stainless ladle 200 ml",
+       "qty": 300,
+       "unit_price": 1.18,
+       "amount": 354
+      }
+     ],
+     "total": 2919.9
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 12733,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "ask",
+     "findings": [
+      {
+       "id": "price_differs",
+       "severity": "ask",
+       "params": {
+        "item": "Chafing dish, full size",
+        "ordered": "19.90",
+        "billed": "22.29"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Chafing dish, full size",
+         "verified": true
+        },
+        {
+         "doc": "d1",
+         "page": 1,
+         "quote": "Chafing dish, full size",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 17034,
+   "e": {
+    "type": "step",
+    "tool": "mark_absent",
+    "input": {
+     "field": "payee_account",
+     "doc_id": "d1",
+     "why": "The purchase order shows no bank or account details."
+    },
+    "ok": false,
+    "note": "payee_account is already recorded."
+   }
+  },
+  {
+   "t": 17034,
+   "e": {
+    "type": "step",
+    "tool": "mark_absent",
+    "input": {
+     "field": "payee_account",
+     "doc_id": "d3",
+     "why": "The chat shows no bank or account details."
+    },
+    "ok": false,
+    "note": "payee_account is already recorded."
+   }
+  },
+  {
+   "t": 17035,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "ask",
+     "findings": [
+      {
+       "id": "price_differs",
+       "severity": "ask",
+       "params": {
+        "item": "Chafing dish, full size",
+        "ordered": "19.90",
+        "billed": "22.29"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Chafing dish, full size",
+         "verified": true
+        },
+        {
+         "doc": "d1",
+         "page": 1,
+         "quote": "Chafing dish, full size",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 17887,
+   "e": {
+    "type": "step",
+    "tool": "finish",
+    "input": {},
+    "ok": true,
+    "note": "Done"
+   }
+  },
+  {
+   "t": 17888,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "ask",
+     "findings": [
+      {
+       "id": "price_differs",
+       "severity": "ask",
+       "params": {
+        "item": "Chafing dish, full size",
+        "ordered": "19.90",
+        "billed": "22.29"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Chafing dish, full size",
+         "verified": true
+        },
+        {
+         "doc": "d1",
+         "page": 1,
+         "quote": "Chafing dish, full size",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 17888,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "ask",
+     "findings": [
+      {
+       "id": "price_differs",
+       "severity": "ask",
+       "params": {
+        "item": "Chafing dish, full size",
+        "ordered": "19.90",
+        "billed": "22.29"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Chafing dish, full size",
+         "verified": true
+        },
+        {
+         "doc": "d1",
+         "page": 1,
+         "quote": "Chafing dish, full size",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  }
+ ]
+}

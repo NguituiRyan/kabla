@@ -103,6 +103,13 @@ const SHAPE = /(?<![\d-])(0\d{2}[ -]\d{3}[ -]\d{6,9}(?:-\d{3})?|[A-Z]{2}\d{2}(?:
 /** Typographic dashes and full-width digits, so a number can't slip past because of its font. */
 const plain = (s: string) => s.normalize("NFKC").replace(/[\u00ad\u2010-\u2015\u2212]/g, "-").replace(/\u00a0/g, " ");
 
+/** The whole number, when an account was copied only in part. */
+export function wholeAccount(doc: DocMeta, value: string): string | null {
+  const v = accountKey(value);
+  if (v.length >= 9) return null;
+  return strayAccounts(doc).find((s) => accountKey(s.value).length > v.length && accountKey(s.value).includes(v))?.value ?? null;
+}
+
 /** Account numbers found by code. A second pair of eyes that doesn't depend on the model. */
 export function strayAccounts(doc: DocMeta): { value: string; source: Source }[] {
   const out: { value: string; source: Source }[] = [];

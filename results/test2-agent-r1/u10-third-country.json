@@ -1,0 +1,1515 @@
+{
+ "id": "u10-third-country",
+ "title": "Bank in an unrelated country",
+ "fault": "third-country",
+ "truth": {
+  "verdict": "hold",
+  "must": [
+   [
+    "bank_in_third_country",
+    "account_changed"
+   ]
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "commit": "61f8cc5",
+ "verdict": "hold",
+ "found": [
+  "account_changed",
+  "bank_in_third_country"
+ ],
+ "findings": [
+  {
+   "id": "account_changed",
+   "severity": "hold",
+   "params": {
+    "new": "•••• 1996",
+    "old": "•••• 2047"
+   },
+   "evidence": [
+    {
+     "doc": "d2",
+     "page": 1,
+     "quote": "Account No. AE725894646581346411996",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "bank_in_third_country",
+   "severity": "hold",
+   "params": {
+    "bank": "AE",
+    "home": "HK"
+   },
+   "evidence": [
+    {
+     "doc": "d2",
+     "page": 1,
+     "quote": "SWIFT DFBKAEAD",
+     "verified": true
+    },
+    {
+     "doc": "d2",
+     "page": 1,
+     "quote": "Bank address Dubai, United Arab Emirates",
+     "verified": true
+    }
+   ]
+  }
+ ],
+ "finished": true,
+ "turns": 3,
+ "usage": {
+  "input": 8,
+  "cache_write": 8538,
+  "cache_read": 15045,
+  "output": 3730,
+  "calls": 3,
+  "usd": 0.0030835000000000003
+ },
+ "ms": 14610,
+ "events": [
+  {
+   "t": 1,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 1,
+     "at": "2026-12-22T07:34:45.359Z",
+     "by": "code",
+     "entry": {
+      "kind": "stray_account",
+      "value": "AE725894646581346411996",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "AE725894646581346411996",
+       "verified": true
+      }
+     },
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "hash": "cadd22b4f437e22a2b78a046807de5ce1fa49428af4199c0a8eb1952066b2b40"
+    }
+   }
+  },
+  {
+   "t": 1150,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d1"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf"
+   }
+  },
+  {
+   "t": 1151,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d2"
+    },
+    "ok": true,
+    "note": "invoice.pdf"
+   }
+  },
+  {
+   "t": 1151,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d3"
+    },
+    "ok": true,
+    "note": "emails.txt"
+   }
+  },
+  {
+   "t": 1151,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "incomplete",
+     "findings": [
+      {
+       "id": "account_not_explained",
+       "severity": "ask",
+       "params": {
+        "account": "•••• 1996"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "AE725894646581346411996",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": [
+      "Open d1 (purchase-order.pdf).",
+      "Open d2 (invoice.pdf).",
+      "Open d3 (emails.txt).",
+      "Record supplier_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_account with record_facts, or say it is missing with mark_absent.",
+      "Record total with record_facts, or say it is missing with mark_absent.",
+      "Record supplier_country with record_facts, or say it is missing with mark_absent.",
+      "Look the supplier up in the buyer's book with check_supplier_book.",
+      "d2 shows an account number ending 1996 that you have not recorded. Record it as payee_account, or as other_account if it isn't where the money goes."
+     ]
+    }
+   }
+  },
+  {
+   "t": 11990,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 2,
+     "at": "2026-12-22T07:34:57.348Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d1",
+      "role": "order"
+     },
+     "prev": "cadd22b4f437e22a2b78a046807de5ce1fa49428af4199c0a8eb1952066b2b40",
+     "hash": "4164e9dd09769357c1adac3a9495f362a84f75059e2b111e11cd07c13d445aa6"
+    }
+   }
+  },
+  {
+   "t": 11990,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d1",
+     "role": "order"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf: order"
+   }
+  },
+  {
+   "t": 11990,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 3,
+     "at": "2026-12-22T07:34:57.348Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d2",
+      "role": "invoice"
+     },
+     "prev": "4164e9dd09769357c1adac3a9495f362a84f75059e2b111e11cd07c13d445aa6",
+     "hash": "aa204486f5b3617bfc48bacb49da430d01c4aec683bc7a536d4e7ae15fcd6034"
+    }
+   }
+  },
+  {
+   "t": 11990,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d2",
+     "role": "invoice"
+    },
+    "ok": true,
+    "note": "invoice.pdf: invoice"
+   }
+  },
+  {
+   "t": 11990,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 4,
+     "at": "2026-12-22T07:34:57.348Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d3",
+      "role": "message"
+     },
+     "prev": "aa204486f5b3617bfc48bacb49da430d01c4aec683bc7a536d4e7ae15fcd6034",
+     "hash": "c6000e56e3b1259ed82277ff672a42ad58c96047a2371c783a395e407dc89023"
+    }
+   }
+  },
+  {
+   "t": 11990,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d3",
+     "role": "message"
+    },
+    "ok": true,
+    "note": "emails.txt: message"
+   }
+  },
+  {
+   "t": 11990,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 5,
+     "at": "2026-12-22T07:34:57.348Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Yau Tong Stationery Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Yau Tong Stationery Limited",
+       "verified": true
+      }
+     },
+     "prev": "c6000e56e3b1259ed82277ff672a42ad58c96047a2371c783a395e407dc89023",
+     "hash": "31700274783e92305304d31217780310b184c4edc828b0de8bd0438419e5afe7"
+    }
+   }
+  },
+  {
+   "t": 11991,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 6,
+     "at": "2026-12-22T07:34:57.349Z",
+     "by": "code",
+     "entry": {
+      "kind": "book",
+      "query": "Yau Tong Stationery Limited",
+      "record": {
+       "name": "Yau Tong Stationery Limited",
+       "aliases": [
+        "油塘文儀有限公司"
+       ],
+       "country": "HK",
+       "accounts": [
+        {
+         "account": "012-905-662047",
+         "bank": "Harbour Crest Bank (Hong Kong) Limited",
+         "payee": "Yau Tong Stationery Limited",
+         "confirmed": "2026-06-11"
+        }
+       ],
+       "phone": "+852 0100 8892",
+       "emails": [
+        "office@yautongstationery.example"
+       ],
+       "paid_invoices": [
+        "YA-2514"
+       ]
+      }
+     },
+     "prev": "31700274783e92305304d31217780310b184c4edc828b0de8bd0438419e5afe7",
+     "hash": "0b51b51a02a379dc16e09eb3fde99a29b80129132bbb9df3bb05670319f243ba"
+    }
+   }
+  },
+  {
+   "t": 11991,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 7,
+     "at": "2026-12-22T07:34:57.349Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name_zh",
+      "value": "油塘文儀有限公司",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "油塘文儀有限公司",
+       "verified": true
+      }
+     },
+     "prev": "0b51b51a02a379dc16e09eb3fde99a29b80129132bbb9df3bb05670319f243ba",
+     "hash": "a1b0e9f5eea24dba0a9c8a8d0727381c871b0a260b7738eba709e649482e8b12"
+    }
+   }
+  },
+  {
+   "t": 11991,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 8,
+     "at": "2026-12-22T07:34:57.349Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_reg_no",
+      "value": "99000077",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Business Registration No. 99000077",
+       "verified": true
+      }
+     },
+     "prev": "a1b0e9f5eea24dba0a9c8a8d0727381c871b0a260b7738eba709e649482e8b12",
+     "hash": "6fc98b25206f80ec04dd2c748cfe57899e73dcc904d7890bbd9d6671c408725d"
+    }
+   }
+  },
+  {
+   "t": 11991,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 9,
+     "at": "2026-12-22T07:34:57.349Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_country",
+      "value": "Hong Kong",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "11/F, Example Logistics Centre, Yau Tong, Hong Kong",
+       "verified": true
+      }
+     },
+     "prev": "6fc98b25206f80ec04dd2c748cfe57899e73dcc904d7890bbd9d6671c408725d",
+     "hash": "81e36dca3e4d34fea57ac3764fabe3726f574f0db9f3865c34b67daa94bfbaf5"
+    }
+   }
+  },
+  {
+   "t": 11991,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 10,
+     "at": "2026-12-22T07:34:57.349Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_email",
+      "value": "office@yautongstationery.example",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "office@yautongstationery.example",
+       "verified": true
+      }
+     },
+     "prev": "81e36dca3e4d34fea57ac3764fabe3726f574f0db9f3865c34b67daa94bfbaf5",
+     "hash": "7a5409d2df6db00f8832c2bf5fc1e065d7770035c5ded36ce2d878bc4c0fc308"
+    }
+   }
+  },
+  {
+   "t": 11991,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 11,
+     "at": "2026-12-22T07:34:57.349Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_phone",
+      "value": "+852 0100 8892",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Tel +852 0100 8892",
+       "verified": true
+      }
+     },
+     "prev": "7a5409d2df6db00f8832c2bf5fc1e065d7770035c5ded36ce2d878bc4c0fc308",
+     "hash": "4ebfa112279e7ee1fc90ed69f2d0e286bccecc0c4c44e31e9f6da7ab8fbf14e9"
+    }
+   }
+  },
+  {
+   "t": 11991,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 12,
+     "at": "2026-12-22T07:34:57.349Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_name",
+      "value": "Yau Tong Stationery Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Beneficiary Yau Tong Stationery Limited",
+       "verified": true
+      }
+     },
+     "prev": "4ebfa112279e7ee1fc90ed69f2d0e286bccecc0c4c44e31e9f6da7ab8fbf14e9",
+     "hash": "c2f74d3fbcee461508832d06ea2ef109433d8c5587dfa490fa3406f6b8dc4d2a"
+    }
+   }
+  },
+  {
+   "t": 11991,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 13,
+     "at": "2026-12-22T07:34:57.349Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_account",
+      "value": "AE725894646581346411996",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Account No. AE725894646581346411996",
+       "verified": true
+      }
+     },
+     "prev": "c2f74d3fbcee461508832d06ea2ef109433d8c5587dfa490fa3406f6b8dc4d2a",
+     "hash": "5aa00a443c8c6447c55d61d3b798935de3c9153152db94eccc9b8a2a3243e5a2"
+    }
+   }
+  },
+  {
+   "t": 11991,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 14,
+     "at": "2026-12-22T07:34:57.349Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank",
+      "value": "Dune Falcon Bank PJSC",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank Dune Falcon Bank PJSC",
+       "verified": true
+      }
+     },
+     "prev": "5aa00a443c8c6447c55d61d3b798935de3c9153152db94eccc9b8a2a3243e5a2",
+     "hash": "5849c84d49c80ff92ef08c06d8bb248903c89790e16ecb0bbccb8d60086fae83"
+    }
+   }
+  },
+  {
+   "t": 11991,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 15,
+     "at": "2026-12-22T07:34:57.349Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_swift",
+      "value": "DFBKAEAD",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "SWIFT DFBKAEAD",
+       "verified": true
+      }
+     },
+     "prev": "5849c84d49c80ff92ef08c06d8bb248903c89790e16ecb0bbccb8d60086fae83",
+     "hash": "24f6547f6594a79c1ca3a7a0be709f41c582f93e8bcb1d78278bc072ee5d2f46"
+    }
+   }
+  },
+  {
+   "t": 11991,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 16,
+     "at": "2026-12-22T07:34:57.349Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank_country",
+      "value": "United Arab Emirates",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank address Dubai, United Arab Emirates",
+       "verified": true
+      }
+     },
+     "prev": "24f6547f6594a79c1ca3a7a0be709f41c582f93e8bcb1d78278bc072ee5d2f46",
+     "hash": "7556165cb2dd6fc04920f1bb880edcbbe4e1aa21ae8b7a884274a38132257d0b"
+    }
+   }
+  },
+  {
+   "t": 11991,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 17,
+     "at": "2026-12-22T07:34:57.349Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_no",
+      "value": "YA-3059",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "No. YA‐3059",
+       "verified": true
+      }
+     },
+     "prev": "7556165cb2dd6fc04920f1bb880edcbbe4e1aa21ae8b7a884274a38132257d0b",
+     "hash": "2c0a313178bdd7a73879ca574f839662ad6dfc994e27254021f396deaaff7104"
+    }
+   }
+  },
+  {
+   "t": 11991,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 18,
+     "at": "2026-12-22T07:34:57.349Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_date",
+      "value": "2026-12-14",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Date 2026‐12‐14",
+       "verified": true
+      }
+     },
+     "prev": "2c0a313178bdd7a73879ca574f839662ad6dfc994e27254021f396deaaff7104",
+     "hash": "b2135bdc66f9d1850f55c992033fa20d28f3714d71766ba4fa2f8dd7f92accbb"
+    }
+   }
+  },
+  {
+   "t": 11991,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 19,
+     "at": "2026-12-22T07:34:57.349Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Currency USD",
+       "verified": true
+      }
+     },
+     "prev": "b2135bdc66f9d1850f55c992033fa20d28f3714d71766ba4fa2f8dd7f92accbb",
+     "hash": "02a6442184d967ae68c1665a876f14d57697e752fe28193326410133c69286fd"
+    }
+   }
+  },
+  {
+   "t": 11991,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 20,
+     "at": "2026-12-22T07:34:57.349Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "2,995.00",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Total USD 2,995.00",
+       "verified": true
+      }
+     },
+     "prev": "02a6442184d967ae68c1665a876f14d57697e752fe28193326410133c69286fd",
+     "hash": "0cc97c09aa7c93008e0fa1e9a3a7d84ac31b1a29d07597b92e3449df35493e85"
+    }
+   }
+  },
+  {
+   "t": 11991,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 21,
+     "at": "2026-12-22T07:34:57.349Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "amount_due_now",
+      "value": "898.50",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (30%): USD 898.50",
+       "verified": true
+      }
+     },
+     "prev": "0cc97c09aa7c93008e0fa1e9a3a7d84ac31b1a29d07597b92e3449df35493e85",
+     "hash": "2e65bc7072b7eb6c2fbd70288788bc6d7dd73153d33941736a3291f214947b4e"
+    }
+   }
+  },
+  {
+   "t": 11991,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 22,
+     "at": "2026-12-22T07:34:57.349Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payment_stage",
+      "value": "deposit",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (30%)",
+       "verified": true
+      }
+     },
+     "prev": "2e65bc7072b7eb6c2fbd70288788bc6d7dd73153d33941736a3291f214947b4e",
+     "hash": "c7987c6c07805b8df5d294f3ab8788f9f2a689b909de96877ef85f59a9679550"
+    }
+   }
+  },
+  {
+   "t": 11991,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 23,
+     "at": "2026-12-22T07:34:57.349Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "30",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (30%)",
+       "verified": true
+      }
+     },
+     "prev": "c7987c6c07805b8df5d294f3ab8788f9f2a689b909de96877ef85f59a9679550",
+     "hash": "2a77f4c873863f0548607f9a24d4f931125257db0a4936cb71a413a0bf5dd514"
+    }
+   }
+  },
+  {
+   "t": 11991,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 24,
+     "at": "2026-12-22T07:34:57.349Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Yau Tong Stationery Limited",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "To: Yau Tong Stationery Limited",
+       "verified": true
+      }
+     },
+     "prev": "2a77f4c873863f0548607f9a24d4f931125257db0a4936cb71a413a0bf5dd514",
+     "hash": "84d699e5532b05a4c7d33db2920efce9857758d7cee6658cf5f0df52d0c54288"
+    }
+   }
+  },
+  {
+   "t": 11991,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 25,
+     "at": "2026-12-22T07:34:57.349Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "2,995.00",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Total USD 2,995.00",
+       "verified": true
+      }
+     },
+     "prev": "84d699e5532b05a4c7d33db2920efce9857758d7cee6658cf5f0df52d0c54288",
+     "hash": "d0da9853f08d4c936608c5c15d87adfbf4bcdb19cc4f2ae8515b88d1522f6089"
+    }
+   }
+  },
+  {
+   "t": 11991,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 26,
+     "at": "2026-12-22T07:34:57.349Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Total USD 2,995.00",
+       "verified": true
+      }
+     },
+     "prev": "d0da9853f08d4c936608c5c15d87adfbf4bcdb19cc4f2ae8515b88d1522f6089",
+     "hash": "60cda5edcb0d6e5ecf93d338baa696096172c5ff4c04de564a2474f332235a90"
+    }
+   }
+  },
+  {
+   "t": 11991,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 27,
+     "at": "2026-12-22T07:34:57.349Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "30",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "30% deposit before production",
+       "verified": true
+      }
+     },
+     "prev": "60cda5edcb0d6e5ecf93d338baa696096172c5ff4c04de564a2474f332235a90",
+     "hash": "695ef2929b3b288fc7f0e04b119c9142c2f3044438d507e0f5131c4fa0396fc5"
+    }
+   }
+  },
+  {
+   "t": 11991,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 28,
+     "at": "2026-12-22T07:34:57.349Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "30",
+      "role": "message",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "Yes, 30% deposit, balance before shipment.",
+       "verified": true
+      }
+     },
+     "prev": "695ef2929b3b288fc7f0e04b119c9142c2f3044438d507e0f5131c4fa0396fc5",
+     "hash": "b5e8f7c7cc1b3d38b1788a1782ea262b0c1822e53135354418e47eaac68c489e"
+    }
+   }
+  },
+  {
+   "t": 11991,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 29,
+     "at": "2026-12-22T07:34:57.349Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_email",
+      "value": "office@yautongstationery.example",
+      "role": "message",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "From: Mr Ho <office@yautongstationery.example>",
+       "verified": true
+      }
+     },
+     "prev": "b5e8f7c7cc1b3d38b1788a1782ea262b0c1822e53135354418e47eaac68c489e",
+     "hash": "89a2128a0f34f048f66c6570b477a7edf6f3ef53b5b4aa83f5aebaccd7b07073"
+    }
+   }
+  },
+  {
+   "t": 11991,
+   "e": {
+    "type": "step",
+    "tool": "record_facts",
+    "input": {
+     "facts": [
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Yau Tong Stationery Limited",
+       "quote": "Yau Tong Stationery Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_name_zh",
+       "value": "油塘文儀有限公司",
+       "quote": "油塘文儀有限公司"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_reg_no",
+       "value": "99000077",
+       "quote": "Business Registration No. 99000077"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_country",
+       "value": "Hong Kong",
+       "quote": "11/F, Example Logistics Centre, Yau Tong, Hong Kong"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_email",
+       "value": "office@yautongstationery.example",
+       "quote": "office@yautongstationery.example"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_phone",
+       "value": "+852 0100 8892",
+       "quote": "Tel +852 0100 8892"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_name",
+       "value": "Yau Tong Stationery Limited",
+       "quote": "Beneficiary Yau Tong Stationery Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_account",
+       "value": "AE725894646581346411996",
+       "quote": "Account No. AE725894646581346411996"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank",
+       "value": "Dune Falcon Bank PJSC",
+       "quote": "Bank Dune Falcon Bank PJSC"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_swift",
+       "value": "DFBKAEAD",
+       "quote": "SWIFT DFBKAEAD"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank_country",
+       "value": "United Arab Emirates",
+       "quote": "Bank address Dubai, United Arab Emirates"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_no",
+       "value": "YA-3059",
+       "quote": "No. YA‐3059"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_date",
+       "value": "2026-12-14",
+       "quote": "Date 2026‐12‐14"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Currency USD"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "total",
+       "value": "2,995.00",
+       "quote": "Total USD 2,995.00"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "amount_due_now",
+       "value": "898.50",
+       "quote": "Deposit due now (30%): USD 898.50"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payment_stage",
+       "value": "deposit",
+       "quote": "Deposit due now (30%)"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "30",
+       "quote": "Deposit due now (30%)"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Yau Tong Stationery Limited",
+       "quote": "To: Yau Tong Stationery Limited"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "total",
+       "value": "2,995.00",
+       "quote": "Total USD 2,995.00"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Total USD 2,995.00"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "30",
+       "quote": "30% deposit before production"
+      },
+      {
+       "doc_id": "d3",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "30",
+       "quote": "Yes, 30% deposit, balance before shipment."
+      },
+      {
+       "doc_id": "d3",
+       "page": 1,
+       "field": "supplier_email",
+       "value": "office@yautongstationery.example",
+       "quote": "From: Mr Ho <office@yautongstationery.example>"
+      }
+     ]
+    },
+    "ok": true,
+    "note": "24 recorded"
+   }
+  },
+  {
+   "t": 11991,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 30,
+     "at": "2026-12-22T07:34:57.349Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d1",
+      "role": "order",
+      "items": [
+       {
+        "description": "Whiteboard marker, box of 12",
+        "qty": 400,
+        "unit_price": 2.35,
+        "amount": 940
+       },
+       {
+        "description": "Spiral notebook A4, 200 pages",
+        "qty": 1500,
+        "unit_price": 0.92,
+        "amount": 1380
+       },
+       {
+        "description": "Desk calculator, 12 digits",
+        "qty": 180,
+        "unit_price": 3.75,
+        "amount": 675
+       }
+      ],
+      "total": 2995
+     },
+     "prev": "89a2128a0f34f048f66c6570b477a7edf6f3ef53b5b4aa83f5aebaccd7b07073",
+     "hash": "909249012bda2e27365d798d11dcce8a5d29ac73a4a85ee4cc2a5183c8cfe60c"
+    }
+   }
+  },
+  {
+   "t": 11991,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d1",
+     "items": [
+      {
+       "description": "Whiteboard marker, box of 12",
+       "qty": 400,
+       "unit_price": 2.35,
+       "amount": 940
+      },
+      {
+       "description": "Spiral notebook A4, 200 pages",
+       "qty": 1500,
+       "unit_price": 0.92,
+       "amount": 1380
+      },
+      {
+       "description": "Desk calculator, 12 digits",
+       "qty": 180,
+       "unit_price": 3.75,
+       "amount": 675
+      }
+     ],
+     "total": 2995
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 11992,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 31,
+     "at": "2026-12-22T07:34:57.349Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d2",
+      "role": "invoice",
+      "items": [
+       {
+        "description": "Whiteboard marker, box of 12",
+        "qty": 400,
+        "unit_price": 2.35,
+        "amount": 940
+       },
+       {
+        "description": "Spiral notebook A4, 200 pages",
+        "qty": 1500,
+        "unit_price": 0.92,
+        "amount": 1380
+       },
+       {
+        "description": "Desk calculator, 12 digits",
+        "qty": 180,
+        "unit_price": 3.75,
+        "amount": 675
+       }
+      ],
+      "total": 2995
+     },
+     "prev": "909249012bda2e27365d798d11dcce8a5d29ac73a4a85ee4cc2a5183c8cfe60c",
+     "hash": "5291b1c6243bfe68c4d85291345da0bb56b5a5863fcd19f23849e6da0b87171e"
+    }
+   }
+  },
+  {
+   "t": 11992,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d2",
+     "items": [
+      {
+       "description": "Whiteboard marker, box of 12",
+       "qty": 400,
+       "unit_price": 2.35,
+       "amount": 940
+      },
+      {
+       "description": "Spiral notebook A4, 200 pages",
+       "qty": 1500,
+       "unit_price": 0.92,
+       "amount": 1380
+      },
+      {
+       "description": "Desk calculator, 12 digits",
+       "qty": 180,
+       "unit_price": 3.75,
+       "amount": 675
+      }
+     ],
+     "total": 2995
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 11992,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 32,
+     "at": "2026-12-22T07:34:57.350Z",
+     "by": "code",
+     "entry": {
+      "kind": "book",
+      "query": "Yau Tong Stationery Limited",
+      "record": {
+       "name": "Yau Tong Stationery Limited",
+       "aliases": [
+        "油塘文儀有限公司"
+       ],
+       "country": "HK",
+       "accounts": [
+        {
+         "account": "012-905-662047",
+         "bank": "Harbour Crest Bank (Hong Kong) Limited",
+         "payee": "Yau Tong Stationery Limited",
+         "confirmed": "2026-06-11"
+        }
+       ],
+       "phone": "+852 0100 8892",
+       "emails": [
+        "office@yautongstationery.example"
+       ],
+       "paid_invoices": [
+        "YA-2514"
+       ]
+      }
+     },
+     "prev": "5291b1c6243bfe68c4d85291345da0bb56b5a5863fcd19f23849e6da0b87171e",
+     "hash": "1a91de03f400b1dcc4906e5054d07c9b7507043532409c1149c12cf3ca267c0c"
+    }
+   }
+  },
+  {
+   "t": 11992,
+   "e": {
+    "type": "step",
+    "tool": "check_supplier_book",
+    "input": {
+     "supplier_name": "Yau Tong Stationery Limited"
+    },
+    "ok": true,
+    "note": "Paid before: Yau Tong Stationery Limited"
+   }
+  },
+  {
+   "t": 11992,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 33,
+     "at": "2026-12-22T07:34:57.350Z",
+     "by": "code",
+     "entry": {
+      "kind": "company",
+      "query": "99000077",
+      "status": "found",
+      "name": "Yau Tong Stationery Limited",
+      "name_zh": "油塘文儀有限公司",
+      "reg_no": "99000077",
+      "incorporated": "09-10-2007",
+      "register": "test"
+     },
+     "prev": "1a91de03f400b1dcc4906e5054d07c9b7507043532409c1149c12cf3ca267c0c",
+     "hash": "ef5ae4acb5c91f8549b9783cb0540cd0e244056f76ae3a637f2435d71acd9628"
+    }
+   }
+  },
+  {
+   "t": 11992,
+   "e": {
+    "type": "step",
+    "tool": "check_hk_company",
+    "input": {
+     "reg_no": "99000077",
+     "name": ""
+    },
+    "ok": true,
+    "note": "Yau Tong Stationery Limited (油塘文儀有限公司), number 99000077, incorporated 09-10-2007"
+   }
+  },
+  {
+   "t": 11992,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "account_changed",
+       "severity": "hold",
+       "params": {
+        "new": "•••• 1996",
+        "old": "•••• 2047"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Account No. AE725894646581346411996",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "bank_in_third_country",
+       "severity": "hold",
+       "params": {
+        "bank": "AE",
+        "home": "HK"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "SWIFT DFBKAEAD",
+         "verified": true
+        },
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Bank address Dubai, United Arab Emirates",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 14611,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 34,
+     "at": "2026-12-22T07:34:59.968Z",
+     "by": "agent",
+     "entry": {
+      "kind": "concern",
+      "type": "other",
+      "why": "The seller is a Hong Kong company, but the account it asks you to pay is at a bank in Dubai, UAE, so confirm the account with the seller through a number you already know before paying.",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank address Dubai, United Arab Emirates",
+       "verified": true
+      }
+     },
+     "prev": "ef5ae4acb5c91f8549b9783cb0540cd0e244056f76ae3a637f2435d71acd9628",
+     "hash": "e2abd8cc78e6394f4c5d808d98cd187aed53f8da1783071c465ee7b23e86e1ac"
+    }
+   }
+  },
+  {
+   "t": 14611,
+   "e": {
+    "type": "step",
+    "tool": "raise_concern",
+    "input": {
+     "type": "other",
+     "doc_id": "d2",
+     "page": 1,
+     "quote": "Bank address Dubai, United Arab Emirates",
+     "why": "The seller is a Hong Kong company, but the account it asks you to pay is at a bank in Dubai, UAE, so confirm the account with the seller through a number you already know before paying."
+    },
+    "ok": true,
+    "note": "The seller is a Hong Kong company, but the account it asks you to pay is at a bank in Dubai, UAE, so confirm the account with the seller through a number you already know before paying."
+   }
+  },
+  {
+   "t": 14611,
+   "e": {
+    "type": "step",
+    "tool": "finish",
+    "input": {},
+    "ok": true,
+    "note": "Done"
+   }
+  },
+  {
+   "t": 14611,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "account_changed",
+       "severity": "hold",
+       "params": {
+        "new": "•••• 1996",
+        "old": "•••• 2047"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Account No. AE725894646581346411996",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "bank_in_third_country",
+       "severity": "hold",
+       "params": {
+        "bank": "AE",
+        "home": "HK"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "SWIFT DFBKAEAD",
+         "verified": true
+        },
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Bank address Dubai, United Arab Emirates",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 14611,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "account_changed",
+       "severity": "hold",
+       "params": {
+        "new": "•••• 1996",
+        "old": "•••• 2047"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Account No. AE725894646581346411996",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "bank_in_third_country",
+       "severity": "hold",
+       "params": {
+        "bank": "AE",
+        "home": "HK"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "SWIFT DFBKAEAD",
+         "verified": true
+        },
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Bank address Dubai, United Arab Emirates",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  }
+ ]
+}

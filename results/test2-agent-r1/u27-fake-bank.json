@@ -1,0 +1,1489 @@
+{
+ "id": "u27-fake-bank",
+ "title": "Bank not licensed in Hong Kong",
+ "fault": "fake-bank",
+ "truth": {
+  "verdict": "hold",
+  "must": [
+   [
+    "bank_not_licensed"
+   ]
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "commit": "61f8cc5",
+ "verdict": "hold",
+ "found": [
+  "bank_not_licensed",
+  "first_order"
+ ],
+ "findings": [
+  {
+   "id": "bank_not_licensed",
+   "severity": "hold",
+   "params": {
+    "bank": "Kowloon Prosperity Remittance Bank Limited"
+   },
+   "evidence": [
+    {
+     "doc": "d2",
+     "page": 1,
+     "quote": "Bank Kowloon Prosperity Remittance Bank Limited",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "first_order",
+   "severity": "ask",
+   "params": {},
+   "evidence": []
+  }
+ ],
+ "finished": true,
+ "turns": 4,
+ "usage": {
+  "input": 10,
+  "cache_write": 9871,
+  "cache_read": 27643,
+  "output": 4460,
+  "calls": 4,
+  "usd": 0.003741305
+ },
+ "ms": 18367,
+ "events": [
+  {
+   "t": 1,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 1,
+     "at": "2026-12-22T07:35:30.994Z",
+     "by": "code",
+     "entry": {
+      "kind": "stray_account",
+      "value": "012612934094",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "012612934094",
+       "verified": true
+      }
+     },
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "hash": "d6891b444430dc28a0a8a112abf38e672789aee5722c63783ec868d5c65c696c"
+    }
+   }
+  },
+  {
+   "t": 1214,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d1"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf"
+   }
+  },
+  {
+   "t": 1214,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d2"
+    },
+    "ok": true,
+    "note": "invoice.pdf"
+   }
+  },
+  {
+   "t": 1214,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d3"
+    },
+    "ok": true,
+    "note": "wechat-chat.txt"
+   }
+  },
+  {
+   "t": 1214,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "incomplete",
+     "findings": [
+      {
+       "id": "account_not_explained",
+       "severity": "ask",
+       "params": {
+        "account": "•••• 4094"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "012612934094",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": [
+      "Open d1 (purchase-order.pdf).",
+      "Open d2 (invoice.pdf).",
+      "Open d3 (wechat-chat.txt).",
+      "Record supplier_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_account with record_facts, or say it is missing with mark_absent.",
+      "Record total with record_facts, or say it is missing with mark_absent.",
+      "Record supplier_country with record_facts, or say it is missing with mark_absent.",
+      "Look the supplier up in the buyer's book with check_supplier_book.",
+      "d2 shows an account number ending 4094 that you have not recorded. Record it as payee_account, or as other_account if it isn't where the money goes."
+     ]
+    }
+   }
+  },
+  {
+   "t": 14789,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 2,
+     "at": "2026-12-22T07:35:45.782Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d1",
+      "role": "order"
+     },
+     "prev": "d6891b444430dc28a0a8a112abf38e672789aee5722c63783ec868d5c65c696c",
+     "hash": "542e3e82a095f77f187ed8faab46b975564283900fe5a286dee52df24b3953b3"
+    }
+   }
+  },
+  {
+   "t": 14789,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d1",
+     "role": "order"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf: order"
+   }
+  },
+  {
+   "t": 14789,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 3,
+     "at": "2026-12-22T07:35:45.782Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d2",
+      "role": "invoice"
+     },
+     "prev": "542e3e82a095f77f187ed8faab46b975564283900fe5a286dee52df24b3953b3",
+     "hash": "674de5f54531c3686c932635f06ca3250d17713415491704acad8c015ee2e7e0"
+    }
+   }
+  },
+  {
+   "t": 14789,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d2",
+     "role": "invoice"
+    },
+    "ok": true,
+    "note": "invoice.pdf: invoice"
+   }
+  },
+  {
+   "t": 14789,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 4,
+     "at": "2026-12-22T07:35:45.782Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d3",
+      "role": "message"
+     },
+     "prev": "674de5f54531c3686c932635f06ca3250d17713415491704acad8c015ee2e7e0",
+     "hash": "df7805b62b36780670a319937650ec5a55348ccc7e4b199f1982b08376c78544"
+    }
+   }
+  },
+  {
+   "t": 14789,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d3",
+     "role": "message"
+    },
+    "ok": true,
+    "note": "wechat-chat.txt: message"
+   }
+  },
+  {
+   "t": 14789,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 5,
+     "at": "2026-12-22T07:35:45.782Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Tai Lok Kitchenware Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Tai Lok Kitchenware Limited",
+       "verified": true
+      }
+     },
+     "prev": "df7805b62b36780670a319937650ec5a55348ccc7e4b199f1982b08376c78544",
+     "hash": "92a170810fa07f5d713f724fd27646aace1ff90fc99ec58782a9db2108b63459"
+    }
+   }
+  },
+  {
+   "t": 14789,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 6,
+     "at": "2026-12-22T07:35:45.782Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name_zh",
+      "value": "大樂廚具有限公司",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "大樂廚具有限公司",
+       "verified": true
+      }
+     },
+     "prev": "92a170810fa07f5d713f724fd27646aace1ff90fc99ec58782a9db2108b63459",
+     "hash": "0a71c44558864511850be99086f115fe610a2538e3f6df4bdebc8013a80a01ed"
+    }
+   }
+  },
+  {
+   "t": 14789,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 7,
+     "at": "2026-12-22T07:35:45.782Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_reg_no",
+      "value": "99000066",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Business Registration No. 99000066",
+       "verified": true
+      }
+     },
+     "prev": "0a71c44558864511850be99086f115fe610a2538e3f6df4bdebc8013a80a01ed",
+     "hash": "b479200b68ea081fef4b27108a5bccd27d8dccec3a7c8ce0b8de179f36e77180"
+    }
+   }
+  },
+  {
+   "t": 14789,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 8,
+     "at": "2026-12-22T07:35:45.782Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_country",
+      "value": "Hong Kong",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Shop 12, Example Market Building, Yau Ma Tei, Hong Kong",
+       "verified": true
+      }
+     },
+     "prev": "b479200b68ea081fef4b27108a5bccd27d8dccec3a7c8ce0b8de179f36e77180",
+     "hash": "4c297bc38ca7021a3a746c953acaf29be26bf4102cfc27e36d8a01cbba718bb9"
+    }
+   }
+  },
+  {
+   "t": 14789,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 9,
+     "at": "2026-12-22T07:35:45.782Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_email",
+      "value": "trade@tailokkitchen.example",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "trade@tailokkitchen.example",
+       "verified": true
+      }
+     },
+     "prev": "4c297bc38ca7021a3a746c953acaf29be26bf4102cfc27e36d8a01cbba718bb9",
+     "hash": "48d50ba28a40ca8aa7bc0ffee91cc29bb8ba2da9717a2f467ba59dd949b47231"
+    }
+   }
+  },
+  {
+   "t": 14789,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 10,
+     "at": "2026-12-22T07:35:45.782Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_phone",
+      "value": "+852 0100 7781",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Tel +852 0100 7781",
+       "verified": true
+      }
+     },
+     "prev": "48d50ba28a40ca8aa7bc0ffee91cc29bb8ba2da9717a2f467ba59dd949b47231",
+     "hash": "28ac64777c0e8fe64affd1de7dcc55249a59877d98c6c473d4f7a919b61ffbd1"
+    }
+   }
+  },
+  {
+   "t": 14789,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 11,
+     "at": "2026-12-22T07:35:45.782Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_name",
+      "value": "Tai Lok Kitchenware Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Beneficiary Tai Lok Kitchenware Limited",
+       "verified": true
+      }
+     },
+     "prev": "28ac64777c0e8fe64affd1de7dcc55249a59877d98c6c473d4f7a919b61ffbd1",
+     "hash": "dbdfe7101ace79b5ba0b50ae7c6dcdea03d70637f4c55d47fedbbd7ade1631dd"
+    }
+   }
+  },
+  {
+   "t": 14789,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 12,
+     "at": "2026-12-22T07:35:45.782Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_account",
+      "value": "012-612-934094",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Account No. 012-612-934094",
+       "verified": true
+      }
+     },
+     "prev": "dbdfe7101ace79b5ba0b50ae7c6dcdea03d70637f4c55d47fedbbd7ade1631dd",
+     "hash": "86be9c46627b35cdedd759ff2da890f876278ff1df6dde4cd45207112f383d77"
+    }
+   }
+  },
+  {
+   "t": 14789,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 13,
+     "at": "2026-12-22T07:35:45.782Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank",
+      "value": "Kowloon Prosperity Remittance Bank Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank Kowloon Prosperity Remittance Bank Limited",
+       "verified": true
+      }
+     },
+     "prev": "86be9c46627b35cdedd759ff2da890f876278ff1df6dde4cd45207112f383d77",
+     "hash": "149192121507a7d62f1fdd938480228102cec88e51ba7534db957f31abc44850"
+    }
+   }
+  },
+  {
+   "t": 14789,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 14,
+     "at": "2026-12-22T07:35:45.782Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_swift",
+      "value": "KPRBHKHH",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "SWIFT KPRBHKHH",
+       "verified": true
+      }
+     },
+     "prev": "149192121507a7d62f1fdd938480228102cec88e51ba7534db957f31abc44850",
+     "hash": "50efb07b3fc2fb8d06c80653ad6e1c4c64a60e7c68d79abdd46fa4e5fb5f7d6c"
+    }
+   }
+  },
+  {
+   "t": 14789,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 15,
+     "at": "2026-12-22T07:35:45.782Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank_country",
+      "value": "Hong Kong",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank address Mong Kok, Hong Kong",
+       "verified": true
+      }
+     },
+     "prev": "50efb07b3fc2fb8d06c80653ad6e1c4c64a60e7c68d79abdd46fa4e5fb5f7d6c",
+     "hash": "2eaee536f866f3c52c246cdba9808432266176af49a9e15695f08d58828224e3"
+    }
+   }
+  },
+  {
+   "t": 14790,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 16,
+     "at": "2026-12-22T07:35:45.782Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_no",
+      "value": "TA-2977",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "No. TA­2977",
+       "verified": true
+      }
+     },
+     "prev": "2eaee536f866f3c52c246cdba9808432266176af49a9e15695f08d58828224e3",
+     "hash": "9eaefe786c197ce23cef57734b4f397c0d0b867e4502e2cb6f83f2ce01f28843"
+    }
+   }
+  },
+  {
+   "t": 14790,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 17,
+     "at": "2026-12-22T07:35:45.783Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_date",
+      "value": "2026-12-15",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Date 2026­12­15",
+       "verified": true
+      }
+     },
+     "prev": "9eaefe786c197ce23cef57734b4f397c0d0b867e4502e2cb6f83f2ce01f28843",
+     "hash": "af977f8a9582dbace58dad5e08b046792ead133864913b3b47493f1f8bc2e007"
+    }
+   }
+  },
+  {
+   "t": 14790,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 18,
+     "at": "2026-12-22T07:35:45.783Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Currency USD",
+       "verified": true
+      }
+     },
+     "prev": "af977f8a9582dbace58dad5e08b046792ead133864913b3b47493f1f8bc2e007",
+     "hash": "18f0a2c729d1507daf1572a3df77a8c4a8ae96135131c4bcd79ba637732560f0"
+    }
+   }
+  },
+  {
+   "t": 14790,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 19,
+     "at": "2026-12-22T07:35:45.783Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "2,776.50",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Total USD 2,776.50",
+       "verified": true
+      }
+     },
+     "prev": "18f0a2c729d1507daf1572a3df77a8c4a8ae96135131c4bcd79ba637732560f0",
+     "hash": "d94a08072362938dadeca24303ea4921ced707de7bb3073e5bd860568d29aa32"
+    }
+   }
+  },
+  {
+   "t": 14790,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 20,
+     "at": "2026-12-22T07:35:45.783Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "amount_due_now",
+      "value": "1,110.60",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (40%): USD 1,110.60",
+       "verified": true
+      }
+     },
+     "prev": "d94a08072362938dadeca24303ea4921ced707de7bb3073e5bd860568d29aa32",
+     "hash": "f722db748e78bac9bbd98059f856d9b762c0720ed516a517bc35f1839d9dd289"
+    }
+   }
+  },
+  {
+   "t": 14790,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 21,
+     "at": "2026-12-22T07:35:45.783Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payment_stage",
+      "value": "deposit",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (40%)",
+       "verified": true
+      }
+     },
+     "prev": "f722db748e78bac9bbd98059f856d9b762c0720ed516a517bc35f1839d9dd289",
+     "hash": "52258988eb507e0d088b83198a3af99d2e24c1522fbf1c6734069a7fc7698a17"
+    }
+   }
+  },
+  {
+   "t": 14790,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 22,
+     "at": "2026-12-22T07:35:45.783Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "40",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (40%)",
+       "verified": true
+      }
+     },
+     "prev": "52258988eb507e0d088b83198a3af99d2e24c1522fbf1c6734069a7fc7698a17",
+     "hash": "eccf53c6d1b6e500cb3f50abd775da4bf8abc8e7c1764547b545da892c253d95"
+    }
+   }
+  },
+  {
+   "t": 14790,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 23,
+     "at": "2026-12-22T07:35:45.783Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "2,776.50",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Total USD 2,776.50",
+       "verified": true
+      }
+     },
+     "prev": "eccf53c6d1b6e500cb3f50abd775da4bf8abc8e7c1764547b545da892c253d95",
+     "hash": "886cc98ab5a8348bdb002f91b9c4c53a79498b9206f5acfe6421eff64dcf5277"
+    }
+   }
+  },
+  {
+   "t": 14790,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 24,
+     "at": "2026-12-22T07:35:45.783Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Total USD 2,776.50",
+       "verified": true
+      }
+     },
+     "prev": "886cc98ab5a8348bdb002f91b9c4c53a79498b9206f5acfe6421eff64dcf5277",
+     "hash": "e3b7c0e0c7de1c00f9e2c2674456d01aa83909999aa2f8233ade515520263223"
+    }
+   }
+  },
+  {
+   "t": 14790,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 25,
+     "at": "2026-12-22T07:35:45.783Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "40",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "40% deposit before production",
+       "verified": true
+      }
+     },
+     "prev": "e3b7c0e0c7de1c00f9e2c2674456d01aa83909999aa2f8233ade515520263223",
+     "hash": "4edfd13e0f5f83077ce3ba035be293e3fd33736f149d4f657dd1b807a695685b"
+    }
+   }
+  },
+  {
+   "t": 14790,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 26,
+     "at": "2026-12-22T07:35:45.783Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "40",
+      "role": "message",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "Yes, 40% deposit, balance before shipment.",
+       "verified": true
+      }
+     },
+     "prev": "4edfd13e0f5f83077ce3ba035be293e3fd33736f149d4f657dd1b807a695685b",
+     "hash": "4fbd9413bb8fe2b6076caabc0a95a37f36985693a48cbfd9a505d8602d849873"
+    }
+   }
+  },
+  {
+   "t": 14790,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 27,
+     "at": "2026-12-22T07:35:45.783Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_no",
+      "value": "TA-2977",
+      "role": "message",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "Here is the invoice TA-2977.",
+       "verified": true
+      }
+     },
+     "prev": "4fbd9413bb8fe2b6076caabc0a95a37f36985693a48cbfd9a505d8602d849873",
+     "hash": "13042c728014998655603585f0dff9b3759f00f87f2007b0389a1a4683d1b4a9"
+    }
+   }
+  },
+  {
+   "t": 14790,
+   "e": {
+    "type": "step",
+    "tool": "record_facts",
+    "input": {
+     "facts": [
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Tai Lok Kitchenware Limited",
+       "quote": "Tai Lok Kitchenware Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_name_zh",
+       "value": "大樂廚具有限公司",
+       "quote": "大樂廚具有限公司"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_reg_no",
+       "value": "99000066",
+       "quote": "Business Registration No. 99000066"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_country",
+       "value": "Hong Kong",
+       "quote": "Shop 12, Example Market Building, Yau Ma Tei, Hong Kong"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_email",
+       "value": "trade@tailokkitchen.example",
+       "quote": "trade@tailokkitchen.example"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_phone",
+       "value": "+852 0100 7781",
+       "quote": "Tel +852 0100 7781"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_name",
+       "value": "Tai Lok Kitchenware Limited",
+       "quote": "Beneficiary Tai Lok Kitchenware Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_account",
+       "value": "012-612-934094",
+       "quote": "Account No. 012-612-934094"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank",
+       "value": "Kowloon Prosperity Remittance Bank Limited",
+       "quote": "Bank Kowloon Prosperity Remittance Bank Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_swift",
+       "value": "KPRBHKHH",
+       "quote": "SWIFT KPRBHKHH"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank_country",
+       "value": "Hong Kong",
+       "quote": "Bank address Mong Kok, Hong Kong"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_no",
+       "value": "TA-2977",
+       "quote": "No. TA­2977"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_date",
+       "value": "2026-12-15",
+       "quote": "Date 2026­12­15"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Currency USD"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "total",
+       "value": "2,776.50",
+       "quote": "Total USD 2,776.50"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "amount_due_now",
+       "value": "1,110.60",
+       "quote": "Deposit due now (40%): USD 1,110.60"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payment_stage",
+       "value": "deposit",
+       "quote": "Deposit due now (40%)"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "40",
+       "quote": "Deposit due now (40%)"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "total",
+       "value": "2,776.50",
+       "quote": "Total USD 2,776.50"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Total USD 2,776.50"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "40",
+       "quote": "40% deposit before production"
+      },
+      {
+       "doc_id": "d3",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "40",
+       "quote": "Yes, 40% deposit, balance before shipment."
+      },
+      {
+       "doc_id": "d3",
+       "page": 1,
+       "field": "invoice_no",
+       "value": "TA-2977",
+       "quote": "Here is the invoice TA-2977."
+      }
+     ]
+    },
+    "ok": true,
+    "note": "23 recorded"
+   }
+  },
+  {
+   "t": 14790,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 28,
+     "at": "2026-12-22T07:35:45.783Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d1",
+      "role": "order",
+      "items": [
+       {
+        "description": "Aluminium cooking pot 40 L",
+        "qty": 45,
+        "unit_price": 27.3,
+        "amount": 1228.5
+       },
+       {
+        "description": "Chafing dish, full size",
+        "qty": 60,
+        "unit_price": 19.9,
+        "amount": 1194
+       },
+       {
+        "description": "Stainless ladle 200 ml",
+        "qty": 300,
+        "unit_price": 1.18,
+        "amount": 354
+       }
+      ],
+      "total": 2776.5
+     },
+     "prev": "13042c728014998655603585f0dff9b3759f00f87f2007b0389a1a4683d1b4a9",
+     "hash": "2742987d0027ae8f9e569b308f8e020d461b77e26047526c10dcdecc63d715f2"
+    }
+   }
+  },
+  {
+   "t": 14790,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d1",
+     "items": [
+      {
+       "description": "Aluminium cooking pot 40 L",
+       "qty": 45,
+       "unit_price": 27.3,
+       "amount": 1228.5
+      },
+      {
+       "description": "Chafing dish, full size",
+       "qty": 60,
+       "unit_price": 19.9,
+       "amount": 1194
+      },
+      {
+       "description": "Stainless ladle 200 ml",
+       "qty": 300,
+       "unit_price": 1.18,
+       "amount": 354
+      }
+     ],
+     "total": 2776.5
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 14790,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 29,
+     "at": "2026-12-22T07:35:45.783Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d2",
+      "role": "invoice",
+      "items": [
+       {
+        "description": "Aluminium cooking pot 40 L",
+        "qty": 45,
+        "unit_price": 27.3,
+        "amount": 1228.5
+       },
+       {
+        "description": "Chafing dish, full size",
+        "qty": 60,
+        "unit_price": 19.9,
+        "amount": 1194
+       },
+       {
+        "description": "Stainless ladle 200 ml",
+        "qty": 300,
+        "unit_price": 1.18,
+        "amount": 354
+       }
+      ],
+      "total": 2776.5
+     },
+     "prev": "2742987d0027ae8f9e569b308f8e020d461b77e26047526c10dcdecc63d715f2",
+     "hash": "65bc0774371c3a587762ea9012169acb2e103f1f349bf6440ef6b60615384f99"
+    }
+   }
+  },
+  {
+   "t": 14790,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d2",
+     "items": [
+      {
+       "description": "Aluminium cooking pot 40 L",
+       "qty": 45,
+       "unit_price": 27.3,
+       "amount": 1228.5
+      },
+      {
+       "description": "Chafing dish, full size",
+       "qty": 60,
+       "unit_price": 19.9,
+       "amount": 1194
+      },
+      {
+       "description": "Stainless ladle 200 ml",
+       "qty": 300,
+       "unit_price": 1.18,
+       "amount": 354
+      }
+     ],
+     "total": 2776.5
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 14790,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 30,
+     "at": "2026-12-22T07:35:45.783Z",
+     "by": "code",
+     "entry": {
+      "kind": "book",
+      "query": "Tai Lok Kitchenware Limited",
+      "record": null
+     },
+     "prev": "65bc0774371c3a587762ea9012169acb2e103f1f349bf6440ef6b60615384f99",
+     "hash": "3a37c3c49593f965cbdfc07250d74eab42cec31aebe5291496b3934fdd121b1c"
+    }
+   }
+  },
+  {
+   "t": 14790,
+   "e": {
+    "type": "step",
+    "tool": "check_supplier_book",
+    "input": {
+     "supplier_name": "Tai Lok Kitchenware Limited"
+    },
+    "ok": true,
+    "note": "Not in the buyer's book. This is a first payment."
+   }
+  },
+  {
+   "t": 14790,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 31,
+     "at": "2026-12-22T07:35:45.783Z",
+     "by": "code",
+     "entry": {
+      "kind": "company",
+      "query": "99000066",
+      "status": "found",
+      "name": "Tai Lok Kitchenware Limited",
+      "name_zh": "大樂廚具有限公司",
+      "reg_no": "99000066",
+      "incorporated": "17-07-2013",
+      "register": "test"
+     },
+     "prev": "3a37c3c49593f965cbdfc07250d74eab42cec31aebe5291496b3934fdd121b1c",
+     "hash": "6385986f08ca40106895ba215d104b5cfe78672a23124bdade56c982a731ce82"
+    }
+   }
+  },
+  {
+   "t": 14790,
+   "e": {
+    "type": "step",
+    "tool": "check_hk_company",
+    "input": {
+     "reg_no": "99000066",
+     "name": ""
+    },
+    "ok": true,
+    "note": "Tai Lok Kitchenware Limited (大樂廚具有限公司), number 99000066, incorporated 17-07-2013"
+   }
+  },
+  {
+   "t": 14791,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 32,
+     "at": "2026-12-22T07:35:45.784Z",
+     "by": "code",
+     "entry": {
+      "kind": "bank",
+      "query": "Kowloon Prosperity Remittance Bank Limited",
+      "status": "not_on_register",
+      "alerts": 0,
+      "register": "live"
+     },
+     "prev": "6385986f08ca40106895ba215d104b5cfe78672a23124bdade56c982a731ce82",
+     "hash": "e40c59586ec60ba7016f46bb2cb3d8d69938dc55a578dd7d86c6788f81cd64c3"
+    }
+   }
+  },
+  {
+   "t": 14791,
+   "e": {
+    "type": "step",
+    "tool": "check_hk_bank",
+    "input": {
+     "bank_name": "Kowloon Prosperity Remittance Bank Limited"
+    },
+    "ok": true,
+    "note": "Kowloon Prosperity Remittance Bank Limited is not on the HKMA register."
+   }
+  },
+  {
+   "t": 14792,
+   "e": {
+    "type": "step",
+    "tool": "mark_absent",
+    "input": {
+     "field": "payee_account",
+     "doc_id": "d1",
+     "why": "The purchase order shows no bank account details."
+    },
+    "ok": false,
+    "note": "payee_account is already recorded."
+   }
+  },
+  {
+   "t": 14792,
+   "e": {
+    "type": "step",
+    "tool": "mark_absent",
+    "input": {
+     "field": "payee_bank",
+     "doc_id": "d1",
+     "why": "The purchase order shows no bank name."
+    },
+    "ok": false,
+    "note": "payee_bank is already recorded."
+   }
+  },
+  {
+   "t": 14792,
+   "e": {
+    "type": "step",
+    "tool": "mark_absent",
+    "input": {
+     "field": "payee_swift",
+     "doc_id": "d1",
+     "why": "The purchase order shows no SWIFT code."
+    },
+    "ok": false,
+    "note": "payee_swift is already recorded."
+   }
+  },
+  {
+   "t": 14792,
+   "e": {
+    "type": "step",
+    "tool": "mark_absent",
+    "input": {
+     "field": "amount_due_now",
+     "doc_id": "d1",
+     "why": "The purchase order does not state an amount due now."
+    },
+    "ok": false,
+    "note": "amount_due_now is already recorded."
+   }
+  },
+  {
+   "t": 14792,
+   "e": {
+    "type": "step",
+    "tool": "mark_absent",
+    "input": {
+     "field": "invoice_no",
+     "doc_id": "d1",
+     "why": "The purchase order is numbered PO-26377, not an invoice number."
+    },
+    "ok": false,
+    "note": "invoice_no is already recorded."
+   }
+  },
+  {
+   "t": 14792,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "bank_not_licensed",
+       "severity": "hold",
+       "params": {
+        "bank": "Kowloon Prosperity Remittance Bank Limited"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Bank Kowloon Prosperity Remittance Bank Limited",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "first_order",
+       "severity": "ask",
+       "params": {},
+       "evidence": []
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 17411,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 33,
+     "at": "2026-12-22T07:35:48.404Z",
+     "by": "agent",
+     "entry": {
+      "kind": "concern",
+      "type": "other",
+      "why": "The payee bank says it is in Hong Kong, but it is not on the Hong Kong Monetary Authority's register of authorized institutions, so confirm it is a real bank before paying.",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank Kowloon Prosperity Remittance Bank Limited",
+       "verified": true
+      }
+     },
+     "prev": "e40c59586ec60ba7016f46bb2cb3d8d69938dc55a578dd7d86c6788f81cd64c3",
+     "hash": "30e50a09d7c174b50011aad2ce7d8f78b267c889f0853d5a5259dea83066a076"
+    }
+   }
+  },
+  {
+   "t": 17411,
+   "e": {
+    "type": "step",
+    "tool": "raise_concern",
+    "input": {
+     "type": "other",
+     "doc_id": "d2",
+     "page": 1,
+     "quote": "Bank Kowloon Prosperity Remittance Bank Limited",
+     "why": "The payee bank says it is in Hong Kong, but it is not on the Hong Kong Monetary Authority's register of authorized institutions, so confirm it is a real bank before paying."
+    },
+    "ok": true,
+    "note": "The payee bank says it is in Hong Kong, but it is not on the Hong Kong Monetary Authority's register of authorized institutions, so confirm it is a real bank before paying."
+   }
+  },
+  {
+   "t": 17411,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "bank_not_licensed",
+       "severity": "hold",
+       "params": {
+        "bank": "Kowloon Prosperity Remittance Bank Limited"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Bank Kowloon Prosperity Remittance Bank Limited",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "first_order",
+       "severity": "ask",
+       "params": {},
+       "evidence": []
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 18366,
+   "e": {
+    "type": "step",
+    "tool": "finish",
+    "input": {},
+    "ok": true,
+    "note": "Done"
+   }
+  },
+  {
+   "t": 18367,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "bank_not_licensed",
+       "severity": "hold",
+       "params": {
+        "bank": "Kowloon Prosperity Remittance Bank Limited"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Bank Kowloon Prosperity Remittance Bank Limited",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "first_order",
+       "severity": "ask",
+       "params": {},
+       "evidence": []
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 18367,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "bank_not_licensed",
+       "severity": "hold",
+       "params": {
+        "bank": "Kowloon Prosperity Remittance Bank Limited"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Bank Kowloon Prosperity Remittance Bank Limited",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "first_order",
+       "severity": "ask",
+       "params": {},
+       "evidence": []
+      }
+     ],
+     "todo": []
+    }
+   }
+  }
+ ]
+}

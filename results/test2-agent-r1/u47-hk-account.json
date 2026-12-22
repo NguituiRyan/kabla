@@ -1,0 +1,1308 @@
+{
+ "id": "u47-hk-account",
+ "title": "Mainland factory with its usual Hong Kong account",
+ "fault": "hk-account",
+ "truth": {
+  "verdict": "clear",
+  "must": []
+ },
+ "model": "claude-haiku-5-5",
+ "commit": "61f8cc5",
+ "verdict": "clear",
+ "found": [],
+ "findings": [],
+ "finished": true,
+ "turns": 3,
+ "usage": {
+  "input": 8,
+  "cache_write": 8188,
+  "cache_read": 14985,
+  "output": 3198,
+  "calls": 3,
+  "usd": 0.0027731500000000007
+ },
+ "ms": 12839,
+ "events": [
+  {
+   "t": 0,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 1,
+     "at": "2026-12-22T07:36:27.767Z",
+     "by": "code",
+     "entry": {
+      "kind": "stray_account",
+      "value": "012-390-55512100",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "012-390-55512100",
+       "verified": true
+      }
+     },
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "hash": "526f5bd3e90f61e12957bf1f65662902a9c4e310df5ba756f37e589b5b180303"
+    }
+   }
+  },
+  {
+   "t": 1360,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d1"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf"
+   }
+  },
+  {
+   "t": 1360,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d2"
+    },
+    "ok": true,
+    "note": "invoice.pdf"
+   }
+  },
+  {
+   "t": 1360,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d3"
+    },
+    "ok": true,
+    "note": "whatsapp-chat.txt"
+   }
+  },
+  {
+   "t": 1360,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "incomplete",
+     "findings": [
+      {
+       "id": "account_not_explained",
+       "severity": "ask",
+       "params": {
+        "account": "•••• 2100"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "012-390-55512100",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": [
+      "Open d1 (purchase-order.pdf).",
+      "Open d2 (invoice.pdf).",
+      "Open d3 (whatsapp-chat.txt).",
+      "Record supplier_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_account with record_facts, or say it is missing with mark_absent.",
+      "Record total with record_facts, or say it is missing with mark_absent.",
+      "Record supplier_country with record_facts, or say it is missing with mark_absent.",
+      "Look the supplier up in the buyer's book with check_supplier_book.",
+      "d2 shows an account number ending 2100 that you have not recorded. Record it as payee_account, or as other_account if it isn't where the money goes."
+     ]
+    }
+   }
+  },
+  {
+   "t": 10962,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 2,
+     "at": "2026-12-22T07:36:38.729Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d1",
+      "role": "order"
+     },
+     "prev": "526f5bd3e90f61e12957bf1f65662902a9c4e310df5ba756f37e589b5b180303",
+     "hash": "44ad4252f3c7d2cff7443c1ea5e3bc3509b64be058db35f0691ebdfadbbaa45a"
+    }
+   }
+  },
+  {
+   "t": 10962,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d1",
+     "role": "order"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf: order"
+   }
+  },
+  {
+   "t": 10962,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 3,
+     "at": "2026-12-22T07:36:38.729Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d2",
+      "role": "invoice"
+     },
+     "prev": "44ad4252f3c7d2cff7443c1ea5e3bc3509b64be058db35f0691ebdfadbbaa45a",
+     "hash": "3d56061d44021c93d00678b9e636cf16798b715c724c27a17c10a7e89bacae75"
+    }
+   }
+  },
+  {
+   "t": 10962,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d2",
+     "role": "invoice"
+    },
+    "ok": true,
+    "note": "invoice.pdf: invoice"
+   }
+  },
+  {
+   "t": 10962,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 4,
+     "at": "2026-12-22T07:36:38.729Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d3",
+      "role": "message"
+     },
+     "prev": "3d56061d44021c93d00678b9e636cf16798b715c724c27a17c10a7e89bacae75",
+     "hash": "7011966bb3f2cd2e1615d80781bf4ad3b3695b417f4beb3ecdb292d315a6dff8"
+    }
+   }
+  },
+  {
+   "t": 10962,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d3",
+     "role": "message"
+    },
+    "ok": true,
+    "note": "whatsapp-chat.txt: message"
+   }
+  },
+  {
+   "t": 10962,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 5,
+     "at": "2026-12-22T07:36:38.729Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Ningbo Quetzal Garden Tools Co., Ltd.",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Ningbo Quetzal Garden Tools Co., Ltd.",
+       "verified": true
+      }
+     },
+     "prev": "7011966bb3f2cd2e1615d80781bf4ad3b3695b417f4beb3ecdb292d315a6dff8",
+     "hash": "aae17d593d623bcc3a224d59ff97a86c619f3d09f021861043191ed8cd6bcacd"
+    }
+   }
+  },
+  {
+   "t": 10962,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 6,
+     "at": "2026-12-22T07:36:38.729Z",
+     "by": "code",
+     "entry": {
+      "kind": "book",
+      "query": "Ningbo Quetzal Garden Tools Co., Ltd.",
+      "record": {
+       "name": "Ningbo Quetzal Garden Tools Co., Ltd.",
+       "aliases": [
+        "宁波绿咬鹃园林工具有限公司"
+       ],
+       "country": "CN",
+       "accounts": [
+        {
+         "account": "012-390-55512100",
+         "bank": "Harbour Crest Bank (Hong Kong) Limited",
+         "payee": "Ningbo Quetzal Garden Tools Co., Ltd.",
+         "confirmed": "2026-05-02"
+        }
+       ],
+       "phone": "+86 574 0000 2215",
+       "emails": [
+        "sales@quetzaltools.example"
+       ],
+       "paid_invoices": [
+        "NI-2514"
+       ]
+      }
+     },
+     "prev": "aae17d593d623bcc3a224d59ff97a86c619f3d09f021861043191ed8cd6bcacd",
+     "hash": "bd26fd5082fa776cc205bfcb2ef3ea17bc9f17bd294b4f68a249f998d4250115"
+    }
+   }
+  },
+  {
+   "t": 10962,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 7,
+     "at": "2026-12-22T07:36:38.729Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name_zh",
+      "value": "宁波绿咬鹃园林工具有限公司",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "宁波绿咬鹃园林工具有限公司",
+       "verified": true
+      }
+     },
+     "prev": "bd26fd5082fa776cc205bfcb2ef3ea17bc9f17bd294b4f68a249f998d4250115",
+     "hash": "65a93e6979492c6f28b130d312728ee300807c89b9e40655ec5478cfa0910534"
+    }
+   }
+  },
+  {
+   "t": 10962,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 8,
+     "at": "2026-12-22T07:36:38.729Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_country",
+      "value": "China",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "No. 6 Example Avenue, Yinzhou, Ningbo, China",
+       "verified": true
+      }
+     },
+     "prev": "65a93e6979492c6f28b130d312728ee300807c89b9e40655ec5478cfa0910534",
+     "hash": "2f3ff32fdaa8065f8d31d280b8ad6d68018608d28bc8989a04e40ce2bfffeb1c"
+    }
+   }
+  },
+  {
+   "t": 10962,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 9,
+     "at": "2026-12-22T07:36:38.729Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_email",
+      "value": "sales@quetzaltools.example",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "sales@quetzaltools.example",
+       "verified": true
+      }
+     },
+     "prev": "2f3ff32fdaa8065f8d31d280b8ad6d68018608d28bc8989a04e40ce2bfffeb1c",
+     "hash": "9f6f108c7e8ce8575272cc3f1a98a8d0b7db1861044cc164d130725d882f1944"
+    }
+   }
+  },
+  {
+   "t": 10962,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 10,
+     "at": "2026-12-22T07:36:38.729Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_phone",
+      "value": "+86 574 0000 2215",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Tel +86 574 0000 2215",
+       "verified": true
+      }
+     },
+     "prev": "9f6f108c7e8ce8575272cc3f1a98a8d0b7db1861044cc164d130725d882f1944",
+     "hash": "29c5d09b6223bcd5f1dfd8fb59af7c706412255ef431d81382feb406678367f7"
+    }
+   }
+  },
+  {
+   "t": 10962,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 11,
+     "at": "2026-12-22T07:36:38.729Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_name",
+      "value": "Ningbo Quetzal Garden Tools Co., Ltd.",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Beneficiary Ningbo Quetzal Garden Tools Co., Ltd.",
+       "verified": true
+      }
+     },
+     "prev": "29c5d09b6223bcd5f1dfd8fb59af7c706412255ef431d81382feb406678367f7",
+     "hash": "e9edc97e738cf9ee329d322c4d2f17989f8943c896ee6073a921572ee33bd85e"
+    }
+   }
+  },
+  {
+   "t": 10962,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 12,
+     "at": "2026-12-22T07:36:38.729Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_account",
+      "value": "012-390-55512100",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Account No. 012‐390‐55512100",
+       "verified": true
+      }
+     },
+     "prev": "e9edc97e738cf9ee329d322c4d2f17989f8943c896ee6073a921572ee33bd85e",
+     "hash": "6684333d3a9e204810e19de014b27a3c3e3e837a2b405ed3a388c9950e91b75a"
+    }
+   }
+  },
+  {
+   "t": 10962,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 13,
+     "at": "2026-12-22T07:36:38.729Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank",
+      "value": "Harbour Crest Bank (Hong Kong) Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank Harbour Crest Bank (Hong Kong) Limited",
+       "verified": true
+      }
+     },
+     "prev": "6684333d3a9e204810e19de014b27a3c3e3e837a2b405ed3a388c9950e91b75a",
+     "hash": "478cbdb8e49f3ba7b9d74e4ac2b06cb68c048099287ccb287faac6d80f85d3c4"
+    }
+   }
+  },
+  {
+   "t": 10962,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 14,
+     "at": "2026-12-22T07:36:38.729Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_swift",
+      "value": "HCBKHKHH",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "SWIFT HCBKHKHH",
+       "verified": true
+      }
+     },
+     "prev": "478cbdb8e49f3ba7b9d74e4ac2b06cb68c048099287ccb287faac6d80f85d3c4",
+     "hash": "e8926bbebb1a84e05ff7ffdbe0de4cedfce14880e2dc8f9a3ba08ce52e6f376a"
+    }
+   }
+  },
+  {
+   "t": 10962,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 15,
+     "at": "2026-12-22T07:36:38.729Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank_country",
+      "value": "Hong Kong",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank address 18 Example Road Central, Hong Kong",
+       "verified": true
+      }
+     },
+     "prev": "e8926bbebb1a84e05ff7ffdbe0de4cedfce14880e2dc8f9a3ba08ce52e6f376a",
+     "hash": "2edeca26e750a2527f1cfa9d891a6b4ee2870fa785b9d117036f36f35c6b8da7"
+    }
+   }
+  },
+  {
+   "t": 10962,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 16,
+     "at": "2026-12-22T07:36:38.729Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_no",
+      "value": "NI-3119",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "No. NI‐3119",
+       "verified": true
+      }
+     },
+     "prev": "2edeca26e750a2527f1cfa9d891a6b4ee2870fa785b9d117036f36f35c6b8da7",
+     "hash": "93b83b953f945887599f03f62b2b374b0eb08588eb70321e3cae405ca9a66446"
+    }
+   }
+  },
+  {
+   "t": 10962,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 17,
+     "at": "2026-12-22T07:36:38.729Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_date",
+      "value": "2026-12-08",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Date 2026‐12‐08",
+       "verified": true
+      }
+     },
+     "prev": "93b83b953f945887599f03f62b2b374b0eb08588eb70321e3cae405ca9a66446",
+     "hash": "d0987be8249b0e7e3e3119663e7fbe903aec7b219d343a0ac89b79fb6fe4ba1f"
+    }
+   }
+  },
+  {
+   "t": 10963,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 18,
+     "at": "2026-12-22T07:36:38.729Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Currency USD",
+       "verified": true
+      }
+     },
+     "prev": "d0987be8249b0e7e3e3119663e7fbe903aec7b219d343a0ac89b79fb6fe4ba1f",
+     "hash": "4fc48a806b57f7f8f1dd6ee024cc2980851c394c35b15b03e2eba4e338dd6cd1"
+    }
+   }
+  },
+  {
+   "t": 10963,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 19,
+     "at": "2026-12-22T07:36:38.730Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "3939.00",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Total USD 3,939.00",
+       "verified": true
+      }
+     },
+     "prev": "4fc48a806b57f7f8f1dd6ee024cc2980851c394c35b15b03e2eba4e338dd6cd1",
+     "hash": "f607944b5ff4f24b8c52f55141a4d65449148344ca5b13115e19b180e4e8b9b4"
+    }
+   }
+  },
+  {
+   "t": 10963,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 20,
+     "at": "2026-12-22T07:36:38.730Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "amount_due_now",
+      "value": "1969.50",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (50%): USD 1,969.50",
+       "verified": true
+      }
+     },
+     "prev": "f607944b5ff4f24b8c52f55141a4d65449148344ca5b13115e19b180e4e8b9b4",
+     "hash": "6784be90631a8424a6abec03a5c3adf940d953c3611d24fce11c5b152203ef27"
+    }
+   }
+  },
+  {
+   "t": 10963,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 21,
+     "at": "2026-12-22T07:36:38.730Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payment_stage",
+      "value": "deposit",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (50%)",
+       "verified": true
+      }
+     },
+     "prev": "6784be90631a8424a6abec03a5c3adf940d953c3611d24fce11c5b152203ef27",
+     "hash": "f0daf76ea43ff430551bce07c34a31791aaaa30f13ff7324340479569f591274"
+    }
+   }
+  },
+  {
+   "t": 10963,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 22,
+     "at": "2026-12-22T07:36:38.730Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "50",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (50%)",
+       "verified": true
+      }
+     },
+     "prev": "f0daf76ea43ff430551bce07c34a31791aaaa30f13ff7324340479569f591274",
+     "hash": "ae1875e95eb11fcb5f39d3635daf6459aa6709572d27f8e554c913b0a500fb1c"
+    }
+   }
+  },
+  {
+   "t": 10963,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 23,
+     "at": "2026-12-22T07:36:38.730Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Ningbo Quetzal Garden Tools Co., Ltd.",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "To: Ningbo Quetzal Garden Tools Co., Ltd.",
+       "verified": true
+      }
+     },
+     "prev": "ae1875e95eb11fcb5f39d3635daf6459aa6709572d27f8e554c913b0a500fb1c",
+     "hash": "238d93846edc8e0f4ca2418075c754a35c7caee3fee994132e850b50baa3026f"
+    }
+   }
+  },
+  {
+   "t": 10963,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 24,
+     "at": "2026-12-22T07:36:38.730Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_country",
+      "value": "China",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "No. 6 Example Avenue, Yinzhou, Ningbo, China",
+       "verified": true
+      }
+     },
+     "prev": "238d93846edc8e0f4ca2418075c754a35c7caee3fee994132e850b50baa3026f",
+     "hash": "8e427cfc12fc648940e5bc27d9c7e4587fc3f467c6fac32566cf6e987fa93065"
+    }
+   }
+  },
+  {
+   "t": 10963,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 25,
+     "at": "2026-12-22T07:36:38.730Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "3939.00",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Total USD 3,939.00",
+       "verified": true
+      }
+     },
+     "prev": "8e427cfc12fc648940e5bc27d9c7e4587fc3f467c6fac32566cf6e987fa93065",
+     "hash": "42406cfb61cbc6470da97c30e0904ad09649c7b215649345907b26fe0bf1a313"
+    }
+   }
+  },
+  {
+   "t": 10963,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 26,
+     "at": "2026-12-22T07:36:38.730Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "50",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "50% deposit before production",
+       "verified": true
+      }
+     },
+     "prev": "42406cfb61cbc6470da97c30e0904ad09649c7b215649345907b26fe0bf1a313",
+     "hash": "8504d78805c463032e931f5f025838ff6f8a7a051c8fca1958ed8f27fbe2375e"
+    }
+   }
+  },
+  {
+   "t": 10963,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 27,
+     "at": "2026-12-22T07:36:38.730Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_no",
+      "value": "PO-26519",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "No. PO­26519",
+       "verified": true
+      }
+     },
+     "prev": "8504d78805c463032e931f5f025838ff6f8a7a051c8fca1958ed8f27fbe2375e",
+     "hash": "0a38e46d305b0d936b73d5215bed655769abee6c58d9ef4d574fc88057721b3a"
+    }
+   }
+  },
+  {
+   "t": 10963,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 28,
+     "at": "2026-12-22T07:36:38.730Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_date",
+      "value": "2026-12-04",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Date 2026­12­04",
+       "verified": true
+      }
+     },
+     "prev": "0a38e46d305b0d936b73d5215bed655769abee6c58d9ef4d574fc88057721b3a",
+     "hash": "3aef57df3ba77ce17bc84c921cab3cbe172f4ccd22c931284dcc91ef26b70e54"
+    }
+   }
+  },
+  {
+   "t": 10963,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 29,
+     "at": "2026-12-22T07:36:38.730Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "50",
+      "role": "message",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "Yes, 50% deposit, balance before shipment.",
+       "verified": true
+      }
+     },
+     "prev": "3aef57df3ba77ce17bc84c921cab3cbe172f4ccd22c931284dcc91ef26b70e54",
+     "hash": "97497e799e434f40a0bfd43648dad621b43c58ddc164ec5d78e9d8cdd359f697"
+    }
+   }
+  },
+  {
+   "t": 10963,
+   "e": {
+    "type": "step",
+    "tool": "record_facts",
+    "input": {
+     "facts": [
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Ningbo Quetzal Garden Tools Co., Ltd.",
+       "quote": "Ningbo Quetzal Garden Tools Co., Ltd."
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_name_zh",
+       "value": "宁波绿咬鹃园林工具有限公司",
+       "quote": "宁波绿咬鹃园林工具有限公司"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_country",
+       "value": "China",
+       "quote": "No. 6 Example Avenue, Yinzhou, Ningbo, China"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_email",
+       "value": "sales@quetzaltools.example",
+       "quote": "sales@quetzaltools.example"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_phone",
+       "value": "+86 574 0000 2215",
+       "quote": "Tel +86 574 0000 2215"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_name",
+       "value": "Ningbo Quetzal Garden Tools Co., Ltd.",
+       "quote": "Beneficiary Ningbo Quetzal Garden Tools Co., Ltd."
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_account",
+       "value": "012-390-55512100",
+       "quote": "Account No. 012‐390‐55512100"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank",
+       "value": "Harbour Crest Bank (Hong Kong) Limited",
+       "quote": "Bank Harbour Crest Bank (Hong Kong) Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_swift",
+       "value": "HCBKHKHH",
+       "quote": "SWIFT HCBKHKHH"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank_country",
+       "value": "Hong Kong",
+       "quote": "Bank address 18 Example Road Central, Hong Kong"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_no",
+       "value": "NI-3119",
+       "quote": "No. NI‐3119"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_date",
+       "value": "2026-12-08",
+       "quote": "Date 2026‐12‐08"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Currency USD"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "total",
+       "value": "3939.00",
+       "quote": "Total USD 3,939.00"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "amount_due_now",
+       "value": "1969.50",
+       "quote": "Deposit due now (50%): USD 1,969.50"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payment_stage",
+       "value": "deposit",
+       "quote": "Deposit due now (50%)"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "50",
+       "quote": "Deposit due now (50%)"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Ningbo Quetzal Garden Tools Co., Ltd.",
+       "quote": "To: Ningbo Quetzal Garden Tools Co., Ltd."
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "supplier_country",
+       "value": "China",
+       "quote": "No. 6 Example Avenue, Yinzhou, Ningbo, China"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "total",
+       "value": "3939.00",
+       "quote": "Total USD 3,939.00"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "50",
+       "quote": "50% deposit before production"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "invoice_no",
+       "value": "PO-26519",
+       "quote": "No. PO­26519"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "invoice_date",
+       "value": "2026-12-04",
+       "quote": "Date 2026­12­04"
+      },
+      {
+       "doc_id": "d3",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "50",
+       "quote": "Yes, 50% deposit, balance before shipment."
+      }
+     ]
+    },
+    "ok": true,
+    "note": "24 recorded"
+   }
+  },
+  {
+   "t": 10963,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 30,
+     "at": "2026-12-22T07:36:38.730Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d1",
+      "role": "order",
+      "items": [
+       {
+        "description": "Knapsack sprayer 16 L",
+        "qty": 220,
+        "unit_price": 9.45,
+        "amount": 2079
+       },
+       {
+        "description": "Pruning shears, 8 inch",
+        "qty": 600,
+        "unit_price": 1.8,
+        "amount": 1080
+       },
+       {
+        "description": "Garden hose 30 m",
+        "qty": 150,
+        "unit_price": 5.2,
+        "amount": 780
+       }
+      ],
+      "total": 3939
+     },
+     "prev": "97497e799e434f40a0bfd43648dad621b43c58ddc164ec5d78e9d8cdd359f697",
+     "hash": "96a55e9b35a7b2f9b72dfbcdfb76081f91a06a5f7c69a9529ae249cd88dc5de2"
+    }
+   }
+  },
+  {
+   "t": 10963,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d1",
+     "items": [
+      {
+       "description": "Knapsack sprayer 16 L",
+       "qty": 220,
+       "unit_price": 9.45,
+       "amount": 2079
+      },
+      {
+       "description": "Pruning shears, 8 inch",
+       "qty": 600,
+       "unit_price": 1.8,
+       "amount": 1080
+      },
+      {
+       "description": "Garden hose 30 m",
+       "qty": 150,
+       "unit_price": 5.2,
+       "amount": 780
+      }
+     ],
+     "total": 3939
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 10963,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 31,
+     "at": "2026-12-22T07:36:38.730Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d2",
+      "role": "invoice",
+      "items": [
+       {
+        "description": "Knapsack sprayer 16 L",
+        "qty": 220,
+        "unit_price": 9.45,
+        "amount": 2079
+       },
+       {
+        "description": "Pruning shears, 8 inch",
+        "qty": 600,
+        "unit_price": 1.8,
+        "amount": 1080
+       },
+       {
+        "description": "Garden hose 30 m",
+        "qty": 150,
+        "unit_price": 5.2,
+        "amount": 780
+       }
+      ],
+      "total": 3939
+     },
+     "prev": "96a55e9b35a7b2f9b72dfbcdfb76081f91a06a5f7c69a9529ae249cd88dc5de2",
+     "hash": "c6fd142bdac2ae56e8fb4e2c1409d94f75aaba5b6cdb825dace0e6fc465ea6b7"
+    }
+   }
+  },
+  {
+   "t": 10963,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d2",
+     "items": [
+      {
+       "description": "Knapsack sprayer 16 L",
+       "qty": 220,
+       "unit_price": 9.45,
+       "amount": 2079
+      },
+      {
+       "description": "Pruning shears, 8 inch",
+       "qty": 600,
+       "unit_price": 1.8,
+       "amount": 1080
+      },
+      {
+       "description": "Garden hose 30 m",
+       "qty": 150,
+       "unit_price": 5.2,
+       "amount": 780
+      }
+     ],
+     "total": 3939
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 10963,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 32,
+     "at": "2026-12-22T07:36:38.730Z",
+     "by": "code",
+     "entry": {
+      "kind": "book",
+      "query": "Ningbo Quetzal Garden Tools Co., Ltd.",
+      "record": {
+       "name": "Ningbo Quetzal Garden Tools Co., Ltd.",
+       "aliases": [
+        "宁波绿咬鹃园林工具有限公司"
+       ],
+       "country": "CN",
+       "accounts": [
+        {
+         "account": "012-390-55512100",
+         "bank": "Harbour Crest Bank (Hong Kong) Limited",
+         "payee": "Ningbo Quetzal Garden Tools Co., Ltd.",
+         "confirmed": "2026-05-02"
+        }
+       ],
+       "phone": "+86 574 0000 2215",
+       "emails": [
+        "sales@quetzaltools.example"
+       ],
+       "paid_invoices": [
+        "NI-2514"
+       ]
+      }
+     },
+     "prev": "c6fd142bdac2ae56e8fb4e2c1409d94f75aaba5b6cdb825dace0e6fc465ea6b7",
+     "hash": "fde59cf601465968c6c0c55996aa8b1144bd539e932f649b5955b1410f61395b"
+    }
+   }
+  },
+  {
+   "t": 10963,
+   "e": {
+    "type": "step",
+    "tool": "check_supplier_book",
+    "input": {
+     "supplier_name": "Ningbo Quetzal Garden Tools Co., Ltd."
+    },
+    "ok": true,
+    "note": "Paid before: Ningbo Quetzal Garden Tools Co., Ltd."
+   }
+  },
+  {
+   "t": 10963,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 33,
+     "at": "2026-12-22T07:36:38.730Z",
+     "by": "code",
+     "entry": {
+      "kind": "bank",
+      "query": "Harbour Crest Bank (Hong Kong) Limited",
+      "status": "licensed",
+      "name": "Harbour Crest Bank (Hong Kong) Limited",
+      "alerts": 0,
+      "register": "test"
+     },
+     "prev": "fde59cf601465968c6c0c55996aa8b1144bd539e932f649b5955b1410f61395b",
+     "hash": "314612e2585ce07b75aebacf6d3adc68a771d9f5603520328c4792710c311eb4"
+    }
+   }
+  },
+  {
+   "t": 10963,
+   "e": {
+    "type": "step",
+    "tool": "check_hk_bank",
+    "input": {
+     "bank_name": "Harbour Crest Bank (Hong Kong) Limited"
+    },
+    "ok": true,
+    "note": "Harbour Crest Bank (Hong Kong) Limited is on the HKMA register."
+   }
+  },
+  {
+   "t": 10963,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "clear",
+     "findings": [],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 12838,
+   "e": {
+    "type": "step",
+    "tool": "finish",
+    "input": {},
+    "ok": true,
+    "note": "Done"
+   }
+  },
+  {
+   "t": 12838,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "clear",
+     "findings": [],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 12839,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "clear",
+     "findings": [],
+     "todo": []
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "id": "u09-third-country",
+ "title": "Bank in an unrelated country",
+ "fault": "third-country",
+ "truth": {
+  "verdict": "hold",
+  "must": [
+   [
+    "bank_in_third_country",
+    "account_changed"
+   ]
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "commit": "61f8cc5",
+ "verdict": "hold",
+ "found": [
+  "Invoice PO-2750 sends the deposit to a Polish bank (Vistula Wren Bank S.A., Warsaw, account PL55...), but the buyer's saved record for Po Toi Rattan Furniture Limited is a Hong Kong account at Harbour Crest Bank (Hong Kong) Limited, account 012-228-713364, confirmed 2026-06-11.",
+  "The bank look-up returns 'Not a Hong Kong bank' and the supplier is HK-registered, so the payment bank is in an unrelated country relative to the supplier and is not a bank on the Hong Kong register.",
+  "The account differs from the saved one, which is a hold condition.",
+  "The Hong Kong company register check matches the name, Chinese name and registration number 99000033, incorporated 2015, so the company itself appears genuine; the problem is the payment account.",
+  "Amounts agree across the purchase order, invoice and chat (USD 3,442.80 total, 40% deposit of USD 1,377.12), and the email and phone match the saved record.",
+  "The WeChat chat contains no mention of a bank change, but the invoice's payment details conflict with the buyer's record and cannot be verified with the supplier through the saved phone contact in this review."
+ ],
+ "usage": {
+  "input": 4993,
+  "cache_write": 0,
+  "cache_read": 0,
+  "output": 420,
+  "calls": 1,
+  "usd": 0.0007093
+ },
+ "ms": 2567
+}

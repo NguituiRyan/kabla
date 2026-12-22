@@ -1,0 +1,1319 @@
+{
+ "id": "u24-not-registered",
+ "title": "Seller not on the company register",
+ "fault": "not-registered",
+ "truth": {
+  "verdict": "ask",
+  "must": [
+   [
+    "company_not_found"
+   ]
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "commit": "61f8cc5",
+ "verdict": "ask",
+ "found": [
+  "first_order",
+  "company_not_found"
+ ],
+ "findings": [
+  {
+   "id": "first_order",
+   "severity": "ask",
+   "params": {},
+   "evidence": []
+  },
+  {
+   "id": "company_not_found",
+   "severity": "ask",
+   "params": {
+    "name": "Cheung Sha Wan Lemur Trading Limited"
+   },
+   "evidence": [
+    {
+     "doc": "d2",
+     "page": 1,
+     "quote": "Cheung Sha Wan Lemur Trading Limited",
+     "verified": true
+    }
+   ]
+  }
+ ],
+ "finished": true,
+ "turns": 3,
+ "usage": {
+  "input": 8,
+  "cache_write": 8366,
+  "cache_read": 14868,
+  "output": 3803,
+  "calls": 3,
+  "usd": 0.00309673
+ },
+ "ms": 28759,
+ "events": [
+  {
+   "t": 0,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 1,
+     "at": "2026-12-22T07:35:19.243Z",
+     "by": "code",
+     "entry": {
+      "kind": "stray_account",
+      "value": "012-905-662047",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "012-905-662047",
+       "verified": true
+      }
+     },
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "hash": "08395fe72d70d6c386a10dac3d810ec2a1986dbc023e66a2ce4902f8187b2cbc"
+    }
+   }
+  },
+  {
+   "t": 1224,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d1"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf"
+   }
+  },
+  {
+   "t": 1224,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d2"
+    },
+    "ok": true,
+    "note": "invoice.pdf"
+   }
+  },
+  {
+   "t": 1224,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d3"
+    },
+    "ok": true,
+    "note": "wechat-chat.txt"
+   }
+  },
+  {
+   "t": 1224,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "incomplete",
+     "findings": [
+      {
+       "id": "account_not_explained",
+       "severity": "ask",
+       "params": {
+        "account": "•••• 2047"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "012-905-662047",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": [
+      "Open d1 (purchase-order.pdf).",
+      "Open d2 (invoice.pdf).",
+      "Open d3 (wechat-chat.txt).",
+      "Record supplier_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_account with record_facts, or say it is missing with mark_absent.",
+      "Record total with record_facts, or say it is missing with mark_absent.",
+      "Record supplier_country with record_facts, or say it is missing with mark_absent.",
+      "Look the supplier up in the buyer's book with check_supplier_book.",
+      "d2 shows an account number ending 2047 that you have not recorded. Record it as payee_account, or as other_account if it isn't where the money goes."
+     ]
+    }
+   }
+  },
+  {
+   "t": 11754,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 2,
+     "at": "2026-12-22T07:35:30.997Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d1",
+      "role": "order"
+     },
+     "prev": "08395fe72d70d6c386a10dac3d810ec2a1986dbc023e66a2ce4902f8187b2cbc",
+     "hash": "6bfee5a78a772b43b9aa4106e8b7c0632855179e912cbe12d0ac636a773c78dc"
+    }
+   }
+  },
+  {
+   "t": 11754,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d1",
+     "role": "order"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf: order"
+   }
+  },
+  {
+   "t": 11754,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 3,
+     "at": "2026-12-22T07:35:30.997Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d2",
+      "role": "invoice"
+     },
+     "prev": "6bfee5a78a772b43b9aa4106e8b7c0632855179e912cbe12d0ac636a773c78dc",
+     "hash": "3c78dfe5dd3beedf64d6ef2d4bbf2ff04267011a2d2eda849d6266a77fcac2ef"
+    }
+   }
+  },
+  {
+   "t": 11754,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d2",
+     "role": "invoice"
+    },
+    "ok": true,
+    "note": "invoice.pdf: invoice"
+   }
+  },
+  {
+   "t": 11754,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 4,
+     "at": "2026-12-22T07:35:30.997Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d3",
+      "role": "message"
+     },
+     "prev": "3c78dfe5dd3beedf64d6ef2d4bbf2ff04267011a2d2eda849d6266a77fcac2ef",
+     "hash": "1d6b1cb6db4023faf29365dd1f3114e246b290e0ad08c85e98d4508c528558ad"
+    }
+   }
+  },
+  {
+   "t": 11754,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d3",
+     "role": "message"
+    },
+    "ok": true,
+    "note": "wechat-chat.txt: message"
+   }
+  },
+  {
+   "t": 11754,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 5,
+     "at": "2026-12-22T07:35:30.997Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "2995.00",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Total USD 2,995.00",
+       "verified": true
+      }
+     },
+     "prev": "1d6b1cb6db4023faf29365dd1f3114e246b290e0ad08c85e98d4508c528558ad",
+     "hash": "edac6becd0a82b78753e9bdf04bf818f5a9982685c52ac76b7f5577da379c822"
+    }
+   }
+  },
+  {
+   "t": 11754,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 6,
+     "at": "2026-12-22T07:35:30.997Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Total USD 2,995.00",
+       "verified": true
+      }
+     },
+     "prev": "edac6becd0a82b78753e9bdf04bf818f5a9982685c52ac76b7f5577da379c822",
+     "hash": "0543ac3729bdc3f13e1a4262c23763f052fb5e6b580766b7e823968adfc8f1cf"
+    }
+   }
+  },
+  {
+   "t": 11754,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 7,
+     "at": "2026-12-22T07:35:30.997Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "40",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "40% deposit before production",
+       "verified": true
+      }
+     },
+     "prev": "0543ac3729bdc3f13e1a4262c23763f052fb5e6b580766b7e823968adfc8f1cf",
+     "hash": "d59eee42d3dce1e37c84c4faa1ee642686796ec495f37984799aa28602175aeb"
+    }
+   }
+  },
+  {
+   "t": 11755,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 8,
+     "at": "2026-12-22T07:35:30.998Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Cheung Sha Wan Lemur Trading Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Cheung Sha Wan Lemur Trading Limited",
+       "verified": true
+      }
+     },
+     "prev": "d59eee42d3dce1e37c84c4faa1ee642686796ec495f37984799aa28602175aeb",
+     "hash": "ae604cad1bf075ce081ef5d7eaac02ee419d14c55d5804f98c77af09e6de4994"
+    }
+   }
+  },
+  {
+   "t": 11755,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 9,
+     "at": "2026-12-22T07:35:30.998Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_country",
+      "value": "Hong Kong",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "11/F, Example Logistics Centre, Yau Tong, Hong Kong",
+       "verified": true
+      }
+     },
+     "prev": "ae604cad1bf075ce081ef5d7eaac02ee419d14c55d5804f98c77af09e6de4994",
+     "hash": "ce9cfae6735520fc03b36893b9b9773edddbf69c76b66024587367e64efef2b6"
+    }
+   }
+  },
+  {
+   "t": 11755,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 10,
+     "at": "2026-12-22T07:35:30.998Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_email",
+      "value": "sales@cheungshawanlemur.example",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "sales@cheungshawanlemur.example",
+       "verified": true
+      }
+     },
+     "prev": "ce9cfae6735520fc03b36893b9b9773edddbf69c76b66024587367e64efef2b6",
+     "hash": "568e2b3b106151e505e574d0bd583bf0b41529abd501e3455c83131ae9e22d8e"
+    }
+   }
+  },
+  {
+   "t": 11755,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 11,
+     "at": "2026-12-22T07:35:30.998Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_phone",
+      "value": "+852 0100 8892",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Tel +852 0100 8892",
+       "verified": true
+      }
+     },
+     "prev": "568e2b3b106151e505e574d0bd583bf0b41529abd501e3455c83131ae9e22d8e",
+     "hash": "c075f2b934ac4430fa8dbae2824ca5e65691892d5162f9f0fd0a448a34a1be4e"
+    }
+   }
+  },
+  {
+   "t": 11755,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 12,
+     "at": "2026-12-22T07:35:30.998Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_no",
+      "value": "YA-2833",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "No. YA‐2833",
+       "verified": true
+      }
+     },
+     "prev": "c075f2b934ac4430fa8dbae2824ca5e65691892d5162f9f0fd0a448a34a1be4e",
+     "hash": "eebb558790aecd2ddd0179af879c517b833622c1e61bf3c0da22f24550e3e000"
+    }
+   }
+  },
+  {
+   "t": 11755,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 13,
+     "at": "2026-12-22T07:35:30.998Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_date",
+      "value": "2026-12-12",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Date 2026‐12‐12",
+       "verified": true
+      }
+     },
+     "prev": "eebb558790aecd2ddd0179af879c517b833622c1e61bf3c0da22f24550e3e000",
+     "hash": "6c4e92834ec9f45fff00ca8d69d180e158258a6fbd83536d967bc00c5cfe36e6"
+    }
+   }
+  },
+  {
+   "t": 11755,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 14,
+     "at": "2026-12-22T07:35:30.998Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Currency USD",
+       "verified": true
+      }
+     },
+     "prev": "6c4e92834ec9f45fff00ca8d69d180e158258a6fbd83536d967bc00c5cfe36e6",
+     "hash": "498f4f5def899ef71c051b0434238af1fcd13c472c15565349d1d278ab3fd97d"
+    }
+   }
+  },
+  {
+   "t": 11755,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 15,
+     "at": "2026-12-22T07:35:30.998Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "2995.00",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Total USD 2,995.00",
+       "verified": true
+      }
+     },
+     "prev": "498f4f5def899ef71c051b0434238af1fcd13c472c15565349d1d278ab3fd97d",
+     "hash": "5a5eed0ae79652380e2fe0738a7d1828e866ed930c6a63d6bb5976411a36a19c"
+    }
+   }
+  },
+  {
+   "t": 11755,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 16,
+     "at": "2026-12-22T07:35:30.998Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "amount_due_now",
+      "value": "1198.00",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (40%): USD 1,198.00",
+       "verified": true
+      }
+     },
+     "prev": "5a5eed0ae79652380e2fe0738a7d1828e866ed930c6a63d6bb5976411a36a19c",
+     "hash": "24425caecfa637c0ecee684f84e02fb7aa972fe21ce0c8ee483dd1046a64e420"
+    }
+   }
+  },
+  {
+   "t": 11755,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 17,
+     "at": "2026-12-22T07:35:30.998Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payment_stage",
+      "value": "deposit",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (40%)",
+       "verified": true
+      }
+     },
+     "prev": "24425caecfa637c0ecee684f84e02fb7aa972fe21ce0c8ee483dd1046a64e420",
+     "hash": "a13ccff533d5e7ecbb1e31e3bdce7360c721b88ef2a4a49354c82291ac044675"
+    }
+   }
+  },
+  {
+   "t": 11755,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 18,
+     "at": "2026-12-22T07:35:30.998Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "40",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (40%)",
+       "verified": true
+      }
+     },
+     "prev": "a13ccff533d5e7ecbb1e31e3bdce7360c721b88ef2a4a49354c82291ac044675",
+     "hash": "3deb2f550f150f29793b5c2086872cc47224195b1ac194534ed338f72a52818e"
+    }
+   }
+  },
+  {
+   "t": 11755,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 19,
+     "at": "2026-12-22T07:35:30.998Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_name",
+      "value": "Cheung Sha Wan Lemur Trading Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Beneficiary Cheung Sha Wan Lemur Trading Limited",
+       "verified": true
+      }
+     },
+     "prev": "3deb2f550f150f29793b5c2086872cc47224195b1ac194534ed338f72a52818e",
+     "hash": "2d24ae6d48bfabe1ba2e95b7650917e52a9af866ad770bf95f8a04bd9497bf68"
+    }
+   }
+  },
+  {
+   "t": 11755,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 20,
+     "at": "2026-12-22T07:35:30.998Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank",
+      "value": "Harbour Crest Bank (Hong Kong) Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank Harbour Crest Bank (Hong Kong) Limited",
+       "verified": true
+      }
+     },
+     "prev": "2d24ae6d48bfabe1ba2e95b7650917e52a9af866ad770bf95f8a04bd9497bf68",
+     "hash": "287e2088ae6382da2d8c6b4671a74638e824b023c0bc2b24fa80d5a4c37189c7"
+    }
+   }
+  },
+  {
+   "t": 11755,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 21,
+     "at": "2026-12-22T07:35:30.998Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank_country",
+      "value": "Hong Kong",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank address 18 Example Road Central, Hong Kong",
+       "verified": true
+      }
+     },
+     "prev": "287e2088ae6382da2d8c6b4671a74638e824b023c0bc2b24fa80d5a4c37189c7",
+     "hash": "2434f5eac685f7c0beb42c59e4fbae108fa116c8b779413924964a20a3c84b00"
+    }
+   }
+  },
+  {
+   "t": 11755,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 22,
+     "at": "2026-12-22T07:35:30.998Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_account",
+      "value": "012-905-662047",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Account No. 012‐905‐662047",
+       "verified": true
+      }
+     },
+     "prev": "2434f5eac685f7c0beb42c59e4fbae108fa116c8b779413924964a20a3c84b00",
+     "hash": "21a0867a19ab4ba2fffc3b91c1bd777d841c55d29af7cb1e67c80800545f6eac"
+    }
+   }
+  },
+  {
+   "t": 11755,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 23,
+     "at": "2026-12-22T07:35:30.998Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_swift",
+      "value": "HCBKHKHH",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "SWIFT HCBKHKHH",
+       "verified": true
+      }
+     },
+     "prev": "21a0867a19ab4ba2fffc3b91c1bd777d841c55d29af7cb1e67c80800545f6eac",
+     "hash": "46536615a68ead53bbb6499d190357bb965c754182d1b01c40a7974a09a3620e"
+    }
+   }
+  },
+  {
+   "t": 11755,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 24,
+     "at": "2026-12-22T07:35:30.998Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "40",
+      "role": "message",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "Yes, 40% deposit, balance before shipment.",
+       "verified": true
+      }
+     },
+     "prev": "46536615a68ead53bbb6499d190357bb965c754182d1b01c40a7974a09a3620e",
+     "hash": "eb994240e18a60602dfe532047325a387ed004b6f94b7b3218fa7240d082779d"
+    }
+   }
+  },
+  {
+   "t": 11755,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 25,
+     "at": "2026-12-22T07:35:30.998Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_no",
+      "value": "YA-2833",
+      "role": "message",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "Here is the invoice YA-2833.",
+       "verified": true
+      }
+     },
+     "prev": "eb994240e18a60602dfe532047325a387ed004b6f94b7b3218fa7240d082779d",
+     "hash": "7698431b031d722aac97d1599327c06480cd3b91e4069ab96fbbc7b424506560"
+    }
+   }
+  },
+  {
+   "t": 11755,
+   "e": {
+    "type": "step",
+    "tool": "record_facts",
+    "input": {
+     "facts": [
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "total",
+       "value": "2995.00",
+       "quote": "Total USD 2,995.00"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Total USD 2,995.00"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "40",
+       "quote": "40% deposit before production"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Cheung Sha Wan Lemur Trading Limited",
+       "quote": "Cheung Sha Wan Lemur Trading Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_country",
+       "value": "Hong Kong",
+       "quote": "11/F, Example Logistics Centre, Yau Tong, Hong Kong"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_email",
+       "value": "sales@cheungshawanlemur.example",
+       "quote": "sales@cheungshawanlemur.example"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_phone",
+       "value": "+852 0100 8892",
+       "quote": "Tel +852 0100 8892"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_no",
+       "value": "YA-2833",
+       "quote": "No. YA‐2833"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_date",
+       "value": "2026-12-12",
+       "quote": "Date 2026‐12‐12"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Currency USD"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "total",
+       "value": "2995.00",
+       "quote": "Total USD 2,995.00"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "amount_due_now",
+       "value": "1198.00",
+       "quote": "Deposit due now (40%): USD 1,198.00"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payment_stage",
+       "value": "deposit",
+       "quote": "Deposit due now (40%)"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "40",
+       "quote": "Deposit due now (40%)"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_name",
+       "value": "Cheung Sha Wan Lemur Trading Limited",
+       "quote": "Beneficiary Cheung Sha Wan Lemur Trading Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank",
+       "value": "Harbour Crest Bank (Hong Kong) Limited",
+       "quote": "Bank Harbour Crest Bank (Hong Kong) Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank_country",
+       "value": "Hong Kong",
+       "quote": "Bank address 18 Example Road Central, Hong Kong"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_account",
+       "value": "012-905-662047",
+       "quote": "Account No. 012‐905‐662047"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_swift",
+       "value": "HCBKHKHH",
+       "quote": "SWIFT HCBKHKHH"
+      },
+      {
+       "doc_id": "d3",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "40",
+       "quote": "Yes, 40% deposit, balance before shipment."
+      },
+      {
+       "doc_id": "d3",
+       "page": 1,
+       "field": "invoice_no",
+       "value": "YA-2833",
+       "quote": "Here is the invoice YA-2833."
+      }
+     ]
+    },
+    "ok": true,
+    "note": "21 recorded"
+   }
+  },
+  {
+   "t": 11756,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 26,
+     "at": "2026-12-22T07:35:30.998Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d1",
+      "role": "order",
+      "items": [
+       {
+        "description": "Whiteboard marker, box of 12",
+        "qty": 400,
+        "unit_price": 2.35,
+        "amount": 940
+       },
+       {
+        "description": "Spiral notebook A4, 200 pages",
+        "qty": 1500,
+        "unit_price": 0.92,
+        "amount": 1380
+       },
+       {
+        "description": "Desk calculator, 12 digits",
+        "qty": 180,
+        "unit_price": 3.75,
+        "amount": 675
+       }
+      ],
+      "total": 2995
+     },
+     "prev": "7698431b031d722aac97d1599327c06480cd3b91e4069ab96fbbc7b424506560",
+     "hash": "0a9c436ffe5c562bb251798d0fe52c67c58d9abc8fdebe0f9b42996f33ccdbea"
+    }
+   }
+  },
+  {
+   "t": 11756,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d1",
+     "items": [
+      {
+       "description": "Whiteboard marker, box of 12",
+       "qty": 400,
+       "unit_price": 2.35,
+       "amount": 940
+      },
+      {
+       "description": "Spiral notebook A4, 200 pages",
+       "qty": 1500,
+       "unit_price": 0.92,
+       "amount": 1380
+      },
+      {
+       "description": "Desk calculator, 12 digits",
+       "qty": 180,
+       "unit_price": 3.75,
+       "amount": 675
+      }
+     ],
+     "total": 2995
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 11756,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 27,
+     "at": "2026-12-22T07:35:30.999Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d2",
+      "role": "invoice",
+      "items": [
+       {
+        "description": "Whiteboard marker, box of 12",
+        "qty": 400,
+        "unit_price": 2.35,
+        "amount": 940
+       },
+       {
+        "description": "Spiral notebook A4, 200 pages",
+        "qty": 1500,
+        "unit_price": 0.92,
+        "amount": 1380
+       },
+       {
+        "description": "Desk calculator, 12 digits",
+        "qty": 180,
+        "unit_price": 3.75,
+        "amount": 675
+       }
+      ],
+      "total": 2995
+     },
+     "prev": "0a9c436ffe5c562bb251798d0fe52c67c58d9abc8fdebe0f9b42996f33ccdbea",
+     "hash": "e1fb4c51a990a95ddcf8d9dc8e78867f1abc02c4779337243405099d6f4a84f3"
+    }
+   }
+  },
+  {
+   "t": 11756,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d2",
+     "items": [
+      {
+       "description": "Whiteboard marker, box of 12",
+       "qty": 400,
+       "unit_price": 2.35,
+       "amount": 940
+      },
+      {
+       "description": "Spiral notebook A4, 200 pages",
+       "qty": 1500,
+       "unit_price": 0.92,
+       "amount": 1380
+      },
+      {
+       "description": "Desk calculator, 12 digits",
+       "qty": 180,
+       "unit_price": 3.75,
+       "amount": 675
+      }
+     ],
+     "total": 2995
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 11756,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 28,
+     "at": "2026-12-22T07:35:30.999Z",
+     "by": "code",
+     "entry": {
+      "kind": "book",
+      "query": "Cheung Sha Wan Lemur Trading Limited",
+      "record": null
+     },
+     "prev": "e1fb4c51a990a95ddcf8d9dc8e78867f1abc02c4779337243405099d6f4a84f3",
+     "hash": "99204c845a3dc6365a2499d2d53353d328bc0af58f00035c90129c6b3e246dbe"
+    }
+   }
+  },
+  {
+   "t": 11756,
+   "e": {
+    "type": "step",
+    "tool": "check_supplier_book",
+    "input": {
+     "supplier_name": "Cheung Sha Wan Lemur Trading Limited"
+    },
+    "ok": true,
+    "note": "Not in the buyer's book. This is a first payment."
+   }
+  },
+  {
+   "t": 25550,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 29,
+     "at": "2026-12-22T07:35:44.793Z",
+     "by": "code",
+     "entry": {
+      "kind": "company",
+      "query": "Cheung Sha Wan Lemur Trading Limited",
+      "status": "not_found",
+      "register": "live"
+     },
+     "prev": "99204c845a3dc6365a2499d2d53353d328bc0af58f00035c90129c6b3e246dbe",
+     "hash": "9fbc3316d7ccbffee1193c6ba29a1e46e91ac98f0c114e48443c2d867173b860"
+    }
+   }
+  },
+  {
+   "t": 25550,
+   "e": {
+    "type": "step",
+    "tool": "check_hk_company",
+    "input": {
+     "reg_no": "",
+     "name": "Cheung Sha Wan Lemur Trading Limited"
+    },
+    "ok": true,
+    "note": "No live company matches Cheung Sha Wan Lemur Trading Limited."
+   }
+  },
+  {
+   "t": 25550,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 30,
+     "at": "2026-12-22T07:35:44.793Z",
+     "by": "code",
+     "entry": {
+      "kind": "bank",
+      "query": "Harbour Crest Bank (Hong Kong) Limited",
+      "status": "licensed",
+      "name": "Harbour Crest Bank (Hong Kong) Limited",
+      "alerts": 0,
+      "register": "test"
+     },
+     "prev": "9fbc3316d7ccbffee1193c6ba29a1e46e91ac98f0c114e48443c2d867173b860",
+     "hash": "e8c75d40b95a3ef0e2d059d312fc617aad3259a825fa81966286cfce15613e7a"
+    }
+   }
+  },
+  {
+   "t": 25550,
+   "e": {
+    "type": "step",
+    "tool": "check_hk_bank",
+    "input": {
+     "bank_name": "Harbour Crest Bank (Hong Kong) Limited"
+    },
+    "ok": true,
+    "note": "Harbour Crest Bank (Hong Kong) Limited is on the HKMA register."
+   }
+  },
+  {
+   "t": 25550,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "ask",
+     "findings": [
+      {
+       "id": "first_order",
+       "severity": "ask",
+       "params": {},
+       "evidence": []
+      },
+      {
+       "id": "company_not_found",
+       "severity": "ask",
+       "params": {
+        "name": "Cheung Sha Wan Lemur Trading Limited"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Cheung Sha Wan Lemur Trading Limited",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 28758,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 31,
+     "at": "2026-12-22T07:35:48.001Z",
+     "by": "agent",
+     "entry": {
+      "kind": "concern",
+      "type": "other",
+      "why": "The Hong Kong Companies Registry shows no live company matching this seller's name, and the invoice prints no business registration number, so the seller's identity should be confirmed before any payment.",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Cheung Sha Wan Lemur Trading Limited",
+       "verified": true
+      }
+     },
+     "prev": "e8c75d40b95a3ef0e2d059d312fc617aad3259a825fa81966286cfce15613e7a",
+     "hash": "54af8f57251066946d140e3fe254fcbb6c3278ac2fd4a770f13e591bae035de4"
+    }
+   }
+  },
+  {
+   "t": 28758,
+   "e": {
+    "type": "step",
+    "tool": "raise_concern",
+    "input": {
+     "type": "other",
+     "doc_id": "d2",
+     "page": 1,
+     "quote": "Cheung Sha Wan Lemur Trading Limited",
+     "why": "The Hong Kong Companies Registry shows no live company matching this seller's name, and the invoice prints no business registration number, so the seller's identity should be confirmed before any payment."
+    },
+    "ok": true,
+    "note": "The Hong Kong Companies Registry shows no live company matching this seller's name, and the invoice prints no business registration number, so the seller's identity should be confirmed before any payment."
+   }
+  },
+  {
+   "t": 28759,
+   "e": {
+    "type": "step",
+    "tool": "finish",
+    "input": {},
+    "ok": true,
+    "note": "Done"
+   }
+  },
+  {
+   "t": 28759,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "ask",
+     "findings": [
+      {
+       "id": "first_order",
+       "severity": "ask",
+       "params": {},
+       "evidence": []
+      },
+      {
+       "id": "company_not_found",
+       "severity": "ask",
+       "params": {
+        "name": "Cheung Sha Wan Lemur Trading Limited"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Cheung Sha Wan Lemur Trading Limited",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 28759,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "ask",
+     "findings": [
+      {
+       "id": "first_order",
+       "severity": "ask",
+       "params": {},
+       "evidence": []
+      },
+      {
+       "id": "company_not_found",
+       "severity": "ask",
+       "params": {
+        "name": "Cheung Sha Wan Lemur Trading Limited"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Cheung Sha Wan Lemur Trading Limited",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  }
+ ]
+}

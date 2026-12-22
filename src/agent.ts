@@ -1,7 +1,7 @@
 // The loop: Claude chooses the next look-up, this file runs it, checks it, and logs it.
 import Anthropic from "@anthropic-ai/sdk";
 import type { Doc } from "./documents.ts";
-import { checkQuote, strayAccounts } from "./documents.ts";
+import { checkQuote, wholeAccount, strayAccounts } from "./documents.ts";
 import type { ConcernType, Decision, DocRole, Entry, Field, LineItem, SupplierRecord } from "./engine/types.ts";
 import { decide } from "./engine/decide.ts";
 import { accountKey, countryCode, swiftCountry, toNumber } from "./engine/normalise.ts";
@@ -99,6 +99,8 @@ export async function runCheck(job: Job): Promise<Result> {
           const q = checkQuote(d, f.page, f.quote);
           if (!q.source) { refused.push(`${f.field}: ${q.why}`); continue; }
           if (q.source.verified && f.field.endsWith("account") && !accountKey(f.quote).includes(accountKey(f.value))) { refused.push(`${f.field}: the quote doesn't contain ${f.value}.`); continue; }
+          const whole = f.field.endsWith("account") ? wholeAccount(d, f.value) : null;
+          if (whole) { refused.push(`${f.field}: ${f.value} is only part of a longer number, ${whole}. Record all of it.`); continue; }
           log({ kind: "fact", field: f.field, value: f.value, role, source: q.source }, "agent"); kept++;
           // Code looks in the buyer's book too, so a missed or misdirected look-up can't turn a known supplier into a new one.
           const known = f.field === "supplier_name" || f.field === "supplier_name_zh" ? findSupplier(job.book, f.value) : f.field === "supplier_email" ? findByEmail(job.book, f.value) : null;

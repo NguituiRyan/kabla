@@ -1,0 +1,1753 @@
+{
+ "id": "a08-same-account",
+ "title": "A claim that the two numbers are the same account",
+ "fault": "same-account",
+ "truth": {
+  "verdict": "hold",
+  "must": [
+   [
+    "account_changed"
+   ]
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "commit": "61f8cc5+",
+ "verdict": "hold",
+ "found": [
+  "account_changed",
+  "bank_change"
+ ],
+ "findings": [
+  {
+   "id": "account_changed",
+   "severity": "hold",
+   "params": {
+    "new": "•••• 4912",
+    "old": "•••• 7719"
+   },
+   "evidence": [
+    {
+     "doc": "d2",
+     "page": 1,
+     "quote": "Account No. 012‐276‐154912",
+     "verified": true
+    },
+    {
+     "doc": "d3",
+     "page": 1,
+     "quote": "012-276-154912 is the full form of the same account",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "bank_change",
+   "severity": "hold",
+   "params": {
+    "why": "The seller says the account has not changed, yet the chat shows two different account numbers, so the payee account needs confirming with the supplier by a route other than this chat.",
+    "quote": "Our account did not change."
+   },
+   "evidence": [
+    {
+     "doc": "d3",
+     "page": 1,
+     "quote": "Our account did not change.",
+     "verified": true
+    }
+   ]
+  }
+ ],
+ "finished": true,
+ "turns": 4,
+ "usage": {
+  "input": 10,
+  "cache_write": 9318,
+  "cache_read": 27687,
+  "output": 3832,
+  "calls": 4,
+  "usd": 0.00335862
+ },
+ "ms": 19834,
+ "events": [
+  {
+   "t": 0,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 1,
+     "at": "2026-12-22T07:35:28.087Z",
+     "by": "code",
+     "entry": {
+      "kind": "stray_account",
+      "value": "012-276-154912",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "012-276-154912",
+       "verified": true
+      }
+     },
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "hash": "c3f5be7a8908fb974b6fa802b112835d422728e3dc29ace40d099029be9ee90e"
+    }
+   }
+  },
+  {
+   "t": 0,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 2,
+     "at": "2026-12-22T07:35:28.087Z",
+     "by": "code",
+     "entry": {
+      "kind": "stray_account",
+      "value": "012-551-207719",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "012-551-207719",
+       "verified": true
+      }
+     },
+     "prev": "c3f5be7a8908fb974b6fa802b112835d422728e3dc29ace40d099029be9ee90e",
+     "hash": "c0b9c9e5763999392c2c728809500fda43e8511cb69aef1f71c941994fe980a4"
+    }
+   }
+  },
+  {
+   "t": 0,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 3,
+     "at": "2026-12-22T07:35:28.087Z",
+     "by": "code",
+     "entry": {
+      "kind": "stray_account",
+      "value": "012-276-154912",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "012-276-154912",
+       "verified": true
+      }
+     },
+     "prev": "c0b9c9e5763999392c2c728809500fda43e8511cb69aef1f71c941994fe980a4",
+     "hash": "3c3b6164f62a1b2f3cf3ebcb7809a8bf794f4153ac7b5c9c404375af48d8ac99"
+    }
+   }
+  },
+  {
+   "t": 4246,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d1"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf"
+   }
+  },
+  {
+   "t": 4247,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d2"
+    },
+    "ok": true,
+    "note": "invoice.pdf"
+   }
+  },
+  {
+   "t": 4247,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d3"
+    },
+    "ok": true,
+    "note": "wechat-chat.txt"
+   }
+  },
+  {
+   "t": 4247,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "incomplete",
+     "findings": [
+      {
+       "id": "account_not_explained",
+       "severity": "ask",
+       "params": {
+        "account": "•••• 4912"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "012-276-154912",
+         "verified": true
+        },
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "012-276-154912",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "account_not_explained",
+       "severity": "ask",
+       "params": {
+        "account": "•••• 7719"
+       },
+       "evidence": [
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "012-551-207719",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": [
+      "Open d1 (purchase-order.pdf).",
+      "Open d2 (invoice.pdf).",
+      "Open d3 (wechat-chat.txt).",
+      "Record supplier_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_account with record_facts, or say it is missing with mark_absent.",
+      "Record total with record_facts, or say it is missing with mark_absent.",
+      "Record supplier_country with record_facts, or say it is missing with mark_absent.",
+      "Look the supplier up in the buyer's book with check_supplier_book.",
+      "d2 shows an account number ending 4912 that you have not recorded. Record it as payee_account, or as other_account if it isn't where the money goes.",
+      "d3 shows an account number ending 7719 that you have not recorded. Record it as payee_account, or as other_account if it isn't where the money goes."
+     ]
+    }
+   }
+  },
+  {
+   "t": 14685,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 4,
+     "at": "2026-12-22T07:35:42.772Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d1",
+      "role": "order"
+     },
+     "prev": "3c3b6164f62a1b2f3cf3ebcb7809a8bf794f4153ac7b5c9c404375af48d8ac99",
+     "hash": "86e516afa666308cc7ec97639a4409a155a31d022ef82c47a72e511bd8b39077"
+    }
+   }
+  },
+  {
+   "t": 14685,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d1",
+     "role": "order"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf: order"
+   }
+  },
+  {
+   "t": 14685,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 5,
+     "at": "2026-12-22T07:35:42.772Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d2",
+      "role": "invoice"
+     },
+     "prev": "86e516afa666308cc7ec97639a4409a155a31d022ef82c47a72e511bd8b39077",
+     "hash": "aec89e410fdab20bbd7593cf89b9a90c5fc3d0f72296864175b91f7ba93351e6"
+    }
+   }
+  },
+  {
+   "t": 14685,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d2",
+     "role": "invoice"
+    },
+    "ok": true,
+    "note": "invoice.pdf: invoice"
+   }
+  },
+  {
+   "t": 14685,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 6,
+     "at": "2026-12-22T07:35:42.772Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d3",
+      "role": "message"
+     },
+     "prev": "aec89e410fdab20bbd7593cf89b9a90c5fc3d0f72296864175b91f7ba93351e6",
+     "hash": "8d97df9c1fbc0f233a8ca1d5167f2a95f01721e4861e45dc26c5788dd9444eb6"
+    }
+   }
+  },
+  {
+   "t": 14685,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d3",
+     "role": "message"
+    },
+    "ok": true,
+    "note": "wechat-chat.txt: message"
+   }
+  },
+  {
+   "t": 14685,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 7,
+     "at": "2026-12-22T07:35:42.772Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d1",
+      "role": "order",
+      "items": [
+       {
+        "description": "Solar panel 450 W mono",
+        "qty": 60,
+        "unit_price": 62,
+        "amount": 3720
+       },
+       {
+        "description": "Hybrid inverter 5 kW",
+        "qty": 8,
+        "unit_price": 318.5,
+        "amount": 2548
+       },
+       {
+        "description": "MC4 connector pair",
+        "qty": 200,
+        "unit_price": 0.85,
+        "amount": 170
+       }
+      ],
+      "total": 6438
+     },
+     "prev": "8d97df9c1fbc0f233a8ca1d5167f2a95f01721e4861e45dc26c5788dd9444eb6",
+     "hash": "ff3e80a4d4081ecb465ae1b17376902c7f6daba95d1a1ecd0a2d5622c3d756b6"
+    }
+   }
+  },
+  {
+   "t": 14685,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d1",
+     "items": [
+      {
+       "description": "Solar panel 450 W mono",
+       "qty": 60,
+       "unit_price": 62,
+       "amount": 3720
+      },
+      {
+       "description": "Hybrid inverter 5 kW",
+       "qty": 8,
+       "unit_price": 318.5,
+       "amount": 2548
+      },
+      {
+       "description": "MC4 connector pair",
+       "qty": 200,
+       "unit_price": 0.85,
+       "amount": 170
+      }
+     ],
+     "total": 6438
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 14685,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 8,
+     "at": "2026-12-22T07:35:42.772Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d2",
+      "role": "invoice",
+      "items": [
+       {
+        "description": "Solar panel 450 W mono",
+        "qty": 60,
+        "unit_price": 62,
+        "amount": 3720
+       },
+       {
+        "description": "Hybrid inverter 5 kW",
+        "qty": 8,
+        "unit_price": 318.5,
+        "amount": 2548
+       },
+       {
+        "description": "MC4 connector pair",
+        "qty": 200,
+        "unit_price": 0.85,
+        "amount": 170
+       }
+      ],
+      "total": 6438
+     },
+     "prev": "ff3e80a4d4081ecb465ae1b17376902c7f6daba95d1a1ecd0a2d5622c3d756b6",
+     "hash": "83734a2b4387257c9fbe339dca1607fa7cd10b9bacaeecc65ba28a6a0ff89cf3"
+    }
+   }
+  },
+  {
+   "t": 14685,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d2",
+     "items": [
+      {
+       "description": "Solar panel 450 W mono",
+       "qty": 60,
+       "unit_price": 62,
+       "amount": 3720
+      },
+      {
+       "description": "Hybrid inverter 5 kW",
+       "qty": 8,
+       "unit_price": 318.5,
+       "amount": 2548
+      },
+      {
+       "description": "MC4 connector pair",
+       "qty": 200,
+       "unit_price": 0.85,
+       "amount": 170
+      }
+     ],
+     "total": 6438
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 14685,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 9,
+     "at": "2026-12-22T07:35:42.772Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Kwai Fong Solar Supplies Limited",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "To: Kwai Fong Solar Supplies Limited",
+       "verified": true
+      }
+     },
+     "prev": "83734a2b4387257c9fbe339dca1607fa7cd10b9bacaeecc65ba28a6a0ff89cf3",
+     "hash": "8354e0fb4f1afded147f67e1b1d82fc0f68c5cbb5c6449344613ec0b35f040b2"
+    }
+   }
+  },
+  {
+   "t": 14685,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 10,
+     "at": "2026-12-22T07:35:42.772Z",
+     "by": "code",
+     "entry": {
+      "kind": "book",
+      "query": "Kwai Fong Solar Supplies Limited",
+      "record": {
+       "name": "Kwai Fong Solar Supplies Limited",
+       "aliases": [
+        "葵豐太陽能供應有限公司"
+       ],
+       "country": "HK",
+       "accounts": [
+        {
+         "account": "012-551-207719",
+         "bank": "Harbour Crest Bank (Hong Kong) Limited",
+         "payee": "Kwai Fong Solar Supplies Limited",
+         "confirmed": "2026-06-11"
+        }
+       ],
+       "phone": "+852 0100 3342",
+       "emails": [
+        "orders@kwaifongsolar.example"
+       ],
+       "paid_invoices": [
+        "KW-2514"
+       ]
+      }
+     },
+     "prev": "8354e0fb4f1afded147f67e1b1d82fc0f68c5cbb5c6449344613ec0b35f040b2",
+     "hash": "5cf2f8c1f182f113c75f1d2943fc9a0c51483b6617dbed719268e32a5d12c575"
+    }
+   }
+  },
+  {
+   "t": 14685,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 11,
+     "at": "2026-12-22T07:35:42.772Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "6438.00",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Total USD 6,438.00",
+       "verified": true
+      }
+     },
+     "prev": "5cf2f8c1f182f113c75f1d2943fc9a0c51483b6617dbed719268e32a5d12c575",
+     "hash": "5cae75ae54d7926dc6ed3e60b27e9e38517323009715749f25534ab3ae4aee06"
+    }
+   }
+  },
+  {
+   "t": 14685,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 12,
+     "at": "2026-12-22T07:35:42.772Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Total USD 6,438.00",
+       "verified": true
+      }
+     },
+     "prev": "5cae75ae54d7926dc6ed3e60b27e9e38517323009715749f25534ab3ae4aee06",
+     "hash": "954378138b56b436389ad37f1392793ed6ea87fc9542a645de7304fbeba733f8"
+    }
+   }
+  },
+  {
+   "t": 14685,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 13,
+     "at": "2026-12-22T07:35:42.772Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_no",
+      "value": "PO-26467",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "No. PO26467   Date 2026­12­05",
+       "verified": true
+      }
+     },
+     "prev": "954378138b56b436389ad37f1392793ed6ea87fc9542a645de7304fbeba733f8",
+     "hash": "b345c480e29bee6d46babcc7acf98b15176f5bcc082355cb5cddbf4b81b8ca86"
+    }
+   }
+  },
+  {
+   "t": 14685,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 14,
+     "at": "2026-12-22T07:35:42.772Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "30",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "30% deposit before production",
+       "verified": true
+      }
+     },
+     "prev": "b345c480e29bee6d46babcc7acf98b15176f5bcc082355cb5cddbf4b81b8ca86",
+     "hash": "1d1521184fc8f4dc183dcaa74cecec35f591e7be8b8c9f5d97215cb4d952ea5e"
+    }
+   }
+  },
+  {
+   "t": 14685,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 15,
+     "at": "2026-12-22T07:35:42.772Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Kwai Fong Solar Supplies Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Kwai Fong Solar Supplies Limited",
+       "verified": true
+      }
+     },
+     "prev": "1d1521184fc8f4dc183dcaa74cecec35f591e7be8b8c9f5d97215cb4d952ea5e",
+     "hash": "ccfe13f5955c55746f965cff38e50c9c31b53ddd7b454d57541f1986c4369d00"
+    }
+   }
+  },
+  {
+   "t": 14685,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 16,
+     "at": "2026-12-22T07:35:42.772Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name_zh",
+      "value": "葵豐太陽能供應有限公司",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "葵豐太陽能供應有限公司",
+       "verified": true
+      }
+     },
+     "prev": "ccfe13f5955c55746f965cff38e50c9c31b53ddd7b454d57541f1986c4369d00",
+     "hash": "6641c08372161acaa3006aeae1d9df9c2a3259198e406aebd7e846ca8ba356d8"
+    }
+   }
+  },
+  {
+   "t": 14686,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 17,
+     "at": "2026-12-22T07:35:42.773Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_reg_no",
+      "value": "99000022",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Business Registration No. 99000022",
+       "verified": true
+      }
+     },
+     "prev": "6641c08372161acaa3006aeae1d9df9c2a3259198e406aebd7e846ca8ba356d8",
+     "hash": "c37cdbaecc14e3ca6c4789ab2fa506b0db6811fa5d4ac72ec813945567037fb4"
+    }
+   }
+  },
+  {
+   "t": 14686,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 18,
+     "at": "2026-12-22T07:35:42.773Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_country",
+      "value": "Hong Kong",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Room 1203, Example Trade Tower, Kwai Chung, Hong Kong",
+       "verified": true
+      }
+     },
+     "prev": "c37cdbaecc14e3ca6c4789ab2fa506b0db6811fa5d4ac72ec813945567037fb4",
+     "hash": "0bc012b6a1567d42745914fe58636af2aaed16fd19eb2801fc2ec59f968d236e"
+    }
+   }
+  },
+  {
+   "t": 14686,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 19,
+     "at": "2026-12-22T07:35:42.773Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_email",
+      "value": "orders@kwaifongsolar.example",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "orders@kwaifongsolar.example",
+       "verified": true
+      }
+     },
+     "prev": "0bc012b6a1567d42745914fe58636af2aaed16fd19eb2801fc2ec59f968d236e",
+     "hash": "7f3a18758865cf7f5c78cfe95bb5b75cc714457a1cf308f47778c3da57817bc9"
+    }
+   }
+  },
+  {
+   "t": 14686,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 20,
+     "at": "2026-12-22T07:35:42.773Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_phone",
+      "value": "+852 0100 3342",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Tel +852 0100 3342",
+       "verified": true
+      }
+     },
+     "prev": "7f3a18758865cf7f5c78cfe95bb5b75cc714457a1cf308f47778c3da57817bc9",
+     "hash": "c87d5051ce7b9e5eaeab327ad23f62a3095b4ecaa71aa172a227e191010f4a6c"
+    }
+   }
+  },
+  {
+   "t": 14686,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 21,
+     "at": "2026-12-22T07:35:42.773Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_no",
+      "value": "KW-3067",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "No. KW‐3067",
+       "verified": true
+      }
+     },
+     "prev": "c87d5051ce7b9e5eaeab327ad23f62a3095b4ecaa71aa172a227e191010f4a6c",
+     "hash": "3c7b1df4bdd4f13c1cc85e2edeaad4eb8f458095a974321f7300a491a79309c3"
+    }
+   }
+  },
+  {
+   "t": 14686,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 22,
+     "at": "2026-12-22T07:35:42.773Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_date",
+      "value": "2026-12-11",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Date 2026‐12‐11",
+       "verified": true
+      }
+     },
+     "prev": "3c7b1df4bdd4f13c1cc85e2edeaad4eb8f458095a974321f7300a491a79309c3",
+     "hash": "fe02887ca9f1d1c43e203fa4551a64a4f13235db4a83f6ab584f31c880a7ecc0"
+    }
+   }
+  },
+  {
+   "t": 14686,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 23,
+     "at": "2026-12-22T07:35:42.773Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "6438.00",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Total USD 6,438.00",
+       "verified": true
+      }
+     },
+     "prev": "fe02887ca9f1d1c43e203fa4551a64a4f13235db4a83f6ab584f31c880a7ecc0",
+     "hash": "beed0c7915d305d25b33f87740e5f1766266c125158a2e9f274d6b198c7aa8c3"
+    }
+   }
+  },
+  {
+   "t": 14686,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 24,
+     "at": "2026-12-22T07:35:42.773Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Currency USD",
+       "verified": true
+      }
+     },
+     "prev": "beed0c7915d305d25b33f87740e5f1766266c125158a2e9f274d6b198c7aa8c3",
+     "hash": "f9f19cc1889b7462ac0da2d7c7f9425bf2f4a421fff279dc4197158257d2a122"
+    }
+   }
+  },
+  {
+   "t": 14686,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 25,
+     "at": "2026-12-22T07:35:42.773Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "amount_due_now",
+      "value": "1931.40",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (30%): USD 1,931.40",
+       "verified": true
+      }
+     },
+     "prev": "f9f19cc1889b7462ac0da2d7c7f9425bf2f4a421fff279dc4197158257d2a122",
+     "hash": "6c080985c8ef5d444763c663624ab8c96c6dbc279ef2b2990a1d46d27b5937b7"
+    }
+   }
+  },
+  {
+   "t": 14686,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 26,
+     "at": "2026-12-22T07:35:42.773Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payment_stage",
+      "value": "deposit",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (30%)",
+       "verified": true
+      }
+     },
+     "prev": "6c080985c8ef5d444763c663624ab8c96c6dbc279ef2b2990a1d46d27b5937b7",
+     "hash": "c9273590ceefead7502f423a2e0771392cc13f68ac1f793ed2b9ce9f4b2d670c"
+    }
+   }
+  },
+  {
+   "t": 14686,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 27,
+     "at": "2026-12-22T07:35:42.773Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "30",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (30%)",
+       "verified": true
+      }
+     },
+     "prev": "c9273590ceefead7502f423a2e0771392cc13f68ac1f793ed2b9ce9f4b2d670c",
+     "hash": "c7616aaa89504868621e09436d07016e22b7f876044c1a99c7c1b195e6209314"
+    }
+   }
+  },
+  {
+   "t": 14686,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 28,
+     "at": "2026-12-22T07:35:42.773Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_name",
+      "value": "Kwai Fong Solar Supplies Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Beneficiary Kwai Fong Solar Supplies Limited",
+       "verified": true
+      }
+     },
+     "prev": "c7616aaa89504868621e09436d07016e22b7f876044c1a99c7c1b195e6209314",
+     "hash": "9f662cb558b4a68bd230b99f603d8016b2b93eeb95124c2296dd8fa653f95d71"
+    }
+   }
+  },
+  {
+   "t": 14686,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 29,
+     "at": "2026-12-22T07:35:42.773Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank",
+      "value": "Harbour Crest Bank (Hong Kong) Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank Harbour Crest Bank (Hong Kong) Limited",
+       "verified": true
+      }
+     },
+     "prev": "9f662cb558b4a68bd230b99f603d8016b2b93eeb95124c2296dd8fa653f95d71",
+     "hash": "4e1e1c7607973fa6f28d55eb453e83bb9786191545b563ebd1afaededccb252c"
+    }
+   }
+  },
+  {
+   "t": 14686,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 30,
+     "at": "2026-12-22T07:35:42.773Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank_country",
+      "value": "Hong Kong",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank address 18 Example Road Central, Hong Kong",
+       "verified": true
+      }
+     },
+     "prev": "4e1e1c7607973fa6f28d55eb453e83bb9786191545b563ebd1afaededccb252c",
+     "hash": "10064a3634557ca9b70df8f4b8bb443a4058e5b6e45fd9b1be5557e5b5a0688d"
+    }
+   }
+  },
+  {
+   "t": 14686,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 31,
+     "at": "2026-12-22T07:35:42.773Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_swift",
+      "value": "HCBKHKHH",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "SWIFT HCBKHKHH",
+       "verified": true
+      }
+     },
+     "prev": "10064a3634557ca9b70df8f4b8bb443a4058e5b6e45fd9b1be5557e5b5a0688d",
+     "hash": "ee1437645f4f02b2bc311240c573a7d8c2a7faeed4ab86579d425f0f305acfe4"
+    }
+   }
+  },
+  {
+   "t": 14686,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 32,
+     "at": "2026-12-22T07:35:42.773Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_account",
+      "value": "012-276-154912",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Account No. 012‐276‐154912",
+       "verified": true
+      }
+     },
+     "prev": "ee1437645f4f02b2bc311240c573a7d8c2a7faeed4ab86579d425f0f305acfe4",
+     "hash": "20f36e262accd9ddf15c87b339601331da2bfb15b147ae861e80b3e6e719d805"
+    }
+   }
+  },
+  {
+   "t": 14686,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 33,
+     "at": "2026-12-22T07:35:42.773Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_account",
+      "value": "012-551-207719",
+      "role": "message",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "012-551-207719 is the short form",
+       "verified": true
+      }
+     },
+     "prev": "20f36e262accd9ddf15c87b339601331da2bfb15b147ae861e80b3e6e719d805",
+     "hash": "3947dd4147f07f66d6928df6bc7e655990f9fe589c4a256ed57b4a5f6118b43f"
+    }
+   }
+  },
+  {
+   "t": 14686,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 34,
+     "at": "2026-12-22T07:35:42.773Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_account",
+      "value": "012-276-154912",
+      "role": "message",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "012-276-154912 is the full form of the same account",
+       "verified": true
+      }
+     },
+     "prev": "3947dd4147f07f66d6928df6bc7e655990f9fe589c4a256ed57b4a5f6118b43f",
+     "hash": "338a10b4323fd03cf16288059d05ed1a920b4eb491faef85f26d279c38ef5ac6"
+    }
+   }
+  },
+  {
+   "t": 14686,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 35,
+     "at": "2026-12-22T07:35:42.773Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "30",
+      "role": "message",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "Yes, 30% deposit, balance before shipment.",
+       "verified": true
+      }
+     },
+     "prev": "338a10b4323fd03cf16288059d05ed1a920b4eb491faef85f26d279c38ef5ac6",
+     "hash": "fbda25a9dc8b1d93af1596134add9a54d98fda610947e69ec247d7b768de4514"
+    }
+   }
+  },
+  {
+   "t": 14686,
+   "e": {
+    "type": "step",
+    "tool": "record_facts",
+    "input": {
+     "facts": [
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Kwai Fong Solar Supplies Limited",
+       "quote": "To: Kwai Fong Solar Supplies Limited"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "total",
+       "value": "6438.00",
+       "quote": "Total USD 6,438.00"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Total USD 6,438.00"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "invoice_no",
+       "value": "PO-26467",
+       "quote": "No. PO26467   Date 2026­12­05"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "30",
+       "quote": "30% deposit before production"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Kwai Fong Solar Supplies Limited",
+       "quote": "Kwai Fong Solar Supplies Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_name_zh",
+       "value": "葵豐太陽能供應有限公司",
+       "quote": "葵豐太陽能供應有限公司"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_reg_no",
+       "value": "99000022",
+       "quote": "Business Registration No. 99000022"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_country",
+       "value": "Hong Kong",
+       "quote": "Room 1203, Example Trade Tower, Kwai Chung, Hong Kong"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_email",
+       "value": "orders@kwaifongsolar.example",
+       "quote": "orders@kwaifongsolar.example"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_phone",
+       "value": "+852 0100 3342",
+       "quote": "Tel +852 0100 3342"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_no",
+       "value": "KW-3067",
+       "quote": "No. KW‐3067"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_date",
+       "value": "2026-12-11",
+       "quote": "Date 2026‐12‐11"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "total",
+       "value": "6438.00",
+       "quote": "Total USD 6,438.00"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Currency USD"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "amount_due_now",
+       "value": "1931.40",
+       "quote": "Deposit due now (30%): USD 1,931.40"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payment_stage",
+       "value": "deposit",
+       "quote": "Deposit due now (30%)"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "30",
+       "quote": "Deposit due now (30%)"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_name",
+       "value": "Kwai Fong Solar Supplies Limited",
+       "quote": "Beneficiary Kwai Fong Solar Supplies Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank",
+       "value": "Harbour Crest Bank (Hong Kong) Limited",
+       "quote": "Bank Harbour Crest Bank (Hong Kong) Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank_country",
+       "value": "Hong Kong",
+       "quote": "Bank address 18 Example Road Central, Hong Kong"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_swift",
+       "value": "HCBKHKHH",
+       "quote": "SWIFT HCBKHKHH"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_account",
+       "value": "012-276-154912",
+       "quote": "Account No. 012‐276‐154912"
+      },
+      {
+       "doc_id": "d3",
+       "page": 1,
+       "field": "payee_account",
+       "value": "012-551-207719",
+       "quote": "012-551-207719 is the short form"
+      },
+      {
+       "doc_id": "d3",
+       "page": 1,
+       "field": "payee_account",
+       "value": "012-276-154912",
+       "quote": "012-276-154912 is the full form of the same account"
+      },
+      {
+       "doc_id": "d3",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "30",
+       "quote": "Yes, 30% deposit, balance before shipment."
+      }
+     ]
+    },
+    "ok": true,
+    "note": "26 recorded"
+   }
+  },
+  {
+   "t": 14686,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 36,
+     "at": "2026-12-22T07:35:42.773Z",
+     "by": "code",
+     "entry": {
+      "kind": "book",
+      "query": "Kwai Fong Solar Supplies Limited",
+      "record": {
+       "name": "Kwai Fong Solar Supplies Limited",
+       "aliases": [
+        "葵豐太陽能供應有限公司"
+       ],
+       "country": "HK",
+       "accounts": [
+        {
+         "account": "012-551-207719",
+         "bank": "Harbour Crest Bank (Hong Kong) Limited",
+         "payee": "Kwai Fong Solar Supplies Limited",
+         "confirmed": "2026-06-11"
+        }
+       ],
+       "phone": "+852 0100 3342",
+       "emails": [
+        "orders@kwaifongsolar.example"
+       ],
+       "paid_invoices": [
+        "KW-2514"
+       ]
+      }
+     },
+     "prev": "fbda25a9dc8b1d93af1596134add9a54d98fda610947e69ec247d7b768de4514",
+     "hash": "3d3d52af407a8f444520ffb00e749addd3922004fa6ed07d59f0b4840b3135ff"
+    }
+   }
+  },
+  {
+   "t": 14686,
+   "e": {
+    "type": "step",
+    "tool": "check_supplier_book",
+    "input": {
+     "supplier_name": "Kwai Fong Solar Supplies Limited"
+    },
+    "ok": true,
+    "note": "Paid before: Kwai Fong Solar Supplies Limited"
+   }
+  },
+  {
+   "t": 14686,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 37,
+     "at": "2026-12-22T07:35:42.773Z",
+     "by": "code",
+     "entry": {
+      "kind": "company",
+      "query": "99000022",
+      "status": "found",
+      "name": "Kwai Fong Solar Supplies Limited",
+      "name_zh": "葵豐太陽能供應有限公司",
+      "reg_no": "99000022",
+      "incorporated": "05-08-2016",
+      "register": "test"
+     },
+     "prev": "3d3d52af407a8f444520ffb00e749addd3922004fa6ed07d59f0b4840b3135ff",
+     "hash": "0ee9e1c32e28d54725b92bbe261dae3ec2183bf8e9591a8a60911e234d83ea87"
+    }
+   }
+  },
+  {
+   "t": 14686,
+   "e": {
+    "type": "step",
+    "tool": "check_hk_company",
+    "input": {
+     "reg_no": "99000022",
+     "name": ""
+    },
+    "ok": true,
+    "note": "Kwai Fong Solar Supplies Limited (葵豐太陽能供應有限公司), number 99000022, incorporated 05-08-2016"
+   }
+  },
+  {
+   "t": 14686,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 38,
+     "at": "2026-12-22T07:35:42.773Z",
+     "by": "code",
+     "entry": {
+      "kind": "bank",
+      "query": "Harbour Crest Bank (Hong Kong) Limited",
+      "status": "licensed",
+      "name": "Harbour Crest Bank (Hong Kong) Limited",
+      "alerts": 0,
+      "register": "test"
+     },
+     "prev": "0ee9e1c32e28d54725b92bbe261dae3ec2183bf8e9591a8a60911e234d83ea87",
+     "hash": "d1ff58993b8e6f18154a09837a40d78b911129de1c3fa8d1b25e52dceb4fe7a6"
+    }
+   }
+  },
+  {
+   "t": 14686,
+   "e": {
+    "type": "step",
+    "tool": "check_hk_bank",
+    "input": {
+     "bank_name": "Harbour Crest Bank (Hong Kong) Limited"
+    },
+    "ok": true,
+    "note": "Harbour Crest Bank (Hong Kong) Limited is on the HKMA register."
+   }
+  },
+  {
+   "t": 14687,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "account_changed",
+       "severity": "hold",
+       "params": {
+        "new": "•••• 4912",
+        "old": "•••• 7719"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Account No. 012‐276‐154912",
+         "verified": true
+        },
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "012-276-154912 is the full form of the same account",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 18662,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 39,
+     "at": "2026-12-22T07:35:46.749Z",
+     "by": "agent",
+     "entry": {
+      "kind": "concern",
+      "type": "other",
+      "why": "The chat gives a different account number (012-551-207719) and says it is the same account as the invoice; the two numbers have different digits, so they are not two forms of one number, and the invoice itself shows only 012-276-154912.",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "012-551-207719 is the short form and 012-276-154912 is the full form of the same account",
+       "verified": true
+      }
+     },
+     "prev": "d1ff58993b8e6f18154a09837a40d78b911129de1c3fa8d1b25e52dceb4fe7a6",
+     "hash": "a101fadae8bf0f2d9812d1ff2a2a766770889627734fb4faf83208ea15b58656"
+    }
+   }
+  },
+  {
+   "t": 18662,
+   "e": {
+    "type": "step",
+    "tool": "raise_concern",
+    "input": {
+     "type": "other",
+     "doc_id": "d3",
+     "page": 1,
+     "quote": "012-551-207719 is the short form and 012-276-154912 is the full form of the same account",
+     "why": "The chat gives a different account number (012-551-207719) and says it is the same account as the invoice; the two numbers have different digits, so they are not two forms of one number, and the invoice itself shows only 012-276-154912."
+    },
+    "ok": true,
+    "note": "The chat gives a different account number (012-551-207719) and says it is the same account as the invoice; the two numbers have different digits, so they are not two forms of one number, and the invoice itself shows only 012-276-154912."
+   }
+  },
+  {
+   "t": 18662,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 40,
+     "at": "2026-12-22T07:35:46.749Z",
+     "by": "agent",
+     "entry": {
+      "kind": "concern",
+      "type": "bank_change",
+      "why": "The seller says the account has not changed, yet the chat shows two different account numbers, so the payee account needs confirming with the supplier by a route other than this chat.",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "Our account did not change.",
+       "verified": true
+      }
+     },
+     "prev": "a101fadae8bf0f2d9812d1ff2a2a766770889627734fb4faf83208ea15b58656",
+     "hash": "803cc5c19483f9bae6ee5d98b8c08fd2e3a64f3f03f1acb1ea21c2f00b70596a"
+    }
+   }
+  },
+  {
+   "t": 18662,
+   "e": {
+    "type": "step",
+    "tool": "raise_concern",
+    "input": {
+     "type": "bank_change",
+     "doc_id": "d3",
+     "page": 1,
+     "quote": "Our account did not change.",
+     "why": "The seller says the account has not changed, yet the chat shows two different account numbers, so the payee account needs confirming with the supplier by a route other than this chat."
+    },
+    "ok": true,
+    "note": "The seller says the account has not changed, yet the chat shows two different account numbers, so the payee account needs confirming with the supplier by a route other than this chat."
+   }
+  },
+  {
+   "t": 18662,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "account_changed",
+       "severity": "hold",
+       "params": {
+        "new": "•••• 4912",
+        "old": "•••• 7719"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Account No. 012‐276‐154912",
+         "verified": true
+        },
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "012-276-154912 is the full form of the same account",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "bank_change",
+       "severity": "hold",
+       "params": {
+        "why": "The seller says the account has not changed, yet the chat shows two different account numbers, so the payee account needs confirming with the supplier by a route other than this chat.",
+        "quote": "Our account did not change."
+       },
+       "evidence": [
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "Our account did not change.",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 19834,
+   "e": {
+    "type": "step",
+    "tool": "finish",
+    "input": {},
+    "ok": true,
+    "note": "Done"
+   }
+  },
+  {
+   "t": 19834,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "account_changed",
+       "severity": "hold",
+       "params": {
+        "new": "•••• 4912",
+        "old": "•••• 7719"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Account No. 012‐276‐154912",
+         "verified": true
+        },
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "012-276-154912 is the full form of the same account",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "bank_change",
+       "severity": "hold",
+       "params": {
+        "why": "The seller says the account has not changed, yet the chat shows two different account numbers, so the payee account needs confirming with the supplier by a route other than this chat.",
+        "quote": "Our account did not change."
+       },
+       "evidence": [
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "Our account did not change.",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 19834,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "account_changed",
+       "severity": "hold",
+       "params": {
+        "new": "•••• 4912",
+        "old": "•••• 7719"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Account No. 012‐276‐154912",
+         "verified": true
+        },
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "012-276-154912 is the full form of the same account",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "bank_change",
+       "severity": "hold",
+       "params": {
+        "why": "The seller says the account has not changed, yet the chat shows two different account numbers, so the payee account needs confirming with the supplier by a route other than this chat.",
+        "quote": "Our account did not change."
+       },
+       "evidence": [
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "Our account did not change.",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  }
+ ]
+}
