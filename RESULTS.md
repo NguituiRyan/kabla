@@ -137,6 +137,21 @@ Two more reviewers read the corrected version the same day and found these:
 - An order number or a chat name could be taken for an account. Now they are left alone.
 - A mistyped digit in the call form was final. Now the call can be entered again, and both stay in the log.
 
+The fifth review was by another company's AI, OpenAI's Codex. It read the code and named twelve gaps. We traced each one before changing anything. The rules that changed are tested in [tests/gaps3.test.ts](tests/gaps3.test.ts); the last three points and the saved payee are in the page and the server. No recorded run had used any of these ways through.
+
+- The saved number with any three digits in front passed, as if they were a Hong Kong bank code. Now the buyer is asked, and the supplier has to read out the whole number.
+- The saved number at another bank in the same country passed. Now it is held.
+- A second, nicer price list took back what the first one showed. Now every list counts, the totals have to agree, and each number has to be printed on the paper.
+- A shorter account number was dropped when the saved one contained it. Now both are kept.
+- An invoice in a text file could borrow the saved account from the chat. Now the invoice itself has to show it.
+- Papers with no invoice among them could pass. Now they never do, and on a photo the reader has to look for a printed phone number.
+- "I paid this" could replace the saved name of the payee with one still in question. Now the saved record stays.
+- A single hidden word of seven letters was not reported. Now four letters are enough.
+- A tax number was taken for an account. Now it is left alone.
+- The page showed only the first page of a PDF. Now it shows all of them.
+- A whole account number read out on the phone was shown again in the log. Now only its last four digits are.
+- Three uploads at the same moment could slip past the limit of two checks. Now they can't.
+
 ## Spending
 
 21 batches, US$0.88 in all.
