@@ -12,7 +12,7 @@ python captions.py                             # captions and the .srt
 node render.mjs still 12.5 40                  # single frames, to look at
 sh overview.sh                                 # a contact sheet of the whole film
 sh all.sh                                      # all frames, in parts of ten seconds
-python sound.py && python finish.py --email    # music, effects, loudness, and the finished files
+python sound.py && python finish.py            # music, effects, loudness, and the finished film
 ```
 
 | File | What it does |
