@@ -19,7 +19,7 @@ async function row(dir: string, kabla: boolean) {
     asked: [ask.filter((r) => r.verdict === "ask").length, ask.length],
     waved: [...hold, ...ask].filter((r) => r.verdict === "clear").length,
     clean: [good.filter(right).length, good.length],
-    reason: kabla ? [all.filter(named).length, all.length] : null,
+    reason: kabla ? [all.filter((r) => r.truth.must.length && named(r)).length, all.filter((r) => r.truth.must.length).length] : null,
     usd: all.reduce((s, r) => s + r.usage.usd, 0) / all.length,
     sec: median(all.map((r) => r.ms / 1000)),
     commits: [...new Set(all.map((r) => r.commit))].join(", "),

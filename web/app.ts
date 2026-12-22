@@ -118,7 +118,7 @@ function drawResult() {
   const s = t(), d = judge(c), over = c.done || !!c.problem, v = VERDICT[lang][d.verdict];
   const live1 = c.rec ? s.recorded({ s: (c.rec.ms / 1000).toFixed(0), usd: c.rec.usd.toFixed(4), date: c.rec.at.slice(0, 10) }) : s.live;
   const head = over
-    ? el(`div.verdict.${d.verdict}`, {}, (() => { const x = chop(d.verdict, stamped === d.verdict + c.lines.length); stamped = d.verdict + c.lines.length; return x; })(), el("div", {}, el("h1", {}, v.title), el("p", {}, c.problem ? `${s.failed}: ${c.problem}` : v.detail)))
+    ? el(`div.verdict.${d.verdict}`, {}, (() => { const x = chop(d.verdict, stamped === d.verdict + c.lines.length); stamped = d.verdict + c.lines.length; return x; })(), el("div", {}, el("h1", {}, v.title), el("p", {}, c.problem ? `${s.failed}: ${c.problem}` : d.verdict === "clear" && d.findings.some((f) => f.settled) ? s.afterCall : v.detail)))
     : el("div.verdict.busy", {}, el("div.spin", { "aria-hidden": "true" }), el("div", {}, el("h1", {}, s.working), el("p", {}, c.sample ? c.sample.title[lang] : c.papers.map((p) => p.name).join(", "))));
   head.setAttribute("role", "status");
   const list = d.findings.filter((f) => over || f.severity === "hold").map((f) => finding(c, f));
@@ -178,17 +178,16 @@ function remember(c: Check, d: Decision): Child {
 
 function steps(c: Check): HTMLElement[] {
   const s = t(), name = (id: string) => c.papers.find((p) => p.id === id)?.name ?? id, out: { text: string; kind: string; reg?: string }[] = [];
-  let run = null as { doc: string; n: number } | null;
+  const facts = new Map<string, { at: number; n: number }>();
   for (const { entry: e } of c.lines) {
-    if (e.kind === "fact") { if (run?.doc === e.source.doc) { run.n++; out[out.length - 1]!.text = s.s_facts({ n: run.n, name: name(run.doc) }); } else { run = { doc: e.source.doc, n: 1 }; out.push({ text: s.s_facts({ n: 1, name: name(run.doc) }), kind: "read" }); } continue; }
-    run = null;
+    if (e.kind === "fact") { const f = facts.get(e.source.doc) ?? { at: out.length, n: 0 }; f.n++; facts.set(e.source.doc, f); out[f.at] = { text: s.s_facts({ n: f.n, name: name(e.source.doc) }), kind: "read" }; }
     if (e.kind === "opened") out.push({ text: s.s_opened({ name: name(e.doc), role: s.roles[e.role] }), kind: "read" });
     if (e.kind === "items") out.push({ text: s.s_items({ n: e.items.length, name: name(e.doc) }), kind: "read" });
     if (e.kind === "absent") out.push({ text: s.s_absent({ field: e.field.replace(/_/g, " ") }), kind: "read" });
     if (e.kind === "concern") out.push({ text: s.s_concern({ name: name(e.source.doc), quote: e.source.quote }), kind: "alert" });
     if (e.kind === "hidden_text") out.push({ text: s.s_hidden({ name: name(e.source.doc) }), kind: "alert" });
     if (e.kind === "stray_account") out.push({ text: s.s_stray({ name: name(e.source.doc), account: mask(e.value) }), kind: "code" });
-    if (e.kind === "book") out.push({ text: s.s_book({ name: e.record?.name }), kind: "look" });
+    if (e.kind === "book" && !out.some((o) => o.text === s.s_book({ name: e.record?.name }))) out.push({ text: s.s_book({ name: e.record?.name }), kind: "look" });
     if (e.kind === "company") out.push({ text: s.s_company({ found: e.status === "found" ? e.name : "", since: e.incorporated, down: e.status === "unavailable", query: e.query }), kind: "look", reg: e.register });
     if (e.kind === "bank") out.push({ text: s.s_bank({ ok: e.status === "licensed", found: e.name, down: e.status === "unavailable", query: e.query }), kind: "look", reg: e.register });
     if (e.kind === "call") out.push({ text: s.s_call({ phone: e.phone, last4: e.last4 }), kind: "you" });

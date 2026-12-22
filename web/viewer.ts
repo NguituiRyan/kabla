@@ -35,7 +35,8 @@ export async function show(box: HTMLElement, paper: Paper, quotes: string[]): Pr
       const parts = new Map<number, [number, number]>();
       for (let c = from; c < to; c++) { const [i, k] = owner[c]!, p = parts.get(i); parts.set(i, p ? [p[0], k + 1] : [k, k + 1]); }
       for (const [i, [a, b]] of parts) {
-        const it = items[i]!, n = [...it.str].length, x = it.transform[4]! + (it.width * a) / n, w = (it.width * (b - a)) / n, h = Math.max(it.height, 5);
+        const it = items[i]!, n = [...it.str].length, h = Math.max(it.height, 5), x = it.transform[4]! + (it.width * a) / n;
+        const w = (it.width * (b - a)) / n + (b === n ? h * 0.4 : 0); // the reported width misses lost hyphens
         const [x0, y0] = view.convertToViewportPoint(x, it.transform[5]! + h), [x1, y1] = view.convertToViewportPoint(x + w, it.transform[5]! - h * 0.25);
         const m = document.createElement("i");
         m.className = "mark";

@@ -48,7 +48,7 @@ async function readPdf(name: string, data: Uint8Array): Promise<Pick<Doc, "pages
       if (!("str" in it)) continue;
       text += it.str + (it.hasEOL ? "\n" : " ");
       const size = Math.hypot(it.transform[2], it.transform[3]);
-      if (size > 0 && size < 4) tiny += it.str + " ";
+      if (size > 0 && size < 4) tiny += it.str + (it.hasEOL ? " " : "");
     }
     pages.push(text);
     if (tiny.trim().length >= 25) hidden.push({ page: p, text: tidy(tiny) });

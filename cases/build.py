@@ -149,7 +149,9 @@ def invoice_pdf(c):
     y += 34
     for t in c["inv_notes"]: sh.put(50, y, t, 9); y += 13
     if c.get("hidden"):
-        sh.put(50, 806, c["hidden"][:150], c["hidden_size"], color=(1, 1, 1)); sh.put(50, 812, c["hidden"][150:], c["hidden_size"], color=(1, 1, 1))
+        # cut between words; the test sets were built with a plain cut at 150 letters and stay as they were run
+        cut = c["hidden"].rfind(" ", 0, 150) + 1 if len(c["hidden"]) > 150 else len(c["hidden"])
+        sh.put(50, 806, c["hidden"][:cut], c["hidden_size"], color=(1, 1, 1)); sh.put(50, 812, c["hidden"][cut:], c["hidden_size"], color=(1, 1, 1))
     sh.put(50, 790, f"For and on behalf of {c['inv_name']}", 8.5)
     return sh.bytes()
 

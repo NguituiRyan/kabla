@@ -36,7 +36,7 @@ export async function buildSite(): Promise<string> {
     const c = cases.find((x) => x.id === id)!, s = STORY[id]!, dir = join(DIST, "samples", id);
     await mkdir(dir, { recursive: true });
     for (const d of c.docs) await cp(join(c.dir, d), join(dir, d));
-    const r = JSON.parse(await readFile(join(ROOT, "results/samples-agent-r1", `${id}.json`), "utf8"));
+    const r = JSON.parse(await readFile(join(ROOT, "results/samples-agent-r2", `${id}.json`), "utf8"));
     const lines = r.events.filter((x: any) => x.e.type === "log").map((x: any) => ({ t: x.t, line: x.e.line }));
     await writeFile(join(dir, "run.json"), JSON.stringify({ ms: r.ms, usd: r.usage.usd, at: lines[0].line.at, model: r.model, commit: r.commit, lines }));
     index.push({ id, supplier: c.supplier, buyer: c.buyer, title: { en: s.en[0], zh: s.zh[0] }, story: { en: s.en[1], zh: s.zh[1] }, docs: c.docs, book: c.book, reads_out: s.reads_out });
