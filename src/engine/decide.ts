@@ -202,7 +202,10 @@ export function decide(entries: readonly Entry[], docs: readonly DocMeta[]): Dec
     const target = currentAccounts.length ? currentAccounts : accounts;
     const read = target.length > 0 && target.every((a) => last4(a.value) === call.last4);
     if (!read) { add("call_digits_differ", "hold", { last4: call.last4 }); continue; }
-    if (book && !call.from_book) { add("call_wrong_number", "ask", { phone: call.phone }); continue; }
+    // A number printed on the documents may be the thief's own.
+    const digits = (s: string) => s.replace(/\D/g, "").slice(-8);
+    const fromPapers = !call.from_book && (!digits(call.phone) || get("supplier_phone").some((f) => digits(f.value) === digits(call.phone)));
+    if ((book && !call.from_book) || fromPapers) { add("call_wrong_number", "ask", { phone: call.phone }); continue; }
     for (const f of findings) if (CALL_SETTLES.has(f.id) && f.severity !== "note") f.settled = `${call.by}, ${call.at.slice(0, 10)}, ${call.phone}`;
   }
 

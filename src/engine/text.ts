@@ -45,7 +45,7 @@ const EN: Record<string, Line> = {
   other: [() => "Something else to ask about", (p) => p.why!],
   hidden_text: [() => "The document contains hidden text", (p) => `Printed so small or so pale that you would not see it: "${p.text}"`],
   call_digits_differ: [() => "The digits on the phone did not match", (p) => `The supplier read out ${p.last4}. The invoice shows something else. Do not pay.`],
-  call_wrong_number: [() => "That call does not count", (p) => `${p.phone} is not the number you saved for this supplier. Call the saved number.`],
+  call_wrong_number: [() => "That call does not count", (p) => `${p.phone} is printed on these documents or is not your saved number. Use a number you already had or found yourself.`],
   field_missing: [() => "A detail is missing", (p) => `No document shows the ${FIELD_EN[p.field!] ?? p.field}.`],
 };
 const FIELD_EN: P = { supplier_name: "supplier's name", payee_name: "payee's name", payee_account: "account number", total: "total", supplier_country: "supplier's country" };
@@ -90,7 +90,7 @@ const ZH: Record<string, Line> = {
   other: [() => "還有一點要問清楚", (p) => p.why!],
   hidden_text: [() => "文件藏有看不見的文字", (p) => `字太小或顏色太淺，你不會看見：「${p.text}」`],
   call_digits_differ: [() => "電話中讀出的數字不符", (p) => `供應商讀出的是 ${p.last4}，與發票不同。不要付款。`],
-  call_wrong_number: [() => "這個電話不算數", (p) => `${p.phone} 不是你為這家供應商儲存的號碼。請撥打已儲存的號碼。`],
+  call_wrong_number: [() => "這個電話不算數", (p) => `${p.phone} 印在這些文件上，或不是你儲存的號碼。請用你原有的或自行查到的號碼。`],
   field_missing: [() => "缺少一項資料", (p) => `沒有文件顯示${FIELD_ZH[p.field!] ?? p.field}。`],
 };
 const FIELD_ZH: P = { supplier_name: "供應商名稱", payee_name: "收款人名稱", payee_account: "帳號", total: "總數", supplier_country: "供應商所在地" };

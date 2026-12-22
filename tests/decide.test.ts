@@ -68,6 +68,11 @@ test("a call to the saved number settles a changed account", () => {
   assert.equal(run([...e, call({ last4: "9999" })]).verdict, "hold");
   assert.equal(run([...e, call({ from_book: false, phone: "+852 0100 9999" })]).verdict, "hold");
 });
+test("on a first order, a number printed on the documents does not count", () => {
+  const e = [...good({ book: null }), fact("supplier_phone", "+852 0100 2231")];
+  assert.equal(run([...e, call({ from_book: false, last4: "8836", phone: "0100 2231" })]).verdict, "ask");
+  assert.equal(run([...e, call({ from_book: false, last4: "8836", phone: "+852 0100 7777" })]).verdict, "clear");
+});
 test("a call does not settle hidden text, a wrong payee or a repeated invoice", () => {
   for (const e of [good({ payee_name: "Lau Chi Example" }), good({ invoice_no: "LA-2514" }), [...good(), { kind: "hidden_text", source: src() } as Entry]]) assert.equal(run([...e, call({ last4: "8836" })]).verdict, "hold");
 });
