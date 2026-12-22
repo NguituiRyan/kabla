@@ -31,6 +31,7 @@ test("refuses other websites", async () => {
 });
 test("saves a supplier and refuses an empty one", async () => {
   assert.equal((await post("/api/book", { name: "" })).status, 400);
+  assert.equal((await post("/api/book", { ...BOOK, phone: "" })).status, 400, "without the number that was called there is nothing to call next time");
   assert.equal((await post("/api/book", BOOK)).status, 200);
   assert.deepEqual(await (await fetch(base + "/api/book")).json(), [BOOK]);
 });

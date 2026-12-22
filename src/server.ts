@@ -71,8 +71,9 @@ class Bad extends Error {}
 
 function supplier(x: any): SupplierRecord {
   const s = (v: unknown) => String(v ?? "").trim().slice(0, 200), list = (v: unknown) => (Array.isArray(v) ? v : []).slice(0, 500);
-  const r: SupplierRecord = { name: s(x?.name), aliases: list(x?.aliases).map(s), country: s(x?.country), phone: s(x?.phone), emails: list(x?.emails).map(s), paid_invoices: list(x?.paid_invoices).map(s), accounts: list(x?.accounts).map((a: any) => ({ account: s(a?.account), bank: s(a?.bank), payee: s(a?.payee), confirmed: s(a?.confirmed) })) };
+  const r: SupplierRecord = { name: s(x?.name), aliases: list(x?.aliases).map(s), country: s(x?.country), phone: s(x?.phone), emails: list(x?.emails).map(s), paid_invoices: list(x?.paid_invoices).map(s), accounts: list(x?.accounts).map((a: any) => ({ account: s(a?.account), bank: s(a?.bank), payee: s(a?.payee), confirmed: s(a?.confirmed), ...(s(a?.swift) && { swift: s(a.swift) }) })) };
   if (!r.name || !r.accounts.length || r.accounts.some((a) => !/\d{3}/.test(a.account.replace(/[ -]/g, "")))) throw new Bad("A supplier needs a name and an account number.");
+  if (r.phone.replace(/\D/g, "").length < 8) throw new Bad("A supplier needs a full phone number, the one you called.");
   return r;
 }
 

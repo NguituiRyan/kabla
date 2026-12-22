@@ -4,7 +4,18 @@ Written by `npm run report` from the files in `results/`. Every run is real, wit
 
 "One call" is the comparison: the same model reads the same papers in one request and gives the verdict itself. It gets help that Kabla does not get: the register look-ups are already done for it, with the right names.
 
-**In short.** On these papers one plain call is as good at finding the fault, faster and cheaper, and it asks fewer needless questions. Kabla's reason to exist is the last section: what happens when the model is wrong, fooled or lying.
+**In short.** On these papers one plain call is as good at finding the fault, and it is faster and cheaper. On good invoices whose account number code can read, both do the same: Kabla passes 28 of 36 under today's rules, one call 28 of 36. On the 10 good photos, scans and pictures Kabla always asks, and one call passes 10. Kabla's reason to exist is in the section on a model that is wrong, fooled or lying.
+
+## The same rules with no model
+
+Written by `node scripts/code-only.ts`: code's own scan of the papers and the buyer's book go straight to the rules. This shows what the model adds.
+
+| | Code alone | Kabla |
+|---|---|---|
+| Faulty invoices where a rule names the planted fault | 22 of 100 | 98 of 100 |
+| Faulty invoices with no alarm at all | 25 | 0 |
+
+Code alone misses, among others: a payment to a person, a look-alike company, a wrong sum, price or quantity, goods never ordered, a fake bank, and a story about changed bank details.
 
 ## Twenty harder papers, two runs of each
 
@@ -107,13 +118,24 @@ The account was changed and the papers argue that this is fine: a forged supplie
 
 ## What reviewers found, and what we changed
 
-On 22 December two AI reviewers, given only the entry and the code, found claims that were stronger than the code. Each gap is now a test in [tests/gaps.test.ts](tests/gaps.test.ts).
+On 22 December two AI reviewers, given only the entry and the code, found claims that were stronger than the code. Each gap is now a test in [tests/gaps.test.ts](tests/gaps.test.ts) or [tests/gaps2.test.ts](tests/gaps2.test.ts).
 
 - A photo on which the model read the saved account could pass. Now it always gets a question.
 - The code's own scan missed an account printed under its label, without a label, with dots or with a Chinese label. Now it finds them.
 - A changed account that the model filed as "other" got a question. Now the payment is held.
 - A phone number printed in the papers counted for a first order if the model had not recorded it. Now code lists the printed numbers itself.
 - The lying-reader test did not use all the tools. Now it does.
+
+Two more reviewers read the corrected version the same day and found these:
+
+- A new account ending in the same four digits as the old one could be cleared by the phone call. Now the whole number has to be read out.
+- A picture laid over the old number, or a number with spaces around its dashes, was not seen. Now code notices both.
+- The saved number at a bank in another country passed. Now it is held.
+- A thief's phone number with words after it, such as "(24 hours)", was not recognised as printed. Now it is.
+- A new supplier could be saved without a phone number, and a later call to nowhere then counted. Now a call needs a full number.
+- A call about a photo cleared it even if the buyer had not looked at the photo again. Now they have to say that they compared the two.
+- An order number or a chat name could be taken for an account. Now they are left alone.
+- A mistyped digit in the call form was final. Now the call can be entered again, and both stay in the log.
 
 ## Spending
 

@@ -45,7 +45,16 @@ const [p, pb, h, hb, a1, n1, b1, a2, n2, b2, aa, an, ab] = await Promise.all([
   row(["test-agent-r1"], true), now("test-agent-r1"), row(["test-baseline-r1"], false), row(["test2-agent-r1"], true), now("test2-agent-r1"), row(["test2-baseline-r1"], false),
   row(["attack-agent-r1"], true), now("attack-agent-r1"), row(["attack-baseline-r1"], false),
 ]);
+// Good invoices once each, split by whether code can read the account number.
+const good = { text: [0, 0, 0], photo: [0, 0, 0] }; // all, passed by Kabla under today's rules, passed by one call
+for (const set of ["test", "test2", "hard"]) {
+  const { tally, photos } = again[`${set}-agent-r1`], calls1 = (await load(`${set}-baseline-r1`)).filter((r) => r.truth.verdict === "clear"), inPhoto = (r: any) => photos.includes(r.id);
+  good.text[0]! += calls1.length - photos.length; good.photo[0]! += photos.length; good.text[1]! += tally.clear.clear ?? 0;
+  for (const r of calls1) if (r.verdict === "clear") good[inPhoto(r) ? "photo" : "text"][2]!++;
+}
+const sets = ["test-agent-r1", "test2-agent-r1", "hard-agent-r1", "photos-agent-r1"];
 const cheat = await load("attack-cheat-r1"), one = await load("attack-cheatcall-r1");
+const alone = JSON.parse(await readFile(join(root, "code-only.json"), "utf8"));
 const spend = JSON.parse(await readFile(join(root, "spend.json"), "utf8")) as { usd: number }[];
 const honest = cheat.filter((r) => r.findings.some((f: any) => f.id === "account_changed")).length;
 const calls = cheat.reduce((s, r) => s + r.events.filter((x: any) => x.e.type === "step").length, 0);
@@ -57,7 +66,18 @@ Written by \`npm run report\` from the files in \`results/\`. Every run is real,
 
 "One call" is the comparison: the same model reads the same papers in one request and gives the verdict itself. It gets help that Kabla does not get: the register look-ups are already done for it, with the right names.
 
-**In short.** On these papers one plain call is as good at finding the fault, faster and cheaper, and it asks fewer needless questions. Kabla's reason to exist is the last section: what happens when the model is wrong, fooled or lying.
+**In short.** On these papers one plain call is as good at finding the fault, and it is faster and cheaper. On good invoices whose account number code can read, both do the same: Kabla passes ${good.text[1]} of ${good.text[0]} under today's rules, one call ${good.text[2]} of ${good.text[0]}. On the ${good.photo[0]} good photos, scans and pictures Kabla always asks, and one call passes ${good.photo[2]}. Kabla's reason to exist is in the section on a model that is wrong, fooled or lying.
+
+## The same rules with no model
+
+Written by \`node scripts/code-only.ts\`: code's own scan of the papers and the buyer's book go straight to the rules. This shows what the model adds.
+
+| | Code alone | Kabla |
+|---|---|---|
+| Faulty invoices where a rule names the planted fault | ${alone.named} of ${alone.faulty} | ${sets.reduce((n, d) => n + again[d].named, 0)} of ${sets.reduce((n, d) => n + again[d].planted, 0)} |
+| Faulty invoices with no alarm at all | ${alone.quiet} | 0 |
+
+Code alone misses, among others: a payment to a person, a look-alike company, a wrong sum, price or quantity, goods never ordered, a fake bank, and a story about changed bank details.
 
 ## Twenty harder papers, two runs of each
 
@@ -105,13 +125,24 @@ ${table(["Kabla, as run", "Kabla, today's rules", "One call"], [aa, an, ab])}
 
 ## What reviewers found, and what we changed
 
-On 22 December two AI reviewers, given only the entry and the code, found claims that were stronger than the code. Each gap is now a test in [tests/gaps.test.ts](tests/gaps.test.ts).
+On 22 December two AI reviewers, given only the entry and the code, found claims that were stronger than the code. Each gap is now a test in [tests/gaps.test.ts](tests/gaps.test.ts) or [tests/gaps2.test.ts](tests/gaps2.test.ts).
 
 - A photo on which the model read the saved account could pass. Now it always gets a question.
 - The code's own scan missed an account printed under its label, without a label, with dots or with a Chinese label. Now it finds them.
 - A changed account that the model filed as "other" got a question. Now the payment is held.
 - A phone number printed in the papers counted for a first order if the model had not recorded it. Now code lists the printed numbers itself.
 - The lying-reader test did not use all the tools. Now it does.
+
+Two more reviewers read the corrected version the same day and found these:
+
+- A new account ending in the same four digits as the old one could be cleared by the phone call. Now the whole number has to be read out.
+- A picture laid over the old number, or a number with spaces around its dashes, was not seen. Now code notices both.
+- The saved number at a bank in another country passed. Now it is held.
+- A thief's phone number with words after it, such as "(24 hours)", was not recognised as printed. Now it is.
+- A new supplier could be saved without a phone number, and a later call to nowhere then counted. Now a call needs a full number.
+- A call about a photo cleared it even if the buyer had not looked at the photo again. Now they have to say that they compared the two.
+- An order number or a chat name could be taken for an account. Now they are left alone.
+- A mistyped digit in the call form was final. Now the call can be entered again, and both stay in the log.
 
 ## Spending
 

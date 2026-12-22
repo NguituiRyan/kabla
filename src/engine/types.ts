@@ -38,7 +38,8 @@ export interface SupplierRecord {
   name: string;
   aliases: string[];
   country: string;
-  accounts: { account: string; bank: string; payee: string; confirmed: string }[];
+  /** confirmed: the day of the phone call, empty when nobody has called. */
+  accounts: { account: string; bank: string; payee: string; confirmed: string; swift?: string }[];
   phone: string;
   emails: string[];
   paid_invoices: string[];
@@ -54,11 +55,12 @@ export type Entry =
   | { kind: "hidden_text"; source: Source }
   | { kind: "stray_account"; value: string; source: Source }
   /** Written by code before the model starts. text: it can read the paper. invoice: a PDF that calls itself an invoice, or a paper it can't read. */
-  | { kind: "scan"; doc: string; text: boolean; invoice: boolean; phones: string[] }
+  | { kind: "scan"; doc: string; text: boolean; invoice: boolean; phones: string[]; emails?: string[]; covered?: boolean }
   | { kind: "book"; query: string; record: SupplierRecord | null }
   | { kind: "company"; query: string; status: "found" | "not_found" | "unavailable"; name?: string; name_zh?: string; reg_no?: string; incorporated?: string; register: "live" | "test" }
   | { kind: "bank"; query: string; status: "licensed" | "not_on_register" | "unavailable" | "not_hong_kong"; name?: string; alerts: number; register: "live" | "test" | "none" }
-  | { kind: "call"; phone: string; from_book: boolean; last4: string; by: string; at: string };
+  /** last4: what the supplier read out, four digits or the whole number. compared: the caller also held it against the paper. */
+  | { kind: "call"; phone: string; from_book: boolean; last4: string; by: string; at: string; compared?: boolean };
 
 export type Severity = "hold" | "ask" | "note";
 export type Verdict = "hold" | "ask" | "clear" | "incomplete";
@@ -72,4 +74,8 @@ export interface Finding {
   settled?: string;
 }
 
-export interface Decision { verdict: Verdict; findings: Finding[]; todo: string[] }
+export interface Decision {
+  verdict: Verdict; findings: Finding[]; todo: string[];
+  /** Two different accounts end in the same four digits, so a call has to read out the whole number. */
+  whole?: boolean;
+}

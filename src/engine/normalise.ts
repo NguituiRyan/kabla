@@ -30,6 +30,14 @@ export function sameAccount(a: string, b: string): boolean {
 export const last4 = (account: string) => accountKey(account).slice(-4);
 export const mask = (account: string) => "•••• " + last4(account);
 
+/** The last eight digits at the end of every group of a printed number, so words, brackets or an extension after a phone number can't disguise it. */
+export function tails(raw: string): string[] {
+  return [...raw.normalize("NFKC").matchAll(/\d(?:[ \t().\/\u00a0\u2010-\u2015\u2212·-]{0,3}\d)*/g)].flatMap((m) => {
+    let all = "";
+    return (m[0].match(/\d+/g) ?? []).flatMap((g) => ((all += g).length >= 8 ? [all.slice(-8)] : []));
+  });
+}
+
 export function swiftCountry(raw: string): string | null {
   const s = raw.toUpperCase().replace(/\s/g, "");
   const m = /^[A-Z]{4}([A-Z]{2})[A-Z0-9]{2}([A-Z0-9]{3})?$/.exec(s);

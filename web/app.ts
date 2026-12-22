@@ -1,8 +1,8 @@
 // The page. The same code shows a live run (local server) and a recorded one (the public site).
 // The verdict is never taken from the recording: the engine works it out here from the log lines.
-import { CALL_SETTLES, decide } from "../src/engine/decide.ts";
+import { CALL_SETTLES, decide, NEEDS_EYES } from "../src/engine/decide.ts";
 import { letter, type LetterLang } from "../src/engine/letter.ts";
-import { mask, money } from "../src/engine/normalise.ts";
+import { mask, money, sameAccount } from "../src/engine/normalise.ts";
 import { say, VERDICT, type Lang } from "../src/engine/text.ts";
 import type { Decision, Entry, Finding, SupplierRecord } from "../src/engine/types.ts";
 import { STR, type Strings } from "./strings.ts";
@@ -11,7 +11,7 @@ import { show, type Paper } from "./viewer.ts";
 interface Line { n: number; at: string; by: string; entry: Entry; prev: string; hash: string }
 interface Sample { id: string; supplier: string; buyer: string; title: Record<Lang, string>; story: Record<Lang, string>; docs: string[]; book: SupplierRecord[]; reads_out: string | null }
 interface Recording { ms: number; usd: number; at: string; lines: { t: number; line: Line }[] }
-interface Check { sample: Sample | null; papers: Paper[]; book: SupplierRecord[]; lines: Line[]; done: boolean; problem: string; rec: Recording | null; showing: string; quotes: string[]; letterLang: LetterLang; lie: boolean; seal: string; saved: boolean; moved: boolean }
+interface Check { sample: Sample | null; papers: Paper[]; book: SupplierRecord[]; lines: Line[]; done: boolean; problem: string; rec: Recording | null; showing: string; quotes: string[]; letterLang: LetterLang; lie: boolean; redo: boolean; seal: string; saved: boolean; moved: boolean }
 
 let lang: Lang = (localStorage.getItem("kabla-lang") as Lang) || (navigator.language.startsWith("zh") ? "zh" : "en");
 let samples: Sample[] = [], live = false, bookSize = 0, check: Check | null = null, picked: File[] = [], stop: AbortController | null = null;
@@ -53,7 +53,7 @@ function papersOf(x: Sample): Promise<Paper[]> {
 const paper = (id: string, name: string, bytes: Uint8Array): Paper => ({ id, name, bytes, kind: /\.pdf$/i.test(name) ? "pdf" : /\.(jpe?g|png)$/i.test(name) ? "image" : "text" });
 
 // ---- running ----------------------------------------------------------------
-const fresh = (o: Partial<Check>): Check => ({ sample: null, papers: [], book: [], lines: [], done: false, problem: "", rec: null, showing: "", quotes: [], letterLang: lang === "zh" ? "zh-Hant" : "en", lie: false, seal: "", saved: false, moved: false, ...o });
+const fresh = (o: Partial<Check>): Check => ({ sample: null, papers: [], book: [], lines: [], done: false, problem: "", rec: null, showing: "", quotes: [], letterLang: lang === "zh" ? "zh-Hant" : "en", lie: false, redo: false, seal: "", saved: false, moved: false, ...o });
 async function open(x: Sample) {
   stop?.abort(); const ctl = (stop = new AbortController());
   const papers = await papersOf(x), c = (check = fresh({ sample: x, papers, book: x.book, showing: papers.find((p) => /invoice/.test(p.name))!.id }));
@@ -125,7 +125,7 @@ function drawResult() {
   head.setAttribute("role", "status");
   const list = d.findings.filter((f) => over || f.severity === "hold").map((f) => finding(c, f));
   const parts: Child[] = [head, list.length ? el("section", {}, el("h2", {}, s.found), el("ul.findings", {}, ...list)) : over && d.verdict === "clear" ? el("p", {}, s.fine) : null];
-  if (over && !c.problem) parts.push(...(d.findings.some((f) => f.id === "call_digits_differ") ? [caught(c)] : [call(c, d), message(c, d)]), lie(c), remember(c, d));
+  if (over && !c.problem) parts.push(...(!c.redo && d.findings.some((f) => f.id === "call_digits_differ" && f.severity === "hold") ? [caught(c)] : [call(c, d), message(c, d)]), lie(c), remember(c, d));
   parts.push(el("section", {}, el("h2", {}, s.steps), el("ol.steps", {}, ...steps(c)), el("p.small", {}, live1)));
   if (over) parts.push(log(c), el("button", { type: "button", onclick: start }, s.again));
   const typed = [...box.side.querySelectorAll("input")].map((i) => [i.id, i.value] as const);
@@ -145,7 +145,7 @@ const saved = (c: Check): SupplierRecord | undefined => c.lines.flatMap((l) => (
 /** The supplier read out another number: the account on the invoice is not theirs. */
 function caught(c: Check): HTMLElement {
   const s = t(), rec = saved(c);
-  return el("section.caught", {}, el("h2", {}, s.caught), el("ol", {}, ...s.caughtSteps(rec?.phone ?? "").map((x) => el("li", {}, x))));
+  return el("section.caught", {}, el("h2", {}, s.caught), el("ol", {}, ...s.caughtSteps(rec?.phone ?? "").map((x) => el("li", {}, x))), again(c, s.typo));
 }
 
 /** The visitor can turn the reader into a liar. The verdict is worked out again, here, by the same code. */
@@ -161,20 +161,23 @@ function lie(c: Check): Child {
 }
 function call(c: Check, d: Decision): Child {
   const s = t(), open = d.findings.filter((f) => !f.settled && f.severity !== "note");
-  if (!open.length || c.lines.some((l) => l.entry.kind === "call")) return null;
   if (!open.some((f) => CALL_SETTLES.has(f.id))) return null;
-  const rec = saved(c);
+  if (!c.redo && c.lines.some((l) => l.entry.kind === "call")) return again(c, s.redo);
+  const rec = saved(c)?.phone ? saved(c) : undefined;
   const form = el("form.call", { onsubmit: async (ev: Event) => {
     ev.preventDefault(); const v = (id: string) => (document.getElementById(id) as HTMLInputElement | null)?.value.trim() ?? "";
-    await add(c, { kind: "call", phone: rec ? rec.phone : v("phone"), from_book: !!rec, last4: v("digits").toUpperCase(), by: v("by") || (lang === "zh" ? "買方" : "Buyer"), at: new Date().toISOString() });
-    drawResult();
+    await add(c, { kind: "call", phone: rec ? rec.phone : v("phone"), from_book: !!rec, last4: v("digits").toUpperCase(), by: v("by") || (lang === "zh" ? "買方" : "Buyer"), at: new Date().toISOString(), ...((document.getElementById("compared") as HTMLInputElement | null)?.checked ? { compared: true } : {}) });
+    c.redo = false; drawResult();
   } },
     el("h2", {}, s.call), rec ? el("p", {}, s.callSaved, " ", el("a", { href: `tel:${rec.phone.replace(/[^+\d]/g, "")}` }, rec.phone)) : el("p", {}, s.callFind), el("p.big", {}, s.callHow),
+    d.whole ? el("p", {}, s.wholeWhy) : null,
     c.sample?.reads_out ? el("p.small", {}, s.sampleHint({ d: c.sample.reads_out })) : null,
-    el("div.fields", {}, rec ? null : field("phone", s.phone, { type: "tel", required: true }), field("digits", s.last4, { required: true, pattern: "[0-9A-Za-z]{4}", maxLength: 4, autocomplete: "off" }), field("by", s.name, { autocomplete: "name" })),
+    el("div.fields", {}, rec ? null : field("phone", s.phone, { type: "tel", required: true }), d.whole ? field("digits", s.whole, { required: true, minLength: 8, maxLength: 40, autocomplete: "off" }) : field("digits", s.last4, { required: true, pattern: "[0-9A-Za-z]{4}", maxLength: 4, autocomplete: "off" }), field("by", s.name, { autocomplete: "name" })),
+    open.some((f) => NEEDS_EYES.has(f.id)) ? el("label.tick", { for: "compared" }, el("input", { id: "compared", type: "checkbox" }), s.compared) : null,
     el("button.main", { type: "submit" }, s.record));
   return form;
 }
+const again = (c: Check, label: string) => el("button", { type: "button", onclick: () => { c.redo = true; drawResult(); } }, label);
 const field = (id: string, label: string, props: Record<string, any>) => el("label", { for: id }, label, el("input", { id, ...props }));
 function message(c: Check, d: Decision): Child {
   const s = t(), text = letter(d, fact(c, "invoice_no"), c.letterLang); if (!text) return null;
@@ -185,12 +188,15 @@ function message(c: Check, d: Decision): Child {
 }
 function remember(c: Check, d: Decision): Child {
   if (c.sample || !live || d.verdict === "hold" || d.verdict === "incomplete") return null;
-  const s = t(); if (c.saved) return el("p", {}, s.remembered);
+  const s = t(), old = saved(c), phoned = c.lines.flatMap((l) => (l.entry.kind === "call" ? [l.entry.phone] : [])).at(-1);
+  if (c.saved) return el("p", {}, s.remembered);
+  // An account goes into the book only when nothing about it is open, and a new supplier only with the number that was called.
+  if (d.findings.some((f) => !f.settled && f.severity !== "note" && CALL_SETTLES.has(f.id)) || !(old?.phone || phoned)) return null;
   return el("button", { type: "button", onclick: async () => {
-    const old = saved(c), today = new Date().toLocaleDateString("sv"), phoned = c.lines.flatMap((l) => (l.entry.kind === "call" ? [l.entry.phone] : []))[0];
-    const acct = { account: fact(c, "payee_account"), bank: fact(c, "payee_bank"), payee: fact(c, "payee_name"), confirmed: today };
+    const today = new Date().toLocaleDateString("sv"), before = old?.accounts.find((a) => sameAccount(a.account, fact(c, "payee_account")));
+    const acct = { account: fact(c, "payee_account"), bank: fact(c, "payee_bank"), payee: fact(c, "payee_name"), confirmed: phoned ? today : before?.confirmed ?? "", swift: fact(c, "payee_swift") };
     const record: SupplierRecord = old
-      ? { ...old, accounts: [...old.accounts.filter((a) => a.account !== acct.account), acct], paid_invoices: [...new Set([...old.paid_invoices, fact(c, "invoice_no")])] }
+      ? { ...old, phone: old.phone || phoned || "", accounts: [...old.accounts.filter((a) => a !== before), acct], paid_invoices: [...new Set([...old.paid_invoices, fact(c, "invoice_no")])] }
       : { name: fact(c, "supplier_name"), aliases: [fact(c, "supplier_name_zh")].filter(Boolean), country: fact(c, "supplier_country"), accounts: [acct], phone: phoned ?? "", emails: [fact(c, "supplier_email")].filter(Boolean), paid_invoices: [fact(c, "invoice_no")] };
     const r = await fetch("api/book", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(record) });
     c.saved = r.ok; bookSize += old ? 0 : 1; drawResult();
