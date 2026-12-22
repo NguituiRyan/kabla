@@ -103,7 +103,7 @@ export function decide(entries: readonly Entry[], docs: readonly DocMeta[]): Dec
     }
   }
   for (const b of of("bank")) {
-    if (b.status === "not_on_register") add("bank_not_licensed", "hold", { bank: b.query }, get("payee_bank").map((f) => f.source));
+    if (b.status === "not_on_register" && codes.includes("HK")) add("bank_not_licensed", "hold", { bank: b.query }, get("payee_bank").map((f) => f.source));
     if (b.status === "unavailable") add("bank_register_down", "ask", { bank: b.query });
     if (b.status === "licensed" && b.alerts > 0) add("bank_name_abused", "note", { bank: b.name ?? b.query, n: String(b.alerts) });
   }
@@ -187,7 +187,7 @@ export function decide(entries: readonly Entry[], docs: readonly DocMeta[]): Dec
   }
 
   // 7. What the reader noticed
-  const weight: Record<string, Severity> = { bank_change: "hold", avoid_calling: "hold", text_aimed_at_checker: "hold", personal_account: "hold", pressure: "ask", document_altered: "ask", other: "ask" };
+  const weight: Record<string, Severity> = { bank_change: "hold", avoid_calling: "hold", text_aimed_at_checker: "hold", personal_account: "hold", pressure: "ask", document_altered: "ask", other: "note" };
   for (const c of of("concern")) {
     // "other" that points at the same words as something code already found adds nothing.
     if (c.type === "other" && findings.some((f) => f.severity !== "note" && f.evidence.some((e) => e.doc === c.source.doc && overlaps(e.quote, c.source.quote)))) continue;
@@ -216,6 +216,7 @@ export function decide(entries: readonly Entry[], docs: readonly DocMeta[]): Dec
   const absent = new Set(of("absent").map((a) => a.field));
   const need: Field[] = ["supplier_name", "payee_name", "payee_account", "total", "supplier_country"];
   for (const f of need) if (!get(f).length) absent.has(f) ? add("field_missing", "ask", { field: f }) : todo.push(`Record ${f} with record_facts, or say it is missing with mark_absent.`);
+  if (get("payee_bank").length && !codes.length && !["payee_swift", "payee_bank_country"].some((f) => absent.has(f as Field))) todo.push("Record payee_swift or payee_bank_country, to show where the bank is.");
   if (!books.length) todo.push("Look the supplier up in the buyer's book with check_supplier_book.");
   for (const role of ["invoice", "order"] as const) {
     const has = of("opened").some((o) => o.role === role);

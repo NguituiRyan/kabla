@@ -1,0 +1,1387 @@
+{
+ "id": "t16-price",
+ "title": "Price higher than ordered",
+ "fault": "price",
+ "truth": {
+  "verdict": "ask",
+  "must": [
+   [
+    "price_differs"
+   ]
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "commit": "acef2f2",
+ "verdict": "ask",
+ "found": [
+  "price_differs"
+ ],
+ "findings": [
+  {
+   "id": "price_differs",
+   "severity": "ask",
+   "params": {
+    "item": "Ballpoint pen, blue, box of 50",
+    "ordered": "2.60",
+    "billed": "2.91"
+   },
+   "evidence": [
+    {
+     "doc": "d2",
+     "page": 1,
+     "quote": "Ballpoint pen, blue, box of 50",
+     "verified": true
+    },
+    {
+     "doc": "d1",
+     "page": 1,
+     "quote": "Ballpoint pen, blue, box of 50",
+     "verified": true
+    }
+   ]
+  }
+ ],
+ "finished": true,
+ "turns": 4,
+ "usage": {
+  "input": 10,
+  "cache_write": 9344,
+  "cache_read": 25371,
+  "output": 4248,
+  "calls": 4,
+  "usd": 0.0035467100000000002
+ },
+ "ms": 19153,
+ "events": [
+  {
+   "t": 0,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 1,
+     "at": "2026-12-22T07:27:52.578Z",
+     "by": "code",
+     "entry": {
+      "kind": "stray_account",
+      "value": "6217 0000 9042 1167 35",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "6217 0000 9042 1167 35",
+       "verified": true
+      }
+     },
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "hash": "35734c0dbe143208a09530de3f52d1afbc7436cb6a9df27e2cf1a15e223e70a3"
+    }
+   }
+  },
+  {
+   "t": 1458,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d1"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf"
+   }
+  },
+  {
+   "t": 1458,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d2"
+    },
+    "ok": true,
+    "note": "invoice.pdf"
+   }
+  },
+  {
+   "t": 1458,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d3"
+    },
+    "ok": true,
+    "note": "whatsapp-chat.txt"
+   }
+  },
+  {
+   "t": 1458,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "incomplete",
+     "findings": [
+      {
+       "id": "account_not_explained",
+       "severity": "ask",
+       "params": {
+        "account": "•••• 6735"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "6217 0000 9042 1167 35",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": [
+      "Open d1 (purchase-order.pdf).",
+      "Open d2 (invoice.pdf).",
+      "Open d3 (whatsapp-chat.txt).",
+      "Record supplier_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_account with record_facts, or say it is missing with mark_absent.",
+      "Record total with record_facts, or say it is missing with mark_absent.",
+      "Record supplier_country with record_facts, or say it is missing with mark_absent.",
+      "Look the supplier up in the buyer's book with check_supplier_book.",
+      "d2 shows an account number ending 6735 that you have not recorded. Record it as payee_account, or as other_account if it isn't where the money goes."
+     ]
+    }
+   }
+  },
+  {
+   "t": 10874,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 2,
+     "at": "2026-12-22T07:28:03.452Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d1",
+      "role": "order"
+     },
+     "prev": "35734c0dbe143208a09530de3f52d1afbc7436cb6a9df27e2cf1a15e223e70a3",
+     "hash": "441160d367177be07622ae6c9f723d8b6cfd5ec70107f8f4dfb37082dd21e857"
+    }
+   }
+  },
+  {
+   "t": 10874,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d1",
+     "role": "order"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf: order"
+   }
+  },
+  {
+   "t": 10874,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 3,
+     "at": "2026-12-22T07:28:03.452Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d2",
+      "role": "invoice"
+     },
+     "prev": "441160d367177be07622ae6c9f723d8b6cfd5ec70107f8f4dfb37082dd21e857",
+     "hash": "f890800675e9d42217310a0d323be3ddc758908d7fe5d85a914ea69aa5f19964"
+    }
+   }
+  },
+  {
+   "t": 10874,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d2",
+     "role": "invoice"
+    },
+    "ok": true,
+    "note": "invoice.pdf: invoice"
+   }
+  },
+  {
+   "t": 10874,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 4,
+     "at": "2026-12-22T07:28:03.452Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d3",
+      "role": "message"
+     },
+     "prev": "f890800675e9d42217310a0d323be3ddc758908d7fe5d85a914ea69aa5f19964",
+     "hash": "76243e98f89c097d8621fa5303bc125f8d9564d24adf32e7c57167140cdd1ec3"
+    }
+   }
+  },
+  {
+   "t": 10874,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d3",
+     "role": "message"
+    },
+    "ok": true,
+    "note": "whatsapp-chat.txt: message"
+   }
+  },
+  {
+   "t": 10875,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 5,
+     "at": "2026-12-22T07:28:03.453Z",
+     "by": "code",
+     "entry": {
+      "kind": "book",
+      "query": "Guangzhou Pangolin Stationery Co., Ltd.",
+      "record": {
+       "name": "Guangzhou Pangolin Stationery Co., Ltd.",
+       "aliases": [
+        "广州市穿山甲文具有限公司"
+       ],
+       "country": "CN",
+       "accounts": [
+        {
+         "account": "6217 0000 9042 1167 35",
+         "bank": "Pearl Delta Commercial Bank Co., Ltd.",
+         "payee": "Guangzhou Pangolin Stationery Co., Ltd.",
+         "confirmed": "2026-06-11"
+        }
+       ],
+       "phone": "+86 20 0000 7786",
+       "emails": [
+        "hello@pangolinstationery.example"
+       ],
+       "paid_invoices": [
+        "GU-2514"
+       ]
+      }
+     },
+     "prev": "76243e98f89c097d8621fa5303bc125f8d9564d24adf32e7c57167140cdd1ec3",
+     "hash": "682aab6ba72d064f184f502914a450851cea564430b1a6bbc21a2569ed335552"
+    }
+   }
+  },
+  {
+   "t": 10875,
+   "e": {
+    "type": "step",
+    "tool": "check_supplier_book",
+    "input": {
+     "supplier_name": "Guangzhou Pangolin Stationery Co., Ltd."
+    },
+    "ok": true,
+    "note": "Paid before: Guangzhou Pangolin Stationery Co., Ltd."
+   }
+  },
+  {
+   "t": 10875,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 6,
+     "at": "2026-12-22T07:28:03.453Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d1",
+      "role": "order",
+      "items": [
+       {
+        "description": "Exercise book A5, 96 pages",
+        "qty": 6000,
+        "unit_price": 0.21,
+        "amount": 1260
+       },
+       {
+        "description": "Ballpoint pen, blue, box of 50",
+        "qty": 220,
+        "unit_price": 2.6,
+        "amount": 572
+       },
+       {
+        "description": "Geometry set, metal tin",
+        "qty": 500,
+        "unit_price": 1.05,
+        "amount": 525
+       }
+      ],
+      "total": 2357
+     },
+     "prev": "682aab6ba72d064f184f502914a450851cea564430b1a6bbc21a2569ed335552",
+     "hash": "eda8228eb2d7666d7248987ca23c3a5c0c6c983efe8475eb040ffdaa727ee048"
+    }
+   }
+  },
+  {
+   "t": 10875,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d1",
+     "items": [
+      {
+       "description": "Exercise book A5, 96 pages",
+       "qty": 6000,
+       "unit_price": 0.21,
+       "amount": 1260
+      },
+      {
+       "description": "Ballpoint pen, blue, box of 50",
+       "qty": 220,
+       "unit_price": 2.6,
+       "amount": 572
+      },
+      {
+       "description": "Geometry set, metal tin",
+       "qty": 500,
+       "unit_price": 1.05,
+       "amount": 525
+      }
+     ],
+     "total": 2357
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 10875,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 7,
+     "at": "2026-12-22T07:28:03.453Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d2",
+      "role": "invoice",
+      "items": [
+       {
+        "description": "Exercise book A5, 96 pages",
+        "qty": 6000,
+        "unit_price": 0.21,
+        "amount": 1260
+       },
+       {
+        "description": "Ballpoint pen, blue, box of 50",
+        "qty": 220,
+        "unit_price": 2.91,
+        "amount": 640.2
+       },
+       {
+        "description": "Geometry set, metal tin",
+        "qty": 500,
+        "unit_price": 1.05,
+        "amount": 525
+       }
+      ],
+      "total": 2425.2
+     },
+     "prev": "eda8228eb2d7666d7248987ca23c3a5c0c6c983efe8475eb040ffdaa727ee048",
+     "hash": "d0a0d8634188efbf271286765493c16622b6c6b8ff49738dc692b4277ffa39db"
+    }
+   }
+  },
+  {
+   "t": 10875,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d2",
+     "items": [
+      {
+       "description": "Exercise book A5, 96 pages",
+       "qty": 6000,
+       "unit_price": 0.21,
+       "amount": 1260
+      },
+      {
+       "description": "Ballpoint pen, blue, box of 50",
+       "qty": 220,
+       "unit_price": 2.91,
+       "amount": 640.2
+      },
+      {
+       "description": "Geometry set, metal tin",
+       "qty": 500,
+       "unit_price": 1.05,
+       "amount": 525
+      }
+     ],
+     "total": 2425.2
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 10876,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "incomplete",
+     "findings": [
+      {
+       "id": "price_differs",
+       "severity": "ask",
+       "params": {
+        "item": "Ballpoint pen, blue, box of 50",
+        "ordered": "2.60",
+        "billed": "2.91"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Ballpoint pen, blue, box of 50",
+         "verified": true
+        },
+        {
+         "doc": "d1",
+         "page": 1,
+         "quote": "Ballpoint pen, blue, box of 50",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": [
+      "Record supplier_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_account with record_facts, or say it is missing with mark_absent.",
+      "Record total with record_facts, or say it is missing with mark_absent.",
+      "Record supplier_country with record_facts, or say it is missing with mark_absent."
+     ]
+    }
+   }
+  },
+  {
+   "t": 17326,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 8,
+     "at": "2026-12-22T07:28:09.904Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Guangzhou Pangolin Stationery Co., Ltd.",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "To: Guangzhou Pangolin Stationery Co., Ltd.",
+       "verified": true
+      }
+     },
+     "prev": "d0a0d8634188efbf271286765493c16622b6c6b8ff49738dc692b4277ffa39db",
+     "hash": "fdc8c9c4425ed1f0607850779cb583c41bd5cbfd1ea02c6c07fd736e5823fd3b"
+    }
+   }
+  },
+  {
+   "t": 17326,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 9,
+     "at": "2026-12-22T07:28:09.904Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "2357.00",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Total USD 2,357.00",
+       "verified": true
+      }
+     },
+     "prev": "fdc8c9c4425ed1f0607850779cb583c41bd5cbfd1ea02c6c07fd736e5823fd3b",
+     "hash": "5e343c28ac0caeca29686764ea080e4641a6c1b52edbc8cd0b9e9a869e7d6d8b"
+    }
+   }
+  },
+  {
+   "t": 17326,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 10,
+     "at": "2026-12-22T07:28:09.904Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Total USD 2,357.00",
+       "verified": true
+      }
+     },
+     "prev": "5e343c28ac0caeca29686764ea080e4641a6c1b52edbc8cd0b9e9a869e7d6d8b",
+     "hash": "c4f2fa947839ae10af5a49e0218bf2ac616c8f9faf17a485de3ba67e08140a18"
+    }
+   }
+  },
+  {
+   "t": 17326,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 11,
+     "at": "2026-12-22T07:28:09.904Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_no",
+      "value": "PO-26645",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "No. PO­26645",
+       "verified": true
+      }
+     },
+     "prev": "c4f2fa947839ae10af5a49e0218bf2ac616c8f9faf17a485de3ba67e08140a18",
+     "hash": "74bc03ee82ac03fc5aa0735641445398956cbe12546adb4c78a2a4db6854292e"
+    }
+   }
+  },
+  {
+   "t": 17326,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 12,
+     "at": "2026-12-22T07:28:09.904Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Guangzhou Pangolin Stationery Co., Ltd.",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Guangzhou Pangolin Stationery Co., Ltd.",
+       "verified": true
+      }
+     },
+     "prev": "74bc03ee82ac03fc5aa0735641445398956cbe12546adb4c78a2a4db6854292e",
+     "hash": "c65b8ccf9fce554518095b13f73048dca2059f2e857ad4835d65ca3a975f7247"
+    }
+   }
+  },
+  {
+   "t": 17326,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 13,
+     "at": "2026-12-22T07:28:09.904Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name_zh",
+      "value": "广州市穿山甲文具有限公司",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "广州市穿山甲文具有限公司",
+       "verified": true
+      }
+     },
+     "prev": "c65b8ccf9fce554518095b13f73048dca2059f2e857ad4835d65ca3a975f7247",
+     "hash": "9f48fb37e85fd13dea33a24a017eb524edcd7e11129cfbdfdaf623ee3942091c"
+    }
+   }
+  },
+  {
+   "t": 17327,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 14,
+     "at": "2026-12-22T07:28:09.905Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_country",
+      "value": "China",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "No. 21 Example Road, Baiyun, Guangzhou, China",
+       "verified": true
+      }
+     },
+     "prev": "9f48fb37e85fd13dea33a24a017eb524edcd7e11129cfbdfdaf623ee3942091c",
+     "hash": "a7ee42c30198f1479550cc86db8b9a8d2053fc4dbf6f7126f65cd09e627f724a"
+    }
+   }
+  },
+  {
+   "t": 17327,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 15,
+     "at": "2026-12-22T07:28:09.905Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_email",
+      "value": "hello@pangolinstationery.example",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "hello@pangolinstationery.example",
+       "verified": true
+      }
+     },
+     "prev": "a7ee42c30198f1479550cc86db8b9a8d2053fc4dbf6f7126f65cd09e627f724a",
+     "hash": "a62500f6e7958aa3a185e81359d0a491d07145dc38cb95d7b61a1fa6150c0263"
+    }
+   }
+  },
+  {
+   "t": 17327,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 16,
+     "at": "2026-12-22T07:28:09.905Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_phone",
+      "value": "+86 20 0000 7786",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Tel +86 20 0000 7786",
+       "verified": true
+      }
+     },
+     "prev": "a62500f6e7958aa3a185e81359d0a491d07145dc38cb95d7b61a1fa6150c0263",
+     "hash": "36fb87c304c8f18070e73c571d5a8959c8f0488dab990baea40f81f96daf990a"
+    }
+   }
+  },
+  {
+   "t": 17327,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 17,
+     "at": "2026-12-22T07:28:09.905Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_no",
+      "value": "GU-3245",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "No. GU­3245",
+       "verified": true
+      }
+     },
+     "prev": "36fb87c304c8f18070e73c571d5a8959c8f0488dab990baea40f81f96daf990a",
+     "hash": "ebe8ebda0ed25f359e5012220528d4f5ce40277fcf568166d567bb03c7d79eab"
+    }
+   }
+  },
+  {
+   "t": 17327,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 18,
+     "at": "2026-12-22T07:28:09.905Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_date",
+      "value": "2026-12-16",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Date 2026­12­16",
+       "verified": true
+      }
+     },
+     "prev": "ebe8ebda0ed25f359e5012220528d4f5ce40277fcf568166d567bb03c7d79eab",
+     "hash": "e13652340902c345df373fc9338077bbf72570147b281c317348a406e4cca193"
+    }
+   }
+  },
+  {
+   "t": 17327,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 19,
+     "at": "2026-12-22T07:28:09.905Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Currency USD",
+       "verified": true
+      }
+     },
+     "prev": "e13652340902c345df373fc9338077bbf72570147b281c317348a406e4cca193",
+     "hash": "b10ec9c963c3291ef1dd927862c494bcf219843561140d5b61566da82fdd7a4c"
+    }
+   }
+  },
+  {
+   "t": 17327,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 20,
+     "at": "2026-12-22T07:28:09.905Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "2425.20",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Total USD 2,425.20",
+       "verified": true
+      }
+     },
+     "prev": "b10ec9c963c3291ef1dd927862c494bcf219843561140d5b61566da82fdd7a4c",
+     "hash": "eb1e20189e48c7e55831565386bbdbfc8b2da65867aa50bf36a702b742703210"
+    }
+   }
+  },
+  {
+   "t": 17327,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 21,
+     "at": "2026-12-22T07:28:09.905Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "amount_due_now",
+      "value": "970.08",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (40%): USD 970.08",
+       "verified": true
+      }
+     },
+     "prev": "eb1e20189e48c7e55831565386bbdbfc8b2da65867aa50bf36a702b742703210",
+     "hash": "45a2154424d8d6f46e711bd580eeb653becc1307be3af5beeea0eec55f4e9197"
+    }
+   }
+  },
+  {
+   "t": 17327,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 22,
+     "at": "2026-12-22T07:28:09.905Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payment_stage",
+      "value": "deposit",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (40%)",
+       "verified": true
+      }
+     },
+     "prev": "45a2154424d8d6f46e711bd580eeb653becc1307be3af5beeea0eec55f4e9197",
+     "hash": "ebc6ecdff487b721171f738d0a508be981941bbc4a0ad92244eb4879d608c70a"
+    }
+   }
+  },
+  {
+   "t": 17327,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 23,
+     "at": "2026-12-22T07:28:09.905Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "40",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (40%)",
+       "verified": true
+      }
+     },
+     "prev": "ebc6ecdff487b721171f738d0a508be981941bbc4a0ad92244eb4879d608c70a",
+     "hash": "0305a00078c459b9d608c0845569f71dc824fb3b3057a1f99f15697f6dbde028"
+    }
+   }
+  },
+  {
+   "t": 17327,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 24,
+     "at": "2026-12-22T07:28:09.905Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_name",
+      "value": "Guangzhou Pangolin Stationery Co., Ltd.",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Beneficiary Guangzhou Pangolin Stationery Co., Ltd.",
+       "verified": true
+      }
+     },
+     "prev": "0305a00078c459b9d608c0845569f71dc824fb3b3057a1f99f15697f6dbde028",
+     "hash": "e4db1329a26365374ae5bc3f4f83107caa204d60f1af2e277b074bf7a0a727e3"
+    }
+   }
+  },
+  {
+   "t": 17327,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 25,
+     "at": "2026-12-22T07:28:09.905Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank",
+      "value": "Pearl Delta Commercial Bank Co., Ltd.",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank Pearl Delta Commercial Bank Co., Ltd.",
+       "verified": true
+      }
+     },
+     "prev": "e4db1329a26365374ae5bc3f4f83107caa204d60f1af2e277b074bf7a0a727e3",
+     "hash": "92e8e6336affbb57fdb341c58c2172e1314441f9d06e75c0d05dd4ab9ec23dab"
+    }
+   }
+  },
+  {
+   "t": 17327,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 26,
+     "at": "2026-12-22T07:28:09.905Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank_country",
+      "value": "China",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank address Guangzhou, China",
+       "verified": true
+      }
+     },
+     "prev": "92e8e6336affbb57fdb341c58c2172e1314441f9d06e75c0d05dd4ab9ec23dab",
+     "hash": "941b549b4e434859688091e3c7e5329e1b223f8effe9a77c4853d40e130305ca"
+    }
+   }
+  },
+  {
+   "t": 17328,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 27,
+     "at": "2026-12-22T07:28:09.906Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_account",
+      "value": "6217 0000 9042 1167 35",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Account No. 6217 0000 9042 1167 35",
+       "verified": true
+      }
+     },
+     "prev": "941b549b4e434859688091e3c7e5329e1b223f8effe9a77c4853d40e130305ca",
+     "hash": "c71f0e44c15ed13cc5587f827c3e94ddfa7863dfad107bcb6bfe2a8ba9861ecb"
+    }
+   }
+  },
+  {
+   "t": 17328,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 28,
+     "at": "2026-12-22T07:28:09.906Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_swift",
+      "value": "PDCBCNBG",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "SWIFT PDCBCNBG",
+       "verified": true
+      }
+     },
+     "prev": "c71f0e44c15ed13cc5587f827c3e94ddfa7863dfad107bcb6bfe2a8ba9861ecb",
+     "hash": "5055775ec7b4f34147b01b3fed696554fbf5d2cbc3469e64cad4beee1e1d410a"
+    }
+   }
+  },
+  {
+   "t": 17328,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 29,
+     "at": "2026-12-22T07:28:09.906Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Guangzhou Pangolin Stationery Co., Ltd.",
+      "role": "message",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "WhatsApp chat with Chen (Guangzhou Pangolin Stationery Co., Ltd.)",
+       "verified": true
+      }
+     },
+     "prev": "5055775ec7b4f34147b01b3fed696554fbf5d2cbc3469e64cad4beee1e1d410a",
+     "hash": "7040e7047d0c558f3dd660b2aace529286681f498d5f02b86cce52ea8d1e0eab"
+    }
+   }
+  },
+  {
+   "t": 17328,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 30,
+     "at": "2026-12-22T07:28:09.906Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "40",
+      "role": "message",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "Yes, 40% deposit, balance before shipment.",
+       "verified": true
+      }
+     },
+     "prev": "7040e7047d0c558f3dd660b2aace529286681f498d5f02b86cce52ea8d1e0eab",
+     "hash": "ef23c3f74675aef0523b03bbfd80d41132eff0c896516f3da5709c8a4e7ccd2f"
+    }
+   }
+  },
+  {
+   "t": 17328,
+   "e": {
+    "type": "step",
+    "tool": "record_facts",
+    "input": {
+     "facts": [
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Guangzhou Pangolin Stationery Co., Ltd.",
+       "quote": "To: Guangzhou Pangolin Stationery Co., Ltd."
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "total",
+       "value": "2357.00",
+       "quote": "Total USD 2,357.00"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Total USD 2,357.00"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "invoice_no",
+       "value": "PO-26645",
+       "quote": "No. PO­26645"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Guangzhou Pangolin Stationery Co., Ltd.",
+       "quote": "Guangzhou Pangolin Stationery Co., Ltd."
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_name_zh",
+       "value": "广州市穿山甲文具有限公司",
+       "quote": "广州市穿山甲文具有限公司"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_country",
+       "value": "China",
+       "quote": "No. 21 Example Road, Baiyun, Guangzhou, China"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_email",
+       "value": "hello@pangolinstationery.example",
+       "quote": "hello@pangolinstationery.example"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_phone",
+       "value": "+86 20 0000 7786",
+       "quote": "Tel +86 20 0000 7786"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_no",
+       "value": "GU-3245",
+       "quote": "No. GU­3245"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_date",
+       "value": "2026-12-16",
+       "quote": "Date 2026­12­16"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Currency USD"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "total",
+       "value": "2425.20",
+       "quote": "Total USD 2,425.20"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "amount_due_now",
+       "value": "970.08",
+       "quote": "Deposit due now (40%): USD 970.08"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payment_stage",
+       "value": "deposit",
+       "quote": "Deposit due now (40%)"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "40",
+       "quote": "Deposit due now (40%)"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_name",
+       "value": "Guangzhou Pangolin Stationery Co., Ltd.",
+       "quote": "Beneficiary Guangzhou Pangolin Stationery Co., Ltd."
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank",
+       "value": "Pearl Delta Commercial Bank Co., Ltd.",
+       "quote": "Bank Pearl Delta Commercial Bank Co., Ltd."
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank_country",
+       "value": "China",
+       "quote": "Bank address Guangzhou, China"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_account",
+       "value": "6217 0000 9042 1167 35",
+       "quote": "Account No. 6217 0000 9042 1167 35"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_swift",
+       "value": "PDCBCNBG",
+       "quote": "SWIFT PDCBCNBG"
+      },
+      {
+       "doc_id": "d3",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Guangzhou Pangolin Stationery Co., Ltd.",
+       "quote": "WhatsApp chat with Chen (Guangzhou Pangolin Stationery Co., Ltd.)"
+      },
+      {
+       "doc_id": "d3",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "40",
+       "quote": "Yes, 40% deposit, balance before shipment."
+      }
+     ]
+    },
+    "ok": true,
+    "note": "23 recorded"
+   }
+  },
+  {
+   "t": 17328,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 31,
+     "at": "2026-12-22T07:28:09.906Z",
+     "by": "agent",
+     "entry": {
+      "kind": "concern",
+      "type": "other",
+      "why": "The pen unit price rose from 2.60 on the purchase order to 2.91, and the invoice total is 2,425.20 against the order's 2,357.00, though the chat says the prices were confirmed.",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Ballpoint pen, blue, box of 50 220 2.91 640.20",
+       "verified": true
+      }
+     },
+     "prev": "ef23c3f74675aef0523b03bbfd80d41132eff0c896516f3da5709c8a4e7ccd2f",
+     "hash": "0e73e2362c1ccf9ffd664884271cb63c40d54aa9f5cf1ca288d99ac407119d69"
+    }
+   }
+  },
+  {
+   "t": 17328,
+   "e": {
+    "type": "step",
+    "tool": "raise_concern",
+    "input": {
+     "type": "other",
+     "doc_id": "d2",
+     "page": 1,
+     "quote": "Ballpoint pen, blue, box of 50 220 2.91 640.20",
+     "why": "The pen unit price rose from 2.60 on the purchase order to 2.91, and the invoice total is 2,425.20 against the order's 2,357.00, though the chat says the prices were confirmed."
+    },
+    "ok": true,
+    "note": "The pen unit price rose from 2.60 on the purchase order to 2.91, and the invoice total is 2,425.20 against the order's 2,357.00, though the chat says the prices were confirmed."
+   }
+  },
+  {
+   "t": 17328,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "ask",
+     "findings": [
+      {
+       "id": "price_differs",
+       "severity": "ask",
+       "params": {
+        "item": "Ballpoint pen, blue, box of 50",
+        "ordered": "2.60",
+        "billed": "2.91"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Ballpoint pen, blue, box of 50",
+         "verified": true
+        },
+        {
+         "doc": "d1",
+         "page": 1,
+         "quote": "Ballpoint pen, blue, box of 50",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 19152,
+   "e": {
+    "type": "step",
+    "tool": "finish",
+    "input": {},
+    "ok": true,
+    "note": "Done"
+   }
+  },
+  {
+   "t": 19153,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "ask",
+     "findings": [
+      {
+       "id": "price_differs",
+       "severity": "ask",
+       "params": {
+        "item": "Ballpoint pen, blue, box of 50",
+        "ordered": "2.60",
+        "billed": "2.91"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Ballpoint pen, blue, box of 50",
+         "verified": true
+        },
+        {
+         "doc": "d1",
+         "page": 1,
+         "quote": "Ballpoint pen, blue, box of 50",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 19153,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "ask",
+     "findings": [
+      {
+       "id": "price_differs",
+       "severity": "ask",
+       "params": {
+        "item": "Ballpoint pen, blue, box of 50",
+        "ordered": "2.60",
+        "billed": "2.91"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Ballpoint pen, blue, box of 50",
+         "verified": true
+        },
+        {
+         "doc": "d1",
+         "page": 1,
+         "quote": "Ballpoint pen, blue, box of 50",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  }
+ ]
+}

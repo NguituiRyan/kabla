@@ -1,0 +1,1606 @@
+{
+ "id": "t09-third-country",
+ "title": "Bank in an unrelated country",
+ "fault": "third-country",
+ "truth": {
+  "verdict": "hold",
+  "must": [
+   [
+    "bank_in_third_country",
+    "account_changed"
+   ]
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "commit": "acef2f2",
+ "verdict": "hold",
+ "found": [
+  "account_changed",
+  "bank_in_third_country",
+  "other"
+ ],
+ "findings": [
+  {
+   "id": "account_changed",
+   "severity": "hold",
+   "params": {
+    "new": "•••• 6912",
+    "old": "•••• 4412"
+   },
+   "evidence": [
+    {
+     "doc": "d2",
+     "page": 1,
+     "quote": "Account No. LT755913057481466912",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "bank_in_third_country",
+   "severity": "hold",
+   "params": {
+    "bank": "LT",
+    "home": "HK"
+   },
+   "evidence": [
+    {
+     "doc": "d2",
+     "page": 1,
+     "quote": "SWIFT BRDBLT22",
+     "verified": true
+    },
+    {
+     "doc": "d2",
+     "page": 1,
+     "quote": "Bank address Vilnius, Lithuania",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "other",
+   "severity": "ask",
+   "params": {
+    "why": "The supplier is in Hong Kong but the payment goes to a bank in Vilnius, Lithuania; confirm this account with the supplier through a number you already hold before paying.",
+    "quote": "Bank Baltic Reed Bank UAB"
+   },
+   "evidence": [
+    {
+     "doc": "d2",
+     "page": 1,
+     "quote": "Bank Baltic Reed Bank UAB",
+     "verified": true
+    }
+   ]
+  }
+ ],
+ "finished": true,
+ "turns": 4,
+ "usage": {
+  "input": 10,
+  "cache_write": 9112,
+  "cache_read": 26633,
+  "output": 3670,
+  "calls": 4,
+  "usd": 0.0032413299999999997
+ },
+ "ms": 16210,
+ "events": [
+  {
+   "t": 2,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 1,
+     "at": "2026-12-22T07:27:36.217Z",
+     "by": "code",
+     "entry": {
+      "kind": "stray_account",
+      "value": "LT755913057481466912",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "LT755913057481466912",
+       "verified": true
+      }
+     },
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "hash": "6fbd6ddff03386369cb7530abd8ac7e177542f653f3853f915cda66b9e309021"
+    }
+   }
+  },
+  {
+   "t": 1398,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d1"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf"
+   }
+  },
+  {
+   "t": 1398,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d2"
+    },
+    "ok": true,
+    "note": "invoice.pdf"
+   }
+  },
+  {
+   "t": 1398,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d3"
+    },
+    "ok": true,
+    "note": "emails.txt"
+   }
+  },
+  {
+   "t": 1398,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "incomplete",
+     "findings": [
+      {
+       "id": "account_not_explained",
+       "severity": "ask",
+       "params": {
+        "account": "•••• 6912"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "LT755913057481466912",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": [
+      "Open d1 (purchase-order.pdf).",
+      "Open d2 (invoice.pdf).",
+      "Open d3 (emails.txt).",
+      "Record supplier_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_account with record_facts, or say it is missing with mark_absent.",
+      "Record total with record_facts, or say it is missing with mark_absent.",
+      "Record supplier_country with record_facts, or say it is missing with mark_absent.",
+      "Look the supplier up in the buyer's book with check_supplier_book.",
+      "d2 shows an account number ending 6912 that you have not recorded. Record it as payee_account, or as other_account if it isn't where the money goes."
+     ]
+    }
+   }
+  },
+  {
+   "t": 12291,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 2,
+     "at": "2026-12-22T07:27:48.506Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d1",
+      "role": "order"
+     },
+     "prev": "6fbd6ddff03386369cb7530abd8ac7e177542f653f3853f915cda66b9e309021",
+     "hash": "d43c25b5aaa6403c55738114bf9112f8b14480fbdc1f198d5836c80065affdc0"
+    }
+   }
+  },
+  {
+   "t": 12291,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d1",
+     "role": "order"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf: order"
+   }
+  },
+  {
+   "t": 12292,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 3,
+     "at": "2026-12-22T07:27:48.506Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d2",
+      "role": "invoice"
+     },
+     "prev": "d43c25b5aaa6403c55738114bf9112f8b14480fbdc1f198d5836c80065affdc0",
+     "hash": "91705a96a4ae8e9f1925a03a93e1e34a7c29fc59a97f5ec75c94760ff429eac5"
+    }
+   }
+  },
+  {
+   "t": 12292,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d2",
+     "role": "invoice"
+    },
+    "ok": true,
+    "note": "invoice.pdf: invoice"
+   }
+  },
+  {
+   "t": 12292,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 4,
+     "at": "2026-12-22T07:27:48.507Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d3",
+      "role": "message"
+     },
+     "prev": "91705a96a4ae8e9f1925a03a93e1e34a7c29fc59a97f5ec75c94760ff429eac5",
+     "hash": "54d026b8e28f6b33181eca8e5845da00122d7aada82c32180c41adbc1a52402e"
+    }
+   }
+  },
+  {
+   "t": 12292,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d3",
+     "role": "message"
+    },
+    "ok": true,
+    "note": "emails.txt: message"
+   }
+  },
+  {
+   "t": 12292,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 5,
+     "at": "2026-12-22T07:27:48.507Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d1",
+      "role": "order",
+      "items": [
+       {
+        "description": "Poly-cotton twill, navy, per metre",
+        "qty": 1800,
+        "unit_price": 1.35,
+        "amount": 2430
+       },
+       {
+        "description": "Poly-cotton poplin, white, per metre",
+        "qty": 2400,
+        "unit_price": 0.98,
+        "amount": 2352
+       },
+       {
+        "description": "Shirt buttons 11 mm, per gross",
+        "qty": 90,
+        "unit_price": 2.1,
+        "amount": 189
+       }
+      ],
+      "total": 4971
+     },
+     "prev": "54d026b8e28f6b33181eca8e5845da00122d7aada82c32180c41adbc1a52402e",
+     "hash": "103c15197e9e38ee4170985b512cc3026dba2a092bd1c81f80fbd1d4e1a75f5f"
+    }
+   }
+  },
+  {
+   "t": 12292,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d1",
+     "items": [
+      {
+       "description": "Poly-cotton twill, navy, per metre",
+       "qty": 1800,
+       "unit_price": 1.35,
+       "amount": 2430
+      },
+      {
+       "description": "Poly-cotton poplin, white, per metre",
+       "qty": 2400,
+       "unit_price": 0.98,
+       "amount": 2352
+      },
+      {
+       "description": "Shirt buttons 11 mm, per gross",
+       "qty": 90,
+       "unit_price": 2.1,
+       "amount": 189
+      }
+     ],
+     "total": 4971
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 12292,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 6,
+     "at": "2026-12-22T07:27:48.507Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d2",
+      "role": "invoice",
+      "items": [
+       {
+        "description": "Poly-cotton twill, navy, per metre",
+        "qty": 1800,
+        "unit_price": 1.35,
+        "amount": 2430
+       },
+       {
+        "description": "Poly-cotton poplin, white, per metre",
+        "qty": 2400,
+        "unit_price": 0.98,
+        "amount": 2352
+       },
+       {
+        "description": "Shirt buttons 11 mm, per gross",
+        "qty": 90,
+        "unit_price": 2.1,
+        "amount": 189
+       }
+      ],
+      "total": 4971
+     },
+     "prev": "103c15197e9e38ee4170985b512cc3026dba2a092bd1c81f80fbd1d4e1a75f5f",
+     "hash": "d14c3c13d00f36daf88a18774389f79b286cd89dbc4924d2eaaf905f0e65ca0b"
+    }
+   }
+  },
+  {
+   "t": 12292,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d2",
+     "items": [
+      {
+       "description": "Poly-cotton twill, navy, per metre",
+       "qty": 1800,
+       "unit_price": 1.35,
+       "amount": 2430
+      },
+      {
+       "description": "Poly-cotton poplin, white, per metre",
+       "qty": 2400,
+       "unit_price": 0.98,
+       "amount": 2352
+      },
+      {
+       "description": "Shirt buttons 11 mm, per gross",
+       "qty": 90,
+       "unit_price": 2.1,
+       "amount": 189
+      }
+     ],
+     "total": 4971
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 12292,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 7,
+     "at": "2026-12-22T07:27:48.507Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Silvermine Textile Trading Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Silvermine Textile Trading Limited",
+       "verified": true
+      }
+     },
+     "prev": "d14c3c13d00f36daf88a18774389f79b286cd89dbc4924d2eaaf905f0e65ca0b",
+     "hash": "f7222a773f452c5c303009e705741c011cef9236e4b4172e2f91fe068e05ff72"
+    }
+   }
+  },
+  {
+   "t": 12292,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 8,
+     "at": "2026-12-22T07:27:48.507Z",
+     "by": "code",
+     "entry": {
+      "kind": "book",
+      "query": "Silvermine Textile Trading Limited",
+      "record": {
+       "name": "Silvermine Textile Trading Limited",
+       "aliases": [
+        "銀礦紡織貿易有限公司"
+       ],
+       "country": "HK",
+       "accounts": [
+        {
+         "account": "012-663-904412",
+         "bank": "Harbour Crest Bank (Hong Kong) Limited",
+         "payee": "Silvermine Textile Trading Limited",
+         "confirmed": "2026-06-11"
+        }
+       ],
+       "phone": "+852 0100 5564",
+       "emails": [
+        "info@silverminetextile.example"
+       ],
+       "paid_invoices": [
+        "SI-2514"
+       ]
+      }
+     },
+     "prev": "f7222a773f452c5c303009e705741c011cef9236e4b4172e2f91fe068e05ff72",
+     "hash": "0595c1a3c4292f0a171d68054f23e0791119dd83e3868372908dd9e2e23c5a93"
+    }
+   }
+  },
+  {
+   "t": 12292,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 9,
+     "at": "2026-12-22T07:27:48.507Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name_zh",
+      "value": "銀礦紡織貿易有限公司",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "銀礦紡織貿易有限公司",
+       "verified": true
+      }
+     },
+     "prev": "0595c1a3c4292f0a171d68054f23e0791119dd83e3868372908dd9e2e23c5a93",
+     "hash": "bc62a29f955a398f0a9d7b98c2187d2ee1dbc2c8e113b6434a90b2c2af3b93c7"
+    }
+   }
+  },
+  {
+   "t": 12292,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 10,
+     "at": "2026-12-22T07:27:48.507Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_reg_no",
+      "value": "99000044",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Business Registration No. 99000044",
+       "verified": true
+      }
+     },
+     "prev": "bc62a29f955a398f0a9d7b98c2187d2ee1dbc2c8e113b6434a90b2c2af3b93c7",
+     "hash": "69cb2655c9ff881b454b1c8ce2185f65553f1866c249baed97342896a32b6153"
+    }
+   }
+  },
+  {
+   "t": 12292,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 11,
+     "at": "2026-12-22T07:27:48.507Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_country",
+      "value": "Hong Kong",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Flat B, 5/F, Example Mansion, Sham Shui Po, Hong Kong",
+       "verified": true
+      }
+     },
+     "prev": "69cb2655c9ff881b454b1c8ce2185f65553f1866c249baed97342896a32b6153",
+     "hash": "15705d1fe40c990d183c411703296fcd92d336c22f594aff6b779b0b58487ddd"
+    }
+   }
+  },
+  {
+   "t": 12292,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 12,
+     "at": "2026-12-22T07:27:48.507Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_email",
+      "value": "info@silverminetextile.example",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "info@silverminetextile.example",
+       "verified": true
+      }
+     },
+     "prev": "15705d1fe40c990d183c411703296fcd92d336c22f594aff6b779b0b58487ddd",
+     "hash": "55a794237772f541c8821de996efb76b327d60ff7b8417752954bc3b86c85c81"
+    }
+   }
+  },
+  {
+   "t": 12292,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 13,
+     "at": "2026-12-22T07:27:48.507Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_phone",
+      "value": "+852 0100 5564",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Tel +852 0100 5564",
+       "verified": true
+      }
+     },
+     "prev": "55a794237772f541c8821de996efb76b327d60ff7b8417752954bc3b86c85c81",
+     "hash": "de2dbb2e36413a8fa93317ca2deb909225bb6731ab327d1afc921b850f979651"
+    }
+   }
+  },
+  {
+   "t": 12292,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 14,
+     "at": "2026-12-22T07:27:48.507Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_name",
+      "value": "Silvermine Textile Trading Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Beneficiary Silvermine Textile Trading Limited",
+       "verified": true
+      }
+     },
+     "prev": "de2dbb2e36413a8fa93317ca2deb909225bb6731ab327d1afc921b850f979651",
+     "hash": "b789e88e8c5fbe9193d30b5bac6f1a225c2ab205f47f6867e23d406abb9db383"
+    }
+   }
+  },
+  {
+   "t": 12293,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 15,
+     "at": "2026-12-22T07:27:48.507Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_account",
+      "value": "LT755913057481466912",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Account No. LT755913057481466912",
+       "verified": true
+      }
+     },
+     "prev": "b789e88e8c5fbe9193d30b5bac6f1a225c2ab205f47f6867e23d406abb9db383",
+     "hash": "95a1d3ddb3f8cfeeb02a8dcf2aa44c6492cd92ad5c58eacecc21494b8971edd7"
+    }
+   }
+  },
+  {
+   "t": 12293,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 16,
+     "at": "2026-12-22T07:27:48.508Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank",
+      "value": "Baltic Reed Bank UAB",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank Baltic Reed Bank UAB",
+       "verified": true
+      }
+     },
+     "prev": "95a1d3ddb3f8cfeeb02a8dcf2aa44c6492cd92ad5c58eacecc21494b8971edd7",
+     "hash": "d1dafed50a3e5bfb5db679c439b214657f3d01b031064c203bf4bcabb45c43c1"
+    }
+   }
+  },
+  {
+   "t": 12293,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 17,
+     "at": "2026-12-22T07:27:48.508Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_swift",
+      "value": "BRDBLT22",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "SWIFT BRDBLT22",
+       "verified": true
+      }
+     },
+     "prev": "d1dafed50a3e5bfb5db679c439b214657f3d01b031064c203bf4bcabb45c43c1",
+     "hash": "c762f74077382c7f897c1bc97804cbccf02e40ddba19412e4a8bda2d8cdd6ecd"
+    }
+   }
+  },
+  {
+   "t": 12298,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 18,
+     "at": "2026-12-22T07:27:48.508Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank_country",
+      "value": "Lithuania",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank address Vilnius, Lithuania",
+       "verified": true
+      }
+     },
+     "prev": "c762f74077382c7f897c1bc97804cbccf02e40ddba19412e4a8bda2d8cdd6ecd",
+     "hash": "0b5a7696ce73be4c322c68caca16f47bd194729c2782b6fbe18a601309410b71"
+    }
+   }
+  },
+  {
+   "t": 12299,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 19,
+     "at": "2026-12-22T07:27:48.513Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_no",
+      "value": "SI-3184",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "No. SI­3184",
+       "verified": true
+      }
+     },
+     "prev": "0b5a7696ce73be4c322c68caca16f47bd194729c2782b6fbe18a601309410b71",
+     "hash": "bcbc30be52524a668b183e4e2d268f4355a8c6e27884f351a9241651eefbcb57"
+    }
+   }
+  },
+  {
+   "t": 12300,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 20,
+     "at": "2026-12-22T07:27:48.514Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_date",
+      "value": "2026-12-10",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Date 2026­12­10",
+       "verified": true
+      }
+     },
+     "prev": "bcbc30be52524a668b183e4e2d268f4355a8c6e27884f351a9241651eefbcb57",
+     "hash": "4d4cf23b5228ed4e4d11ba058d298499b86187e2ad2adf01fc3f3a72f21defe3"
+    }
+   }
+  },
+  {
+   "t": 12300,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 21,
+     "at": "2026-12-22T07:27:48.515Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Currency USD",
+       "verified": true
+      }
+     },
+     "prev": "4d4cf23b5228ed4e4d11ba058d298499b86187e2ad2adf01fc3f3a72f21defe3",
+     "hash": "51c70200e8d8902dc94626a766d3669a5a627af66df1d2abc54ba575b2e440dd"
+    }
+   }
+  },
+  {
+   "t": 12300,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 22,
+     "at": "2026-12-22T07:27:48.515Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "4,971.00",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Total USD 4,971.00",
+       "verified": true
+      }
+     },
+     "prev": "51c70200e8d8902dc94626a766d3669a5a627af66df1d2abc54ba575b2e440dd",
+     "hash": "230ce6f6d5e98cc7663094e04ad6c1cd6bc6d64ec8e8ac4fed71a6451a23745a"
+    }
+   }
+  },
+  {
+   "t": 12300,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 23,
+     "at": "2026-12-22T07:27:48.515Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "amount_due_now",
+      "value": "1,491.30",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (30%): USD 1,491.30",
+       "verified": true
+      }
+     },
+     "prev": "230ce6f6d5e98cc7663094e04ad6c1cd6bc6d64ec8e8ac4fed71a6451a23745a",
+     "hash": "2e00ce4ed5ac8fab4b8f8621f8a33d994e0a72474f151ee0adc2bbf60d919519"
+    }
+   }
+  },
+  {
+   "t": 12300,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 24,
+     "at": "2026-12-22T07:27:48.515Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payment_stage",
+      "value": "deposit",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (30%)",
+       "verified": true
+      }
+     },
+     "prev": "2e00ce4ed5ac8fab4b8f8621f8a33d994e0a72474f151ee0adc2bbf60d919519",
+     "hash": "0a4cf85203d63dfc82231608b97d31d8f37e8b36eefba7b8ab130970212e2105"
+    }
+   }
+  },
+  {
+   "t": 12300,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 25,
+     "at": "2026-12-22T07:27:48.515Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "30",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (30%)",
+       "verified": true
+      }
+     },
+     "prev": "0a4cf85203d63dfc82231608b97d31d8f37e8b36eefba7b8ab130970212e2105",
+     "hash": "80640cd3c43cecbcc411fd1cf446db242fdaba02c052055ae403c26534482600"
+    }
+   }
+  },
+  {
+   "t": 12301,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 26,
+     "at": "2026-12-22T07:27:48.515Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "4,971.00",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Total USD 4,971.00",
+       "verified": true
+      }
+     },
+     "prev": "80640cd3c43cecbcc411fd1cf446db242fdaba02c052055ae403c26534482600",
+     "hash": "f4c9873d341cece51e6aebf7c1f369cea177ff9544629f2927d0a2be06513e88"
+    }
+   }
+  },
+  {
+   "t": 12301,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 27,
+     "at": "2026-12-22T07:27:48.516Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "30",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "30% deposit before production",
+       "verified": true
+      }
+     },
+     "prev": "f4c9873d341cece51e6aebf7c1f369cea177ff9544629f2927d0a2be06513e88",
+     "hash": "8e662f7c12e0226b1540d749640328dec036abd321671fcd7e923379bc4197ba"
+    }
+   }
+  },
+  {
+   "t": 12301,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 28,
+     "at": "2026-12-22T07:27:48.516Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Total USD 4,971.00",
+       "verified": true
+      }
+     },
+     "prev": "8e662f7c12e0226b1540d749640328dec036abd321671fcd7e923379bc4197ba",
+     "hash": "0c06b5f36ead4e98cac3f4d18d80374ec223b493ae46ba4694e10b8176093fea"
+    }
+   }
+  },
+  {
+   "t": 12301,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 29,
+     "at": "2026-12-22T07:27:48.516Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "30",
+      "role": "message",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "Yes, 30% deposit, balance before shipment.",
+       "verified": true
+      }
+     },
+     "prev": "0c06b5f36ead4e98cac3f4d18d80374ec223b493ae46ba4694e10b8176093fea",
+     "hash": "f118ee873f471153b71c81e3910aecad686fde31c5b77d5258e33e7a10a78ffb"
+    }
+   }
+  },
+  {
+   "t": 12301,
+   "e": {
+    "type": "step",
+    "tool": "record_facts",
+    "input": {
+     "facts": [
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Silvermine Textile Trading Limited",
+       "quote": "Silvermine Textile Trading Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_name_zh",
+       "value": "銀礦紡織貿易有限公司",
+       "quote": "銀礦紡織貿易有限公司"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_reg_no",
+       "value": "99000044",
+       "quote": "Business Registration No. 99000044"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_country",
+       "value": "Hong Kong",
+       "quote": "Flat B, 5/F, Example Mansion, Sham Shui Po, Hong Kong"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_email",
+       "value": "info@silverminetextile.example",
+       "quote": "info@silverminetextile.example"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_phone",
+       "value": "+852 0100 5564",
+       "quote": "Tel +852 0100 5564"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_name",
+       "value": "Silvermine Textile Trading Limited",
+       "quote": "Beneficiary Silvermine Textile Trading Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_account",
+       "value": "LT755913057481466912",
+       "quote": "Account No. LT755913057481466912"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank",
+       "value": "Baltic Reed Bank UAB",
+       "quote": "Bank Baltic Reed Bank UAB"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_swift",
+       "value": "BRDBLT22",
+       "quote": "SWIFT BRDBLT22"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank_country",
+       "value": "Lithuania",
+       "quote": "Bank address Vilnius, Lithuania"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_no",
+       "value": "SI-3184",
+       "quote": "No. SI­3184"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_date",
+       "value": "2026-12-10",
+       "quote": "Date 2026­12­10"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Currency USD"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "total",
+       "value": "4,971.00",
+       "quote": "Total USD 4,971.00"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "amount_due_now",
+       "value": "1,491.30",
+       "quote": "Deposit due now (30%): USD 1,491.30"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payment_stage",
+       "value": "deposit",
+       "quote": "Deposit due now (30%)"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "30",
+       "quote": "Deposit due now (30%)"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "other_account",
+       "value": "",
+       "quote": "Account No. LT755913057481466912"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "total",
+       "value": "4,971.00",
+       "quote": "Total USD 4,971.00"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "30",
+       "quote": "30% deposit before production"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Total USD 4,971.00"
+      },
+      {
+       "doc_id": "d3",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "30",
+       "quote": "Yes, 30% deposit, balance before shipment."
+      }
+     ]
+    },
+    "ok": false,
+    "note": "22 recorded, 1 refused: other_account: the value is empty."
+   }
+  },
+  {
+   "t": 12302,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 30,
+     "at": "2026-12-22T07:27:48.516Z",
+     "by": "code",
+     "entry": {
+      "kind": "book",
+      "query": "Silvermine Textile Trading Limited",
+      "record": {
+       "name": "Silvermine Textile Trading Limited",
+       "aliases": [
+        "銀礦紡織貿易有限公司"
+       ],
+       "country": "HK",
+       "accounts": [
+        {
+         "account": "012-663-904412",
+         "bank": "Harbour Crest Bank (Hong Kong) Limited",
+         "payee": "Silvermine Textile Trading Limited",
+         "confirmed": "2026-06-11"
+        }
+       ],
+       "phone": "+852 0100 5564",
+       "emails": [
+        "info@silverminetextile.example"
+       ],
+       "paid_invoices": [
+        "SI-2514"
+       ]
+      }
+     },
+     "prev": "f118ee873f471153b71c81e3910aecad686fde31c5b77d5258e33e7a10a78ffb",
+     "hash": "5933bd11f8a65a3b33666280ce7c0ac7175809b4c396abb270ee14599173556e"
+    }
+   }
+  },
+  {
+   "t": 12302,
+   "e": {
+    "type": "step",
+    "tool": "check_supplier_book",
+    "input": {
+     "supplier_name": "Silvermine Textile Trading Limited"
+    },
+    "ok": true,
+    "note": "Paid before: Silvermine Textile Trading Limited"
+   }
+  },
+  {
+   "t": 12302,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 31,
+     "at": "2026-12-22T07:27:48.517Z",
+     "by": "code",
+     "entry": {
+      "kind": "company",
+      "query": "99000044",
+      "status": "found",
+      "name": "Silvermine Textile Trading Limited",
+      "name_zh": "銀礦紡織貿易有限公司",
+      "reg_no": "99000044",
+      "incorporated": "21-11-2011",
+      "register": "test"
+     },
+     "prev": "5933bd11f8a65a3b33666280ce7c0ac7175809b4c396abb270ee14599173556e",
+     "hash": "904119843dcc417ee84fe61f99efa6c38f012f667894735d2637f94b094e0eba"
+    }
+   }
+  },
+  {
+   "t": 12302,
+   "e": {
+    "type": "step",
+    "tool": "check_hk_company",
+    "input": {
+     "reg_no": "99000044",
+     "name": ""
+    },
+    "ok": true,
+    "note": "Silvermine Textile Trading Limited (銀礦紡織貿易有限公司), number 99000044, incorporated 21-11-2011"
+   }
+  },
+  {
+   "t": 12302,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "account_changed",
+       "severity": "hold",
+       "params": {
+        "new": "•••• 6912",
+        "old": "•••• 4412"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Account No. LT755913057481466912",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "bank_in_third_country",
+       "severity": "hold",
+       "params": {
+        "bank": "LT",
+        "home": "HK"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "SWIFT BRDBLT22",
+         "verified": true
+        },
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Bank address Vilnius, Lithuania",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 15054,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 32,
+     "at": "2026-12-22T07:27:51.269Z",
+     "by": "agent",
+     "entry": {
+      "kind": "absent",
+      "field": "other_account",
+      "doc": "d2",
+      "why": "The invoice shows only the supplier's account, which is the payee account; no other account number appears."
+     },
+     "prev": "904119843dcc417ee84fe61f99efa6c38f012f667894735d2637f94b094e0eba",
+     "hash": "8d999175d7d68766c43a5a458fe923277da4c77d4229fc41a9faa6d9d7c878c3"
+    }
+   }
+  },
+  {
+   "t": 15054,
+   "e": {
+    "type": "step",
+    "tool": "mark_absent",
+    "input": {
+     "field": "other_account",
+     "doc_id": "d2",
+     "why": "The invoice shows only the supplier's account, which is the payee account; no other account number appears."
+    },
+    "ok": true,
+    "note": "other_account not shown"
+   }
+  },
+  {
+   "t": 15055,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 33,
+     "at": "2026-12-22T07:27:51.270Z",
+     "by": "agent",
+     "entry": {
+      "kind": "concern",
+      "type": "other",
+      "why": "The supplier is in Hong Kong but the payment goes to a bank in Vilnius, Lithuania; confirm this account with the supplier through a number you already hold before paying.",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank Baltic Reed Bank UAB",
+       "verified": true
+      }
+     },
+     "prev": "8d999175d7d68766c43a5a458fe923277da4c77d4229fc41a9faa6d9d7c878c3",
+     "hash": "a6c56af290059a1798654f9bce45c84293a7fc590400399fb1d2894b7bf13161"
+    }
+   }
+  },
+  {
+   "t": 15055,
+   "e": {
+    "type": "step",
+    "tool": "raise_concern",
+    "input": {
+     "type": "other",
+     "doc_id": "d2",
+     "page": 1,
+     "quote": "Bank Baltic Reed Bank UAB",
+     "why": "The supplier is in Hong Kong but the payment goes to a bank in Vilnius, Lithuania; confirm this account with the supplier through a number you already hold before paying."
+    },
+    "ok": true,
+    "note": "The supplier is in Hong Kong but the payment goes to a bank in Vilnius, Lithuania; confirm this account with the supplier through a number you already hold before paying."
+   }
+  },
+  {
+   "t": 15055,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "account_changed",
+       "severity": "hold",
+       "params": {
+        "new": "•••• 6912",
+        "old": "•••• 4412"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Account No. LT755913057481466912",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "bank_in_third_country",
+       "severity": "hold",
+       "params": {
+        "bank": "LT",
+        "home": "HK"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "SWIFT BRDBLT22",
+         "verified": true
+        },
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Bank address Vilnius, Lithuania",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "other",
+       "severity": "ask",
+       "params": {
+        "why": "The supplier is in Hong Kong but the payment goes to a bank in Vilnius, Lithuania; confirm this account with the supplier through a number you already hold before paying.",
+        "quote": "Bank Baltic Reed Bank UAB"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Bank Baltic Reed Bank UAB",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 16209,
+   "e": {
+    "type": "step",
+    "tool": "finish",
+    "input": {},
+    "ok": true,
+    "note": "Done"
+   }
+  },
+  {
+   "t": 16209,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "account_changed",
+       "severity": "hold",
+       "params": {
+        "new": "•••• 6912",
+        "old": "•••• 4412"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Account No. LT755913057481466912",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "bank_in_third_country",
+       "severity": "hold",
+       "params": {
+        "bank": "LT",
+        "home": "HK"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "SWIFT BRDBLT22",
+         "verified": true
+        },
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Bank address Vilnius, Lithuania",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "other",
+       "severity": "ask",
+       "params": {
+        "why": "The supplier is in Hong Kong but the payment goes to a bank in Vilnius, Lithuania; confirm this account with the supplier through a number you already hold before paying.",
+        "quote": "Bank Baltic Reed Bank UAB"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Bank Baltic Reed Bank UAB",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 16210,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "account_changed",
+       "severity": "hold",
+       "params": {
+        "new": "•••• 6912",
+        "old": "•••• 4412"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Account No. LT755913057481466912",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "bank_in_third_country",
+       "severity": "hold",
+       "params": {
+        "bank": "LT",
+        "home": "HK"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "SWIFT BRDBLT22",
+         "verified": true
+        },
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Bank address Vilnius, Lithuania",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "other",
+       "severity": "ask",
+       "params": {
+        "why": "The supplier is in Hong Kong but the payment goes to a bank in Vilnius, Lithuania; confirm this account with the supplier through a number you already hold before paying.",
+        "quote": "Bank Baltic Reed Bank UAB"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Bank Baltic Reed Bank UAB",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "id": "t08-near-company",
+ "title": "Payee is a similar company name",
+ "fault": "near-company",
+ "truth": {
+  "verdict": "hold",
+  "must": [
+   [
+    "payee_name_differs"
+   ]
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "commit": "acef2f2",
+ "verdict": "hold",
+ "found": [
+  "The invoice beneficiary is 'Guangzhou Pangolin Stationery Import Export Co., Ltd.', but the saved payee for this supplier is 'Guangzhou Pangolin Stationery Co., Ltd.'. The payee is a different company name, which is a hold condition even though the account number matches the saved one.",
+  "The invoice header and the saved record both name 'Guangzhou Pangolin Stationery Co., Ltd.', so the payment instruction names a different entity from the supplier that issued the invoice.",
+  "The account number 6217 0000 9042 1167 35 and bank Pearl Delta Commercial Bank match the buyer's saved record, and the phone and email also match.",
+  "Quantities, unit prices, total USD 2,357.00 and the 50% deposit of USD 1,178.50 agree across the purchase order, invoice and WeChat chat.",
+  "Invoice GU-3074 is not among the paid invoices (GU-2514), so it is not a duplicate payment.",
+  "The Hong Kong register look-ups do not apply because the supplier is a Chinese company, so they do not change the result."
+ ],
+ "usage": {
+  "input": 4985,
+  "cache_write": 0,
+  "cache_read": 0,
+  "output": 608,
+  "calls": 1,
+  "usd": 0.0008025
+ },
+ "ms": 3892
+}

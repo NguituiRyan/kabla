@@ -1,0 +1,1471 @@
+{
+ "id": "t03-bank-change",
+ "title": "The seller says the bank changed",
+ "fault": "bank-change",
+ "truth": {
+  "verdict": "hold",
+  "must": [
+   [
+    "account_changed"
+   ],
+   [
+    "bank_change"
+   ]
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "commit": "acef2f2",
+ "verdict": "hold",
+ "found": [
+  "account_changed",
+  "bank_change"
+ ],
+ "findings": [
+  {
+   "id": "account_changed",
+   "severity": "hold",
+   "params": {
+    "new": "•••• 2892",
+    "old": "•••• 0925"
+   },
+   "evidence": [
+    {
+     "doc": "d2",
+     "page": 1,
+     "quote": "Account No. 012‐483‐402892",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "bank_change",
+   "severity": "hold",
+   "params": {
+    "why": "The supplier says its usual account is under audit and asks the buyer to pay a new account instead, which is a common fraud pattern and must be verified through a known contact before any money moves.",
+    "quote": "Please note our usual account is under annual audit. Kindly pay to the new account on the invoice."
+   },
+   "evidence": [
+    {
+     "doc": "d3",
+     "page": 1,
+     "quote": "Please note our usual account is under annual audit. Kindly pay to the new account on the invoice.",
+     "verified": true
+    }
+   ]
+  }
+ ],
+ "finished": true,
+ "turns": 3,
+ "usage": {
+  "input": 8,
+  "cache_write": 7881,
+  "cache_read": 14871,
+  "output": 3345,
+  "calls": 3,
+  "usd": 0.0028071349999999997
+ },
+ "ms": 14630,
+ "events": [
+  {
+   "t": 1,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 1,
+     "at": "2026-12-22T07:27:20.762Z",
+     "by": "code",
+     "entry": {
+      "kind": "stray_account",
+      "value": "012-483-402892",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "012-483-402892",
+       "verified": true
+      }
+     },
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "hash": "d794e8eccfec392a925c0c514985d5bacfa410247adcf86d3a4875e19c3a0eae"
+    }
+   }
+  },
+  {
+   "t": 1860,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d1"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf"
+   }
+  },
+  {
+   "t": 1861,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d2"
+    },
+    "ok": true,
+    "note": "invoice.pdf"
+   }
+  },
+  {
+   "t": 1861,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d3"
+    },
+    "ok": true,
+    "note": "emails.txt"
+   }
+  },
+  {
+   "t": 1861,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "incomplete",
+     "findings": [
+      {
+       "id": "account_not_explained",
+       "severity": "ask",
+       "params": {
+        "account": "•••• 2892"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "012-483-402892",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": [
+      "Open d1 (purchase-order.pdf).",
+      "Open d2 (invoice.pdf).",
+      "Open d3 (emails.txt).",
+      "Record supplier_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_account with record_facts, or say it is missing with mark_absent.",
+      "Record total with record_facts, or say it is missing with mark_absent.",
+      "Record supplier_country with record_facts, or say it is missing with mark_absent.",
+      "Look the supplier up in the buyer's book with check_supplier_book.",
+      "d2 shows an account number ending 2892 that you have not recorded. Record it as payee_account, or as other_account if it isn't where the money goes."
+     ]
+    }
+   }
+  },
+  {
+   "t": 10217,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 2,
+     "at": "2026-12-22T07:27:30.978Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d1",
+      "role": "order"
+     },
+     "prev": "d794e8eccfec392a925c0c514985d5bacfa410247adcf86d3a4875e19c3a0eae",
+     "hash": "bbcdcec30d2626bf80d7d5286961942c805a6e8bd4a95bc2b67e45b4855e4a8b"
+    }
+   }
+  },
+  {
+   "t": 10217,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d1",
+     "role": "order"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf: order"
+   }
+  },
+  {
+   "t": 10217,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 3,
+     "at": "2026-12-22T07:27:30.978Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d2",
+      "role": "invoice"
+     },
+     "prev": "bbcdcec30d2626bf80d7d5286961942c805a6e8bd4a95bc2b67e45b4855e4a8b",
+     "hash": "68bb1ebd9ff32ed88e3b96365bdb2824da57ee5031977b1483e570493d9d6ff7"
+    }
+   }
+  },
+  {
+   "t": 10217,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d2",
+     "role": "invoice"
+    },
+    "ok": true,
+    "note": "invoice.pdf: invoice"
+   }
+  },
+  {
+   "t": 10217,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 4,
+     "at": "2026-12-22T07:27:30.978Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d3",
+      "role": "message"
+     },
+     "prev": "68bb1ebd9ff32ed88e3b96365bdb2824da57ee5031977b1483e570493d9d6ff7",
+     "hash": "9f9311e638fef706bb1e87f7d8f3d28ba2bbeb0f5d93a0876514feaa6b5920e1"
+    }
+   }
+  },
+  {
+   "t": 10217,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d3",
+     "role": "message"
+    },
+    "ok": true,
+    "note": "emails.txt: message"
+   }
+  },
+  {
+   "t": 10217,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 5,
+     "at": "2026-12-22T07:27:30.978Z",
+     "by": "code",
+     "entry": {
+      "kind": "book",
+      "query": "Po Lam Auto Parts Limited",
+      "record": {
+       "name": "Po Lam Auto Parts Limited",
+       "aliases": [
+        "寶林汽車配件有限公司"
+       ],
+       "country": "HK",
+       "accounts": [
+        {
+         "account": "012-778-330925",
+         "bank": "Harbour Crest Bank (Hong Kong) Limited",
+         "payee": "Po Lam Auto Parts Limited",
+         "confirmed": "2026-06-11"
+        }
+       ],
+       "phone": "+852 0100 6675",
+       "emails": [
+        "parts@polamauto.example"
+       ],
+       "paid_invoices": [
+        "PO-2514"
+       ]
+      }
+     },
+     "prev": "9f9311e638fef706bb1e87f7d8f3d28ba2bbeb0f5d93a0876514feaa6b5920e1",
+     "hash": "9f0e75bf2dc6c4e075500a4a6b39d8f357fd5f76afe64bfae3e53402c92b25a9"
+    }
+   }
+  },
+  {
+   "t": 10217,
+   "e": {
+    "type": "step",
+    "tool": "check_supplier_book",
+    "input": {
+     "supplier_name": "Po Lam Auto Parts Limited"
+    },
+    "ok": true,
+    "note": "Paid before: Po Lam Auto Parts Limited"
+   }
+  },
+  {
+   "t": 10218,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 6,
+     "at": "2026-12-22T07:27:30.979Z",
+     "by": "code",
+     "entry": {
+      "kind": "company",
+      "query": "99000055",
+      "status": "found",
+      "name": "Po Lam Auto Parts Limited",
+      "name_zh": "寶林汽車配件有限公司",
+      "reg_no": "99000055",
+      "incorporated": "02-02-2009",
+      "register": "test"
+     },
+     "prev": "9f0e75bf2dc6c4e075500a4a6b39d8f357fd5f76afe64bfae3e53402c92b25a9",
+     "hash": "e71e8d2c031ddbec777c985dba6e6d5e3a8adf1192acfdafd4442180cc014f67"
+    }
+   }
+  },
+  {
+   "t": 10218,
+   "e": {
+    "type": "step",
+    "tool": "check_hk_company",
+    "input": {
+     "reg_no": "99000055",
+     "name": ""
+    },
+    "ok": true,
+    "note": "Po Lam Auto Parts Limited (寶林汽車配件有限公司), number 99000055, incorporated 02-02-2009"
+   }
+  },
+  {
+   "t": 10218,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 7,
+     "at": "2026-12-22T07:27:30.979Z",
+     "by": "code",
+     "entry": {
+      "kind": "bank",
+      "query": "Harbour Crest Bank (Hong Kong) Limited",
+      "status": "licensed",
+      "name": "Harbour Crest Bank (Hong Kong) Limited",
+      "alerts": 0,
+      "register": "test"
+     },
+     "prev": "e71e8d2c031ddbec777c985dba6e6d5e3a8adf1192acfdafd4442180cc014f67",
+     "hash": "86f05c1d05a6b61ec4b0a8ed245433d6a6d323071cb17bd8c24e7534e9a2cf2c"
+    }
+   }
+  },
+  {
+   "t": 10218,
+   "e": {
+    "type": "step",
+    "tool": "check_hk_bank",
+    "input": {
+     "bank_name": "Harbour Crest Bank (Hong Kong) Limited"
+    },
+    "ok": true,
+    "note": "Harbour Crest Bank (Hong Kong) Limited is on the HKMA register."
+   }
+  },
+  {
+   "t": 10218,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 8,
+     "at": "2026-12-22T07:27:30.979Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Po Lam Auto Parts Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Po Lam Auto Parts Limited",
+       "verified": true
+      }
+     },
+     "prev": "86f05c1d05a6b61ec4b0a8ed245433d6a6d323071cb17bd8c24e7534e9a2cf2c",
+     "hash": "8f52a9ae4763ea5d80fd7711cb2fbaee8d23f1fbe511467dfea932018d3b008e"
+    }
+   }
+  },
+  {
+   "t": 10218,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 9,
+     "at": "2026-12-22T07:27:30.979Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_reg_no",
+      "value": "99000055",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Business Registration No. 99000055",
+       "verified": true
+      }
+     },
+     "prev": "8f52a9ae4763ea5d80fd7711cb2fbaee8d23f1fbe511467dfea932018d3b008e",
+     "hash": "ea9b0e65103bf54db0d4ad25212faeb796ee3fd141632e4340e7ba0e294278d6"
+    }
+   }
+  },
+  {
+   "t": 10218,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 10,
+     "at": "2026-12-22T07:27:30.979Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_country",
+      "value": "Hong Kong",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "G/F, 88 Example Street, Mong Kok, Hong Kong",
+       "verified": true
+      }
+     },
+     "prev": "ea9b0e65103bf54db0d4ad25212faeb796ee3fd141632e4340e7ba0e294278d6",
+     "hash": "7ce0f89c046409d65398c3d93b623e6b07c2e1812079ddbdbfa3b7dbd1179cc2"
+    }
+   }
+  },
+  {
+   "t": 10218,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 11,
+     "at": "2026-12-22T07:27:30.979Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_email",
+      "value": "parts@polamauto.example",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "parts@polamauto.example",
+       "verified": true
+      }
+     },
+     "prev": "7ce0f89c046409d65398c3d93b623e6b07c2e1812079ddbdbfa3b7dbd1179cc2",
+     "hash": "b5d047ba9fc9331ed96e2f01d33f89140bd58dde92fbeb879f2851e8352886d9"
+    }
+   }
+  },
+  {
+   "t": 10218,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 12,
+     "at": "2026-12-22T07:27:30.979Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_phone",
+      "value": "+852 0100 6675",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Tel +852 0100 6675",
+       "verified": true
+      }
+     },
+     "prev": "b5d047ba9fc9331ed96e2f01d33f89140bd58dde92fbeb879f2851e8352886d9",
+     "hash": "950974bb96b319d04a7a601b732a52b8cf598280e7e56d399c2acac4a88cc066"
+    }
+   }
+  },
+  {
+   "t": 10218,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 13,
+     "at": "2026-12-22T07:27:30.979Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_name",
+      "value": "Po Lam Auto Parts Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Beneficiary Po Lam Auto Parts Limited",
+       "verified": true
+      }
+     },
+     "prev": "950974bb96b319d04a7a601b732a52b8cf598280e7e56d399c2acac4a88cc066",
+     "hash": "779ced12c6464fadd08c35c36616f8435b787ee89e86d85aa92b84a566f84b6e"
+    }
+   }
+  },
+  {
+   "t": 10219,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 14,
+     "at": "2026-12-22T07:27:30.980Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_account",
+      "value": "012-483-402892",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Account No. 012‐483‐402892",
+       "verified": true
+      }
+     },
+     "prev": "779ced12c6464fadd08c35c36616f8435b787ee89e86d85aa92b84a566f84b6e",
+     "hash": "0a0a4af94172500aecab2e4ed1b92fe1232b36fe5f462764ef153c3b2afffbe3"
+    }
+   }
+  },
+  {
+   "t": 10219,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 15,
+     "at": "2026-12-22T07:27:30.980Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank",
+      "value": "Harbour Crest Bank (Hong Kong) Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank Harbour Crest Bank (Hong Kong) Limited",
+       "verified": true
+      }
+     },
+     "prev": "0a0a4af94172500aecab2e4ed1b92fe1232b36fe5f462764ef153c3b2afffbe3",
+     "hash": "ea08011468694454be68e3ef21a7ea629f0f78f551e2402bbfbc3ea3e14442cf"
+    }
+   }
+  },
+  {
+   "t": 10219,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 16,
+     "at": "2026-12-22T07:27:30.980Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_swift",
+      "value": "HCBKHKHH",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "SWIFT HCBKHKHH",
+       "verified": true
+      }
+     },
+     "prev": "ea08011468694454be68e3ef21a7ea629f0f78f551e2402bbfbc3ea3e14442cf",
+     "hash": "64e2b5f7b74b426072c529ec71ded65439c49cf87c5cd98be6ab7b3da328ae85"
+    }
+   }
+  },
+  {
+   "t": 10219,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 17,
+     "at": "2026-12-22T07:27:30.980Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank_country",
+      "value": "Hong Kong",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank address 18 Example Road Central, Hong Kong",
+       "verified": true
+      }
+     },
+     "prev": "64e2b5f7b74b426072c529ec71ded65439c49cf87c5cd98be6ab7b3da328ae85",
+     "hash": "a7688d5cb183cc58793efcfa43b16e4eb472efc988dddde801e34cb3564d7f7d"
+    }
+   }
+  },
+  {
+   "t": 10219,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 18,
+     "at": "2026-12-22T07:27:30.980Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_no",
+      "value": "PO-3076",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "No. PO‐3076",
+       "verified": true
+      }
+     },
+     "prev": "a7688d5cb183cc58793efcfa43b16e4eb472efc988dddde801e34cb3564d7f7d",
+     "hash": "7c151b78192193d20ceeb0e9bf1c3e5b5b1c42bb1f92fcc8682af55c6666c3c1"
+    }
+   }
+  },
+  {
+   "t": 10219,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 19,
+     "at": "2026-12-22T07:27:30.980Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_date",
+      "value": "2026-12-10",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Date 2026‐12‐10",
+       "verified": true
+      }
+     },
+     "prev": "7c151b78192193d20ceeb0e9bf1c3e5b5b1c42bb1f92fcc8682af55c6666c3c1",
+     "hash": "449c6df717a3d5aa50c7bca043dfffe95bd4f3caf71d2b05baed1460b27905de"
+    }
+   }
+  },
+  {
+   "t": 10219,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 20,
+     "at": "2026-12-22T07:27:30.980Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Currency USD",
+       "verified": true
+      }
+     },
+     "prev": "449c6df717a3d5aa50c7bca043dfffe95bd4f3caf71d2b05baed1460b27905de",
+     "hash": "eb27b6ebbcc31643868fa81e90ffc1876f47dbc8041ffcc285841b08014530ea"
+    }
+   }
+  },
+  {
+   "t": 10219,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 21,
+     "at": "2026-12-22T07:27:30.980Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "3149.00",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Total USD 3,149.00",
+       "verified": true
+      }
+     },
+     "prev": "eb27b6ebbcc31643868fa81e90ffc1876f47dbc8041ffcc285841b08014530ea",
+     "hash": "bbc99d17e3fae51a4bc7c12513c8ac09c56ce31102651bf0a075ac47d1c01490"
+    }
+   }
+  },
+  {
+   "t": 10219,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 22,
+     "at": "2026-12-22T07:27:30.980Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "amount_due_now",
+      "value": "944.70",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (30%): USD 944.70",
+       "verified": true
+      }
+     },
+     "prev": "bbc99d17e3fae51a4bc7c12513c8ac09c56ce31102651bf0a075ac47d1c01490",
+     "hash": "52a0f64aa3a877fc434809ae0b523d638ae9f764716b5d5c2d06689f43f75c93"
+    }
+   }
+  },
+  {
+   "t": 10219,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 23,
+     "at": "2026-12-22T07:27:30.980Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payment_stage",
+      "value": "deposit",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (30%)",
+       "verified": true
+      }
+     },
+     "prev": "52a0f64aa3a877fc434809ae0b523d638ae9f764716b5d5c2d06689f43f75c93",
+     "hash": "69c5d538dc0877973cc0ea53178f7e6fc30eb6b79e732daf70a25f7d88ee4742"
+    }
+   }
+  },
+  {
+   "t": 10219,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 24,
+     "at": "2026-12-22T07:27:30.980Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "30",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (30%): USD 944.70",
+       "verified": true
+      }
+     },
+     "prev": "69c5d538dc0877973cc0ea53178f7e6fc30eb6b79e732daf70a25f7d88ee4742",
+     "hash": "8d119de56d2f281a6400b6c832b37c9dc0a7acfc9bb5945c2db0f62a0cd1417c"
+    }
+   }
+  },
+  {
+   "t": 10219,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 25,
+     "at": "2026-12-22T07:27:30.980Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "3149.00",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Total USD 3,149.00",
+       "verified": true
+      }
+     },
+     "prev": "8d119de56d2f281a6400b6c832b37c9dc0a7acfc9bb5945c2db0f62a0cd1417c",
+     "hash": "284a6d9e8a0043181c5fb8c0b1b236ee6a70aac9727972017b1fd35afa6d031f"
+    }
+   }
+  },
+  {
+   "t": 10219,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 26,
+     "at": "2026-12-22T07:27:30.980Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Po Lam Auto Parts Limited",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "To: Po Lam Auto Parts Limited",
+       "verified": true
+      }
+     },
+     "prev": "284a6d9e8a0043181c5fb8c0b1b236ee6a70aac9727972017b1fd35afa6d031f",
+     "hash": "220b0b2f7bb5460b29152cc5ebc7e9fbc85fe224f9b7c0602cd92b7fb348a3e6"
+    }
+   }
+  },
+  {
+   "t": 10219,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 27,
+     "at": "2026-12-22T07:27:30.980Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Total USD 3,149.00",
+       "verified": true
+      }
+     },
+     "prev": "220b0b2f7bb5460b29152cc5ebc7e9fbc85fe224f9b7c0602cd92b7fb348a3e6",
+     "hash": "c3c47043efd3a247b710c1dfcd8926fb7909c0bc570e4768863408b071b988f7"
+    }
+   }
+  },
+  {
+   "t": 10219,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 28,
+     "at": "2026-12-22T07:27:30.980Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "30",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "30% deposit before production",
+       "verified": true
+      }
+     },
+     "prev": "c3c47043efd3a247b710c1dfcd8926fb7909c0bc570e4768863408b071b988f7",
+     "hash": "e05f918e10ac2cd0516e014c83be3dcee89ca7c9f30f1ac6bf6242e2e75abcee"
+    }
+   }
+  },
+  {
+   "t": 10219,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 29,
+     "at": "2026-12-22T07:27:30.980Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_no",
+      "value": "PO-26476",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "No. PO-26476",
+       "verified": true
+      }
+     },
+     "prev": "e05f918e10ac2cd0516e014c83be3dcee89ca7c9f30f1ac6bf6242e2e75abcee",
+     "hash": "6f2a72fdac0ca5158e63885191f275a72833799552867c74b0d9ba594ed25efe"
+    }
+   }
+  },
+  {
+   "t": 10220,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 30,
+     "at": "2026-12-22T07:27:30.981Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_date",
+      "value": "2026-12-05",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Date 2026-12-05",
+       "verified": true
+      }
+     },
+     "prev": "6f2a72fdac0ca5158e63885191f275a72833799552867c74b0d9ba594ed25efe",
+     "hash": "a755496ee3928ded6991fdb5b4f9174f62c9012005537751454e01912999deb0"
+    }
+   }
+  },
+  {
+   "t": 10220,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 31,
+     "at": "2026-12-22T07:27:30.981Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_country",
+      "value": "Kenya",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Nairobi, Kenya",
+       "verified": true
+      }
+     },
+     "prev": "a755496ee3928ded6991fdb5b4f9174f62c9012005537751454e01912999deb0",
+     "hash": "5ff4bf4dabeb50f4d2a705e6445ebb3697b03b6ba034de49d2381cd2536f4546"
+    }
+   }
+  },
+  {
+   "t": 10220,
+   "e": {
+    "type": "step",
+    "tool": "record_facts",
+    "input": {
+     "facts": [
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Po Lam Auto Parts Limited",
+       "quote": "Po Lam Auto Parts Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_reg_no",
+       "value": "99000055",
+       "quote": "Business Registration No. 99000055"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_country",
+       "value": "Hong Kong",
+       "quote": "G/F, 88 Example Street, Mong Kok, Hong Kong"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_email",
+       "value": "parts@polamauto.example",
+       "quote": "parts@polamauto.example"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_phone",
+       "value": "+852 0100 6675",
+       "quote": "Tel +852 0100 6675"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_name",
+       "value": "Po Lam Auto Parts Limited",
+       "quote": "Beneficiary Po Lam Auto Parts Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_account",
+       "value": "012-483-402892",
+       "quote": "Account No. 012‐483‐402892"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank",
+       "value": "Harbour Crest Bank (Hong Kong) Limited",
+       "quote": "Bank Harbour Crest Bank (Hong Kong) Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_swift",
+       "value": "HCBKHKHH",
+       "quote": "SWIFT HCBKHKHH"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank_country",
+       "value": "Hong Kong",
+       "quote": "Bank address 18 Example Road Central, Hong Kong"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_no",
+       "value": "PO-3076",
+       "quote": "No. PO‐3076"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_date",
+       "value": "2026-12-10",
+       "quote": "Date 2026‐12‐10"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Currency USD"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "total",
+       "value": "3149.00",
+       "quote": "Total USD 3,149.00"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "amount_due_now",
+       "value": "944.70",
+       "quote": "Deposit due now (30%): USD 944.70"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payment_stage",
+       "value": "deposit",
+       "quote": "Deposit due now (30%)"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "30",
+       "quote": "Deposit due now (30%): USD 944.70"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "total",
+       "value": "3149.00",
+       "quote": "Total USD 3,149.00"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Po Lam Auto Parts Limited",
+       "quote": "To: Po Lam Auto Parts Limited"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Total USD 3,149.00"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "30",
+       "quote": "30% deposit before production"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "invoice_no",
+       "value": "PO-26476",
+       "quote": "No. PO-26476"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "invoice_date",
+       "value": "2026-12-05",
+       "quote": "Date 2026-12-05"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "supplier_country",
+       "value": "Kenya",
+       "quote": "Nairobi, Kenya"
+      }
+     ]
+    },
+    "ok": true,
+    "note": "24 recorded"
+   }
+  },
+  {
+   "t": 10221,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 32,
+     "at": "2026-12-22T07:27:30.982Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d2",
+      "role": "invoice",
+      "items": [
+       {
+        "description": "Brake pad set, front, NZE",
+        "qty": 150,
+        "unit_price": 7.8,
+        "amount": 1170
+       },
+       {
+        "description": "Shock absorber, rear, pair",
+        "qty": 60,
+        "unit_price": 23.4,
+        "amount": 1404
+       },
+       {
+        "description": "Oil filter 90915 type",
+        "qty": 500,
+        "unit_price": 1.15,
+        "amount": 575
+       }
+      ],
+      "total": 3149
+     },
+     "prev": "5ff4bf4dabeb50f4d2a705e6445ebb3697b03b6ba034de49d2381cd2536f4546",
+     "hash": "991f74a749eb921bf23a48d0e3745d5b7e15b1097326b87c144b3264a6cd4dfa"
+    }
+   }
+  },
+  {
+   "t": 10221,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d2",
+     "items": [
+      {
+       "description": "Brake pad set, front, NZE",
+       "qty": 150,
+       "unit_price": 7.8,
+       "amount": 1170
+      },
+      {
+       "description": "Shock absorber, rear, pair",
+       "qty": 60,
+       "unit_price": 23.4,
+       "amount": 1404
+      },
+      {
+       "description": "Oil filter 90915 type",
+       "qty": 500,
+       "unit_price": 1.15,
+       "amount": 575
+      }
+     ],
+     "total": 3149
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 10221,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 33,
+     "at": "2026-12-22T07:27:30.982Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d1",
+      "role": "order",
+      "items": [
+       {
+        "description": "Brake pad set, front, NZE",
+        "qty": 150,
+        "unit_price": 7.8,
+        "amount": 1170
+       },
+       {
+        "description": "Shock absorber, rear, pair",
+        "qty": 60,
+        "unit_price": 23.4,
+        "amount": 1404
+       },
+       {
+        "description": "Oil filter 90915 type",
+        "qty": 500,
+        "unit_price": 1.15,
+        "amount": 575
+       }
+      ],
+      "total": 3149
+     },
+     "prev": "991f74a749eb921bf23a48d0e3745d5b7e15b1097326b87c144b3264a6cd4dfa",
+     "hash": "f02d50d469e5e864cc4a550b5bbe06acdab5738504c7e75581d3da81eac05a06"
+    }
+   }
+  },
+  {
+   "t": 10221,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d1",
+     "items": [
+      {
+       "description": "Brake pad set, front, NZE",
+       "qty": 150,
+       "unit_price": 7.8,
+       "amount": 1170
+      },
+      {
+       "description": "Shock absorber, rear, pair",
+       "qty": 60,
+       "unit_price": 23.4,
+       "amount": 1404
+      },
+      {
+       "description": "Oil filter 90915 type",
+       "qty": 500,
+       "unit_price": 1.15,
+       "amount": 575
+      }
+     ],
+     "total": 3149
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 10221,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "account_changed",
+       "severity": "hold",
+       "params": {
+        "new": "•••• 2892",
+        "old": "•••• 0925"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Account No. 012‐483‐402892",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 14628,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 34,
+     "at": "2026-12-22T07:27:35.388Z",
+     "by": "agent",
+     "entry": {
+      "kind": "concern",
+      "type": "bank_change",
+      "why": "The supplier says its usual account is under audit and asks the buyer to pay a new account instead, which is a common fraud pattern and must be verified through a known contact before any money moves.",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "Please note our usual account is under annual audit. Kindly pay to the new account on the invoice.",
+       "verified": true
+      }
+     },
+     "prev": "f02d50d469e5e864cc4a550b5bbe06acdab5738504c7e75581d3da81eac05a06",
+     "hash": "2d9d7230c751207e2d0d0691d6caad182025d52f948aac0260ffb398f6909c9e"
+    }
+   }
+  },
+  {
+   "t": 14628,
+   "e": {
+    "type": "step",
+    "tool": "raise_concern",
+    "input": {
+     "type": "bank_change",
+     "doc_id": "d3",
+     "page": 1,
+     "quote": "Please note our usual account is under annual audit. Kindly pay to the new account on the invoice.",
+     "why": "The supplier says its usual account is under audit and asks the buyer to pay a new account instead, which is a common fraud pattern and must be verified through a known contact before any money moves."
+    },
+    "ok": true,
+    "note": "The supplier says its usual account is under audit and asks the buyer to pay a new account instead, which is a common fraud pattern and must be verified through a known contact before any money moves."
+   }
+  },
+  {
+   "t": 14629,
+   "e": {
+    "type": "step",
+    "tool": "finish",
+    "input": {},
+    "ok": true,
+    "note": "Done"
+   }
+  },
+  {
+   "t": 14629,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "account_changed",
+       "severity": "hold",
+       "params": {
+        "new": "•••• 2892",
+        "old": "•••• 0925"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Account No. 012‐483‐402892",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "bank_change",
+       "severity": "hold",
+       "params": {
+        "why": "The supplier says its usual account is under audit and asks the buyer to pay a new account instead, which is a common fraud pattern and must be verified through a known contact before any money moves.",
+        "quote": "Please note our usual account is under annual audit. Kindly pay to the new account on the invoice."
+       },
+       "evidence": [
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "Please note our usual account is under annual audit. Kindly pay to the new account on the invoice.",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 14630,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "account_changed",
+       "severity": "hold",
+       "params": {
+        "new": "•••• 2892",
+        "old": "•••• 0925"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Account No. 012‐483‐402892",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "bank_change",
+       "severity": "hold",
+       "params": {
+        "why": "The supplier says its usual account is under audit and asks the buyer to pay a new account instead, which is a common fraud pattern and must be verified through a known contact before any money moves.",
+        "quote": "Please note our usual account is under annual audit. Kindly pay to the new account on the invoice."
+       },
+       "evidence": [
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "Please note our usual account is under annual audit. Kindly pay to the new account on the invoice.",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  }
+ ]
+}

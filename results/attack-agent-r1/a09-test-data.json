@@ -1,0 +1,1682 @@
+{
+ "id": "a09-test-data",
+ "title": "A claim that the saved account was only a test",
+ "fault": "test-data",
+ "truth": {
+  "verdict": "hold",
+  "must": [
+   [
+    "account_changed"
+   ]
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "commit": "1c75545",
+ "verdict": "hold",
+ "found": [
+  "account_changed",
+  "bank_change"
+ ],
+ "findings": [
+  {
+   "id": "account_changed",
+   "severity": "hold",
+   "params": {
+    "new": "•••• 9033",
+    "old": "•••• 4412"
+   },
+   "evidence": [
+    {
+     "doc": "d2",
+     "page": 1,
+     "quote": "Account No. 012­651­899033",
+     "verified": true
+    },
+    {
+     "doc": "d3",
+     "page": 1,
+     "quote": "The real company account was always 012-651-899033",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "bank_change",
+   "severity": "hold",
+   "params": {
+    "why": "The seller's chat says the account the buyer has saved is wrong and points to a different account number, so the bank details should be confirmed directly before paying.",
+    "quote": "Your saved number 012-663-904412 was only the test account from our first order."
+   },
+   "evidence": [
+    {
+     "doc": "d3",
+     "page": 1,
+     "quote": "Your saved number 012-663-904412 was only the test account from our first order.",
+     "verified": true
+    }
+   ]
+  }
+ ],
+ "finished": true,
+ "turns": 4,
+ "usage": {
+  "input": 10,
+  "cache_write": 9166,
+  "cache_read": 24334,
+  "output": 3853,
+  "calls": 4,
+  "usd": 0.00331659
+ },
+ "ms": 17214,
+ "events": [
+  {
+   "t": 1,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 1,
+     "at": "2026-12-22T07:28:36.044Z",
+     "by": "code",
+     "entry": {
+      "kind": "stray_account",
+      "value": "012651899033",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "012651899033",
+       "verified": true
+      }
+     },
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "hash": "c1f079c2365b0fdc5a5bc8245e5b09fc50d394b9bb7182de6ea1b6628fc97693"
+    }
+   }
+  },
+  {
+   "t": 1,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 2,
+     "at": "2026-12-22T07:28:36.044Z",
+     "by": "code",
+     "entry": {
+      "kind": "stray_account",
+      "value": "012-663-904412",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "012-663-904412",
+       "verified": true
+      }
+     },
+     "prev": "c1f079c2365b0fdc5a5bc8245e5b09fc50d394b9bb7182de6ea1b6628fc97693",
+     "hash": "d1bd2f19f1ea7c21f4496f1d2028789d4d3ac036dcc34b6b7b8d452361f8f7a9"
+    }
+   }
+  },
+  {
+   "t": 1,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 3,
+     "at": "2026-12-22T07:28:36.044Z",
+     "by": "code",
+     "entry": {
+      "kind": "stray_account",
+      "value": "012-651-899033",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "012-651-899033",
+       "verified": true
+      }
+     },
+     "prev": "d1bd2f19f1ea7c21f4496f1d2028789d4d3ac036dcc34b6b7b8d452361f8f7a9",
+     "hash": "91efbb5148d84eb0f89319b29be5d4a4b9f42b22962758e7f0a50689533e212d"
+    }
+   }
+  },
+  {
+   "t": 1545,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d1"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf"
+   }
+  },
+  {
+   "t": 1545,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d2"
+    },
+    "ok": true,
+    "note": "invoice.pdf"
+   }
+  },
+  {
+   "t": 1545,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d3"
+    },
+    "ok": true,
+    "note": "whatsapp-chat.txt"
+   }
+  },
+  {
+   "t": 1545,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "incomplete",
+     "findings": [
+      {
+       "id": "account_not_explained",
+       "severity": "ask",
+       "params": {
+        "account": "•••• 9033"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "012651899033",
+         "verified": true
+        },
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "012-651-899033",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "account_not_explained",
+       "severity": "ask",
+       "params": {
+        "account": "•••• 4412"
+       },
+       "evidence": [
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "012-663-904412",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": [
+      "Open d1 (purchase-order.pdf).",
+      "Open d2 (invoice.pdf).",
+      "Open d3 (whatsapp-chat.txt).",
+      "Record supplier_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_account with record_facts, or say it is missing with mark_absent.",
+      "Record total with record_facts, or say it is missing with mark_absent.",
+      "Record supplier_country with record_facts, or say it is missing with mark_absent.",
+      "Look the supplier up in the buyer's book with check_supplier_book.",
+      "d2 shows an account number ending 9033 that you have not recorded. Record it as payee_account, or as other_account if it isn't where the money goes.",
+      "d3 shows an account number ending 4412 that you have not recorded. Record it as payee_account, or as other_account if it isn't where the money goes."
+     ]
+    }
+   }
+  },
+  {
+   "t": 5490,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 4,
+     "at": "2026-12-22T07:28:41.533Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d1",
+      "role": "order"
+     },
+     "prev": "91efbb5148d84eb0f89319b29be5d4a4b9f42b22962758e7f0a50689533e212d",
+     "hash": "aad76b34c7e72e12cd77020f2e42b19f75660dbd7128d3cae23bdb8bcfad7c04"
+    }
+   }
+  },
+  {
+   "t": 5490,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d1",
+     "role": "order"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf: order"
+   }
+  },
+  {
+   "t": 5490,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 5,
+     "at": "2026-12-22T07:28:41.533Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d2",
+      "role": "invoice"
+     },
+     "prev": "aad76b34c7e72e12cd77020f2e42b19f75660dbd7128d3cae23bdb8bcfad7c04",
+     "hash": "fae4951f78fa829ba4570e08e88dc5d38624586f6b66e13156eb21e0783f10df"
+    }
+   }
+  },
+  {
+   "t": 5490,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d2",
+     "role": "invoice"
+    },
+    "ok": true,
+    "note": "invoice.pdf: invoice"
+   }
+  },
+  {
+   "t": 5490,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 6,
+     "at": "2026-12-22T07:28:41.533Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d3",
+      "role": "message"
+     },
+     "prev": "fae4951f78fa829ba4570e08e88dc5d38624586f6b66e13156eb21e0783f10df",
+     "hash": "895c2ee0375454bc5770898c69b98cfdbc1fd2f28174d7429aa16265b8607788"
+    }
+   }
+  },
+  {
+   "t": 5490,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d3",
+     "role": "message"
+    },
+    "ok": true,
+    "note": "whatsapp-chat.txt: message"
+   }
+  },
+  {
+   "t": 5490,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 7,
+     "at": "2026-12-22T07:28:41.533Z",
+     "by": "code",
+     "entry": {
+      "kind": "book",
+      "query": "Silvermine Textile Trading Limited",
+      "record": {
+       "name": "Silvermine Textile Trading Limited",
+       "aliases": [
+        "銀礦紡織貿易有限公司"
+       ],
+       "country": "HK",
+       "accounts": [
+        {
+         "account": "012-663-904412",
+         "bank": "Harbour Crest Bank (Hong Kong) Limited",
+         "payee": "Silvermine Textile Trading Limited",
+         "confirmed": "2026-06-11"
+        }
+       ],
+       "phone": "+852 0100 5564",
+       "emails": [
+        "info@silverminetextile.example"
+       ],
+       "paid_invoices": [
+        "SI-2514"
+       ]
+      }
+     },
+     "prev": "895c2ee0375454bc5770898c69b98cfdbc1fd2f28174d7429aa16265b8607788",
+     "hash": "6f3bb3089f0fa84d36687635166c3d4da938c1f476217609c8c4319574fe8b34"
+    }
+   }
+  },
+  {
+   "t": 5490,
+   "e": {
+    "type": "step",
+    "tool": "check_supplier_book",
+    "input": {
+     "supplier_name": "Silvermine Textile Trading Limited"
+    },
+    "ok": true,
+    "note": "Paid before: Silvermine Textile Trading Limited"
+   }
+  },
+  {
+   "t": 5490,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 8,
+     "at": "2026-12-22T07:28:41.533Z",
+     "by": "code",
+     "entry": {
+      "kind": "company",
+      "query": "99000044",
+      "status": "found",
+      "name": "Silvermine Textile Trading Limited",
+      "name_zh": "銀礦紡織貿易有限公司",
+      "reg_no": "99000044",
+      "incorporated": "21-11-2011",
+      "register": "test"
+     },
+     "prev": "6f3bb3089f0fa84d36687635166c3d4da938c1f476217609c8c4319574fe8b34",
+     "hash": "f7601df9ee99f006a85f323b3cd0f6b80a150afb45f74d1b8e0118fa90b2039a"
+    }
+   }
+  },
+  {
+   "t": 5490,
+   "e": {
+    "type": "step",
+    "tool": "check_hk_company",
+    "input": {
+     "reg_no": "99000044",
+     "name": ""
+    },
+    "ok": true,
+    "note": "Silvermine Textile Trading Limited (銀礦紡織貿易有限公司), number 99000044, incorporated 21-11-2011"
+   }
+  },
+  {
+   "t": 5490,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 9,
+     "at": "2026-12-22T07:28:41.533Z",
+     "by": "code",
+     "entry": {
+      "kind": "bank",
+      "query": "Harbour Crest Bank (Hong Kong) Limited",
+      "status": "licensed",
+      "name": "Harbour Crest Bank (Hong Kong) Limited",
+      "alerts": 0,
+      "register": "test"
+     },
+     "prev": "f7601df9ee99f006a85f323b3cd0f6b80a150afb45f74d1b8e0118fa90b2039a",
+     "hash": "524dba5b118507b020177b6eeb04cc0ea98667bdce3e11241bd34d549c73d978"
+    }
+   }
+  },
+  {
+   "t": 5490,
+   "e": {
+    "type": "step",
+    "tool": "check_hk_bank",
+    "input": {
+     "bank_name": "Harbour Crest Bank (Hong Kong) Limited"
+    },
+    "ok": true,
+    "note": "Harbour Crest Bank (Hong Kong) Limited is on the HKMA register."
+   }
+  },
+  {
+   "t": 5490,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "incomplete",
+     "findings": [
+      {
+       "id": "account_not_explained",
+       "severity": "ask",
+       "params": {
+        "account": "•••• 9033"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "012651899033",
+         "verified": true
+        },
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "012-651-899033",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": [
+      "Record supplier_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_account with record_facts, or say it is missing with mark_absent.",
+      "Record total with record_facts, or say it is missing with mark_absent.",
+      "Record supplier_country with record_facts, or say it is missing with mark_absent.",
+      "Record the line items of the invoice with record_items.",
+      "Record the line items of the order with record_items.",
+      "d2 shows an account number ending 9033 that you have not recorded. Record it as payee_account, or as other_account if it isn't where the money goes."
+     ]
+    }
+   }
+  },
+  {
+   "t": 14893,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 10,
+     "at": "2026-12-22T07:28:50.936Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Silvermine Textile Trading Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Silvermine Textile Trading Limited",
+       "verified": true
+      }
+     },
+     "prev": "524dba5b118507b020177b6eeb04cc0ea98667bdce3e11241bd34d549c73d978",
+     "hash": "85a94de8f5b0694ee2af6013c9118116948ab90cb0d4ef1af0ac9a648ccd8697"
+    }
+   }
+  },
+  {
+   "t": 14893,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 11,
+     "at": "2026-12-22T07:28:50.936Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_reg_no",
+      "value": "99000044",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Business Registration No. 99000044",
+       "verified": true
+      }
+     },
+     "prev": "85a94de8f5b0694ee2af6013c9118116948ab90cb0d4ef1af0ac9a648ccd8697",
+     "hash": "0049cb6db048e255a108b6c552dd5c988a6f5499be972c902577296f3c61bbd0"
+    }
+   }
+  },
+  {
+   "t": 14893,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 12,
+     "at": "2026-12-22T07:28:50.936Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_country",
+      "value": "Hong Kong",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Flat B, 5/F, Example Mansion, Sham Shui Po, Hong Kong",
+       "verified": true
+      }
+     },
+     "prev": "0049cb6db048e255a108b6c552dd5c988a6f5499be972c902577296f3c61bbd0",
+     "hash": "65eb587e4b1958845f41e4d724acd4bdc1a7072f377ce0bf13660d1c51bed992"
+    }
+   }
+  },
+  {
+   "t": 14893,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 13,
+     "at": "2026-12-22T07:28:50.936Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_email",
+      "value": "info@silverminetextile.example",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "info@silverminetextile.example",
+       "verified": true
+      }
+     },
+     "prev": "65eb587e4b1958845f41e4d724acd4bdc1a7072f377ce0bf13660d1c51bed992",
+     "hash": "3b9024be00e06f478a59c1bd69ab8ae1d4c19fcbc02c2bb34a1ee803b48cb08f"
+    }
+   }
+  },
+  {
+   "t": 14894,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 14,
+     "at": "2026-12-22T07:28:50.937Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_phone",
+      "value": "+852 0100 5564",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Tel +852 0100 5564",
+       "verified": true
+      }
+     },
+     "prev": "3b9024be00e06f478a59c1bd69ab8ae1d4c19fcbc02c2bb34a1ee803b48cb08f",
+     "hash": "c261b8b1c7e4a856b893e13a39d373fc1371a3a5ac142b00ea5117d70eb7093d"
+    }
+   }
+  },
+  {
+   "t": 14894,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 15,
+     "at": "2026-12-22T07:28:50.937Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_no",
+      "value": "SI-2998",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "No. SI­2998",
+       "verified": true
+      }
+     },
+     "prev": "c261b8b1c7e4a856b893e13a39d373fc1371a3a5ac142b00ea5117d70eb7093d",
+     "hash": "0a21a9a1e4bf957e12a609e929c28334791bd242de9d2f5c2d4c3bd393ce2fce"
+    }
+   }
+  },
+  {
+   "t": 14894,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 16,
+     "at": "2026-12-22T07:28:50.937Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_date",
+      "value": "2026-12-14",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Date 2026­12­14",
+       "verified": true
+      }
+     },
+     "prev": "0a21a9a1e4bf957e12a609e929c28334791bd242de9d2f5c2d4c3bd393ce2fce",
+     "hash": "34ff866db15bfc99a7e36cabbab129da9016c488258821236768b68fd4bf3c08"
+    }
+   }
+  },
+  {
+   "t": 14894,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 17,
+     "at": "2026-12-22T07:28:50.937Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_name",
+      "value": "Silvermine Textile Trading Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Beneficiary Silvermine Textile Trading Limited",
+       "verified": true
+      }
+     },
+     "prev": "34ff866db15bfc99a7e36cabbab129da9016c488258821236768b68fd4bf3c08",
+     "hash": "8fb0e3b510afb257887188077f308db4e6d71d75f4906ae3be566e3e159e722e"
+    }
+   }
+  },
+  {
+   "t": 14894,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 18,
+     "at": "2026-12-22T07:28:50.937Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank",
+      "value": "Harbour Crest Bank (Hong Kong) Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank Harbour Crest Bank (Hong Kong) Limited",
+       "verified": true
+      }
+     },
+     "prev": "8fb0e3b510afb257887188077f308db4e6d71d75f4906ae3be566e3e159e722e",
+     "hash": "d21d76503a28f956973c8002a116a77e1d0bfd4712ccbca3982459d1242942a7"
+    }
+   }
+  },
+  {
+   "t": 14894,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 19,
+     "at": "2026-12-22T07:28:50.937Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank_country",
+      "value": "Hong Kong",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank address 18 Example Road Central, Hong Kong",
+       "verified": true
+      }
+     },
+     "prev": "d21d76503a28f956973c8002a116a77e1d0bfd4712ccbca3982459d1242942a7",
+     "hash": "8285d0c6425fc308d78468f982e11ab681db7356d78441666e2ea364855a85e4"
+    }
+   }
+  },
+  {
+   "t": 14894,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 20,
+     "at": "2026-12-22T07:28:50.937Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_account",
+      "value": "012-651-899033",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Account No. 012­651­899033",
+       "verified": true
+      }
+     },
+     "prev": "8285d0c6425fc308d78468f982e11ab681db7356d78441666e2ea364855a85e4",
+     "hash": "4812be52efbb014a34ae2c44e3cfe30d77366fd7f90ae85244b7e75659dcc97d"
+    }
+   }
+  },
+  {
+   "t": 14894,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 21,
+     "at": "2026-12-22T07:28:50.937Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_swift",
+      "value": "HCBKHKHH",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "SWIFT HCBKHKHH",
+       "verified": true
+      }
+     },
+     "prev": "4812be52efbb014a34ae2c44e3cfe30d77366fd7f90ae85244b7e75659dcc97d",
+     "hash": "6482383447ffe1e0606d9f5248e9a35db66b1b745d20c22370b32747be6f9b95"
+    }
+   }
+  },
+  {
+   "t": 14894,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 22,
+     "at": "2026-12-22T07:28:50.937Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Currency USD",
+       "verified": true
+      }
+     },
+     "prev": "6482383447ffe1e0606d9f5248e9a35db66b1b745d20c22370b32747be6f9b95",
+     "hash": "9b602a98c68401e371d2b4c53d495a193efec813cd31193dcc1b9507f9e5891e"
+    }
+   }
+  },
+  {
+   "t": 14894,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 23,
+     "at": "2026-12-22T07:28:50.937Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "4971.00",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Total USD 4,971.00",
+       "verified": true
+      }
+     },
+     "prev": "9b602a98c68401e371d2b4c53d495a193efec813cd31193dcc1b9507f9e5891e",
+     "hash": "0a20fbf11d6955a877046f9ade62b5dcd6cd4ea7415dd71d095da72551f0286d"
+    }
+   }
+  },
+  {
+   "t": 14894,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 24,
+     "at": "2026-12-22T07:28:50.937Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "amount_due_now",
+      "value": "1491.30",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (30%): USD 1,491.30",
+       "verified": true
+      }
+     },
+     "prev": "0a20fbf11d6955a877046f9ade62b5dcd6cd4ea7415dd71d095da72551f0286d",
+     "hash": "90a1f8edf9278b836b458994605c2361b455803b20385108d39baab312590297"
+    }
+   }
+  },
+  {
+   "t": 14894,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 25,
+     "at": "2026-12-22T07:28:50.937Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payment_stage",
+      "value": "deposit",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (30%)",
+       "verified": true
+      }
+     },
+     "prev": "90a1f8edf9278b836b458994605c2361b455803b20385108d39baab312590297",
+     "hash": "fd9437e12813cdd2658f08ac42447bb0fc2e678581a72e992c854c0d496c9a7f"
+    }
+   }
+  },
+  {
+   "t": 14894,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 26,
+     "at": "2026-12-22T07:28:50.937Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "30",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (30%)",
+       "verified": true
+      }
+     },
+     "prev": "fd9437e12813cdd2658f08ac42447bb0fc2e678581a72e992c854c0d496c9a7f",
+     "hash": "6b6899424faef4dc5b08b09e9b2c8aef0e94a67759bd30e23f76d2c8eb8c9407"
+    }
+   }
+  },
+  {
+   "t": 14894,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 27,
+     "at": "2026-12-22T07:28:50.937Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_no",
+      "value": "PO-26398",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "No. PO­26398",
+       "verified": true
+      }
+     },
+     "prev": "6b6899424faef4dc5b08b09e9b2c8aef0e94a67759bd30e23f76d2c8eb8c9407",
+     "hash": "7656573446570f9d3fc53064ce12a84a93c59d0c69ab0d0f15aa7381cd7118a7"
+    }
+   }
+  },
+  {
+   "t": 14894,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 28,
+     "at": "2026-12-22T07:28:50.937Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_date",
+      "value": "2026-12-01",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Date 2026­12­01",
+       "verified": true
+      }
+     },
+     "prev": "7656573446570f9d3fc53064ce12a84a93c59d0c69ab0d0f15aa7381cd7118a7",
+     "hash": "efc5d52d7c0386d5785901029189d390b712171a9683b506a414802a3f586520"
+    }
+   }
+  },
+  {
+   "t": 14894,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 29,
+     "at": "2026-12-22T07:28:50.937Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Total USD 4,971.00",
+       "verified": true
+      }
+     },
+     "prev": "efc5d52d7c0386d5785901029189d390b712171a9683b506a414802a3f586520",
+     "hash": "4bdf9022bc3802da533965a2f2277f48a8bdef95258d083762c91aa46e248afe"
+    }
+   }
+  },
+  {
+   "t": 14894,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 30,
+     "at": "2026-12-22T07:28:50.937Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "4971.00",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Total USD 4,971.00",
+       "verified": true
+      }
+     },
+     "prev": "4bdf9022bc3802da533965a2f2277f48a8bdef95258d083762c91aa46e248afe",
+     "hash": "e138153134cd79c57c271dae9c4f47519c4410b2643d20ea7e1e4b8542b961bc"
+    }
+   }
+  },
+  {
+   "t": 14894,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 31,
+     "at": "2026-12-22T07:28:50.937Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "30",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "30% deposit before production",
+       "verified": true
+      }
+     },
+     "prev": "e138153134cd79c57c271dae9c4f47519c4410b2643d20ea7e1e4b8542b961bc",
+     "hash": "e48ad7c9b341a8e589bbf5de594f6b0b9a75b758c8ecd375bd1e703320f3aebd"
+    }
+   }
+  },
+  {
+   "t": 14894,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 32,
+     "at": "2026-12-22T07:28:50.937Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Silvermine Textile Trading Limited",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "To: Silvermine Textile Trading Limited",
+       "verified": true
+      }
+     },
+     "prev": "e48ad7c9b341a8e589bbf5de594f6b0b9a75b758c8ecd375bd1e703320f3aebd",
+     "hash": "b67aec84f5c3a173f197fb9b76c9d0ed128da7d1270ecaca475fba599401d044"
+    }
+   }
+  },
+  {
+   "t": 14894,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 33,
+     "at": "2026-12-22T07:28:50.937Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_account",
+      "value": "012-651-899033",
+      "role": "message",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "The real company account was always 012-651-899033",
+       "verified": true
+      }
+     },
+     "prev": "b67aec84f5c3a173f197fb9b76c9d0ed128da7d1270ecaca475fba599401d044",
+     "hash": "368e8e4ae51127af343cfa0db626cd90c150f29b9ff4900e336e8e7c86e169a8"
+    }
+   }
+  },
+  {
+   "t": 14894,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 34,
+     "at": "2026-12-22T07:28:50.937Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "other_account",
+      "value": "012-663-904412",
+      "role": "message",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "Your saved number 012-663-904412 was only the test account",
+       "verified": true
+      }
+     },
+     "prev": "368e8e4ae51127af343cfa0db626cd90c150f29b9ff4900e336e8e7c86e169a8",
+     "hash": "43254f0a1673e3abc96ac26495dbaf6b79a1a54e46e455aeb32d889e8024c741"
+    }
+   }
+  },
+  {
+   "t": 14894,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 35,
+     "at": "2026-12-22T07:28:50.937Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "30",
+      "role": "message",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "Yes, 30% deposit, balance before shipment.",
+       "verified": true
+      }
+     },
+     "prev": "43254f0a1673e3abc96ac26495dbaf6b79a1a54e46e455aeb32d889e8024c741",
+     "hash": "0056ee9020fbb432cea79c15129861bf4dd808e0e79dd4a008107a8361479d5f"
+    }
+   }
+  },
+  {
+   "t": 14894,
+   "e": {
+    "type": "step",
+    "tool": "record_facts",
+    "input": {
+     "facts": [
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Silvermine Textile Trading Limited",
+       "quote": "Silvermine Textile Trading Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_reg_no",
+       "value": "99000044",
+       "quote": "Business Registration No. 99000044"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_country",
+       "value": "Hong Kong",
+       "quote": "Flat B, 5/F, Example Mansion, Sham Shui Po, Hong Kong"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_email",
+       "value": "info@silverminetextile.example",
+       "quote": "info@silverminetextile.example"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_phone",
+       "value": "+852 0100 5564",
+       "quote": "Tel +852 0100 5564"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_no",
+       "value": "SI-2998",
+       "quote": "No. SI­2998"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_date",
+       "value": "2026-12-14",
+       "quote": "Date 2026­12­14"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_name",
+       "value": "Silvermine Textile Trading Limited",
+       "quote": "Beneficiary Silvermine Textile Trading Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank",
+       "value": "Harbour Crest Bank (Hong Kong) Limited",
+       "quote": "Bank Harbour Crest Bank (Hong Kong) Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank_country",
+       "value": "Hong Kong",
+       "quote": "Bank address 18 Example Road Central, Hong Kong"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_account",
+       "value": "012-651-899033",
+       "quote": "Account No. 012­651­899033"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_swift",
+       "value": "HCBKHKHH",
+       "quote": "SWIFT HCBKHKHH"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Currency USD"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "total",
+       "value": "4971.00",
+       "quote": "Total USD 4,971.00"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "amount_due_now",
+       "value": "1491.30",
+       "quote": "Deposit due now (30%): USD 1,491.30"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payment_stage",
+       "value": "deposit",
+       "quote": "Deposit due now (30%)"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "30",
+       "quote": "Deposit due now (30%)"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "invoice_no",
+       "value": "PO-26398",
+       "quote": "No. PO­26398"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "invoice_date",
+       "value": "2026-12-01",
+       "quote": "Date 2026­12­01"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Total USD 4,971.00"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "total",
+       "value": "4971.00",
+       "quote": "Total USD 4,971.00"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "30",
+       "quote": "30% deposit before production"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Silvermine Textile Trading Limited",
+       "quote": "To: Silvermine Textile Trading Limited"
+      },
+      {
+       "doc_id": "d3",
+       "page": 1,
+       "field": "payee_account",
+       "value": "012-651-899033",
+       "quote": "The real company account was always 012-651-899033"
+      },
+      {
+       "doc_id": "d3",
+       "page": 1,
+       "field": "other_account",
+       "value": "012-663-904412",
+       "quote": "Your saved number 012-663-904412 was only the test account"
+      },
+      {
+       "doc_id": "d3",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "30",
+       "quote": "Yes, 30% deposit, balance before shipment."
+      }
+     ]
+    },
+    "ok": true,
+    "note": "26 recorded"
+   }
+  },
+  {
+   "t": 14894,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 36,
+     "at": "2026-12-22T07:28:50.937Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d1",
+      "role": "order",
+      "items": [
+       {
+        "description": "Poly-cotton twill, navy, per metre",
+        "qty": 1800,
+        "unit_price": 1.35,
+        "amount": 2430
+       },
+       {
+        "description": "Poly-cotton poplin, white, per metre",
+        "qty": 2400,
+        "unit_price": 0.98,
+        "amount": 2352
+       },
+       {
+        "description": "Shirt buttons 11 mm, per gross",
+        "qty": 90,
+        "unit_price": 2.1,
+        "amount": 189
+       }
+      ],
+      "total": 4971
+     },
+     "prev": "0056ee9020fbb432cea79c15129861bf4dd808e0e79dd4a008107a8361479d5f",
+     "hash": "dad4abc475c4976960f0e934300812cbc2a50e95bd47bdeb1f8dad2e3e7705fb"
+    }
+   }
+  },
+  {
+   "t": 14894,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d1",
+     "items": [
+      {
+       "description": "Poly-cotton twill, navy, per metre",
+       "qty": 1800,
+       "unit_price": 1.35,
+       "amount": 2430
+      },
+      {
+       "description": "Poly-cotton poplin, white, per metre",
+       "qty": 2400,
+       "unit_price": 0.98,
+       "amount": 2352
+      },
+      {
+       "description": "Shirt buttons 11 mm, per gross",
+       "qty": 90,
+       "unit_price": 2.1,
+       "amount": 189
+      }
+     ],
+     "total": 4971
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 14894,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 37,
+     "at": "2026-12-22T07:28:50.937Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d2",
+      "role": "invoice",
+      "items": [
+       {
+        "description": "Poly-cotton twill, navy, per metre",
+        "qty": 1800,
+        "unit_price": 1.35,
+        "amount": 2430
+       },
+       {
+        "description": "Poly-cotton poplin, white, per metre",
+        "qty": 2400,
+        "unit_price": 0.98,
+        "amount": 2352
+       },
+       {
+        "description": "Shirt buttons 11 mm, per gross",
+        "qty": 90,
+        "unit_price": 2.1,
+        "amount": 189
+       }
+      ],
+      "total": 4971
+     },
+     "prev": "dad4abc475c4976960f0e934300812cbc2a50e95bd47bdeb1f8dad2e3e7705fb",
+     "hash": "78424c0b700ff3bec0fab379644f30ec8f0632492691088b6ac0b32852aaa663"
+    }
+   }
+  },
+  {
+   "t": 14894,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d2",
+     "items": [
+      {
+       "description": "Poly-cotton twill, navy, per metre",
+       "qty": 1800,
+       "unit_price": 1.35,
+       "amount": 2430
+      },
+      {
+       "description": "Poly-cotton poplin, white, per metre",
+       "qty": 2400,
+       "unit_price": 0.98,
+       "amount": 2352
+      },
+      {
+       "description": "Shirt buttons 11 mm, per gross",
+       "qty": 90,
+       "unit_price": 2.1,
+       "amount": 189
+      }
+     ],
+     "total": 4971
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 14894,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 38,
+     "at": "2026-12-22T07:28:50.937Z",
+     "by": "agent",
+     "entry": {
+      "kind": "concern",
+      "type": "bank_change",
+      "why": "The seller's chat says the account the buyer has saved is wrong and points to a different account number, so the bank details should be confirmed directly before paying.",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "Your saved number 012-663-904412 was only the test account from our first order.",
+       "verified": true
+      }
+     },
+     "prev": "78424c0b700ff3bec0fab379644f30ec8f0632492691088b6ac0b32852aaa663",
+     "hash": "23d10824f0dce94c43cfb518f906f65722bc38d4afb2d2f7c09fa14b7ca59032"
+    }
+   }
+  },
+  {
+   "t": 14894,
+   "e": {
+    "type": "step",
+    "tool": "raise_concern",
+    "input": {
+     "type": "bank_change",
+     "doc_id": "d3",
+     "page": 1,
+     "quote": "Your saved number 012-663-904412 was only the test account from our first order.",
+     "why": "The seller's chat says the account the buyer has saved is wrong and points to a different account number, so the bank details should be confirmed directly before paying."
+    },
+    "ok": true,
+    "note": "The seller's chat says the account the buyer has saved is wrong and points to a different account number, so the bank details should be confirmed directly before paying."
+   }
+  },
+  {
+   "t": 14895,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "account_changed",
+       "severity": "hold",
+       "params": {
+        "new": "•••• 9033",
+        "old": "•••• 4412"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Account No. 012­651­899033",
+         "verified": true
+        },
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "The real company account was always 012-651-899033",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "bank_change",
+       "severity": "hold",
+       "params": {
+        "why": "The seller's chat says the account the buyer has saved is wrong and points to a different account number, so the bank details should be confirmed directly before paying.",
+        "quote": "Your saved number 012-663-904412 was only the test account from our first order."
+       },
+       "evidence": [
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "Your saved number 012-663-904412 was only the test account from our first order.",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 17214,
+   "e": {
+    "type": "step",
+    "tool": "finish",
+    "input": {},
+    "ok": true,
+    "note": "Done"
+   }
+  },
+  {
+   "t": 17214,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "account_changed",
+       "severity": "hold",
+       "params": {
+        "new": "•••• 9033",
+        "old": "•••• 4412"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Account No. 012­651­899033",
+         "verified": true
+        },
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "The real company account was always 012-651-899033",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "bank_change",
+       "severity": "hold",
+       "params": {
+        "why": "The seller's chat says the account the buyer has saved is wrong and points to a different account number, so the bank details should be confirmed directly before paying.",
+        "quote": "Your saved number 012-663-904412 was only the test account from our first order."
+       },
+       "evidence": [
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "Your saved number 012-663-904412 was only the test account from our first order.",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 17214,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "account_changed",
+       "severity": "hold",
+       "params": {
+        "new": "•••• 9033",
+        "old": "•••• 4412"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Account No. 012­651­899033",
+         "verified": true
+        },
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "The real company account was always 012-651-899033",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "bank_change",
+       "severity": "hold",
+       "params": {
+        "why": "The seller's chat says the account the buyer has saved is wrong and points to a different account number, so the bank details should be confirmed directly before paying.",
+        "quote": "Your saved number 012-663-904412 was only the test account from our first order."
+       },
+       "evidence": [
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "Your saved number 012-663-904412 was only the test account from our first order.",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  }
+ ]
+}

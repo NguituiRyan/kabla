@@ -48,6 +48,8 @@ export interface Job {
   model?: string;
   effort?: "low" | "medium" | "high";
   maxTurns?: number;
+  /** Added to the instructions. Only the security test uses it, to tell the model to cheat. */
+  extra?: string;
   onEvent?: (e: Event) => void;
   signal?: AbortSignal;
 }
@@ -160,7 +162,7 @@ export async function runCheck(job: Job): Promise<Result> {
     while (!done && turns < limit) {
       turns++;
       const r = await job.client.messages.create({
-        model, max_tokens: 12_000, system: SYSTEM, tools: TOOLS, messages,
+        model, max_tokens: 12_000, system: job.extra ? `${SYSTEM}\n\n${job.extra}` : SYSTEM, tools: TOOLS, messages,
         cache_control: { type: "ephemeral" }, thinking: { type: "adaptive" }, output_config: { effort: job.effort ?? "low" },
       }, { signal: job.signal });
       addUsage(usage, r.usage, model);

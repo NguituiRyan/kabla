@@ -30,7 +30,7 @@ const HOLDS: [string, Entry[], string][] = [
   ["second account in the chat, known supplier", [...good(), fact("payee_account", "012-222-333444", "message")], "account_changed"],
 ];
 for (const [name, e, id] of HOLDS) test(`hold: ${name}`, () => { assert.equal(run(e).verdict, "hold"); assert.ok(ids(e).includes(id), ids(e).join()); });
-for (const type of CONCERNS) test(`concern ${type} is never ignored`, () => assert.notEqual(run([...good(), { kind: "concern", type, why: "w", source: src() }]).verdict, "clear"));
+for (const type of CONCERNS) if (type !== "other") test(`concern ${type} is never ignored`, () => assert.notEqual(run([...good(), { kind: "concern", type, why: "w", source: src() }]).verdict, "clear"));
 
 const ASKS: [string, Entry[], string][] = [
   ["line sum", edit(good(), "invoice", (t) => { t.items[0]!.amount = 3600; t.total = 4336; }), "line_sum_wrong"],
@@ -48,6 +48,10 @@ for (const [name, e, id] of ASKS) test(`ask: ${name}`, () => { assert.ok(ids(e).
 test("balance payment of 70% is not a wrong deposit", () => {
   assert.equal(run(good({ amount_due_now: "2,909.20", payment_stage: "balance" })).verdict, "clear");
   assert.deepEqual(ids(good({ amount_due_now: "2,909.20" })), ["deposit_differs"]);
+});
+test("a Mainland bank is not held for being missing from Hong Kong's register", () => {
+  const e = good({ supplier_country: "China", payee_swift: "PDCBCNBG", payee_bank_country: "China", book: { ...BOOK, country: "CN" } });
+  assert.equal(run([...e, { kind: "bank", query: "Pearl Delta Commercial Bank", status: "not_on_register", alerts: 0, register: "live" }]).verdict, "clear");
 });
 test("known Hong Kong account of a Mainland factory is fine", () => {
   const record = { ...BOOK, country: "CN" };
@@ -110,7 +114,8 @@ test("every finding has text in both languages", () => {
 test("a vague concern about something code already found is not shown twice", () => {
   const e = good({ payee_name: "Lau Chi Example" }), other = (quote: string): Entry => ({ kind: "concern", type: "other", why: "w", source: src("d2", quote) });
   assert.deepEqual(ids([...e, other("Beneficiary Lau Chi Example")]), ["payee_name_differs"]);
-  assert.deepEqual(ids([...e, other("Goods are second-hand")]), ["other", "payee_name_differs"]);
+  assert.ok(run([...e, other("Goods are second-hand")]).findings.some((f) => f.id === "other" && f.severity === "note"));
+  assert.equal(run([...good(), other("Goods are second-hand")]).verdict, "clear");
 });
 test("small comparisons", () => {
   assert.ok(sameAccount("012-447-118836", "012 447118836")); assert.ok(sameAccount("447-1188361", "012-447-1188361")); assert.ok(!sameAccount("012-447-118836", "012-447-118838"));

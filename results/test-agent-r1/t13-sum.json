@@ -1,0 +1,1454 @@
+{
+ "id": "t13-sum",
+ "title": "Sums don't add up",
+ "fault": "sum",
+ "truth": {
+  "verdict": "ask",
+  "must": [
+   [
+    "line_sum_wrong"
+   ]
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "commit": "acef2f2",
+ "verdict": "ask",
+ "found": [
+  "line_sum_wrong"
+ ],
+ "findings": [
+  {
+   "id": "line_sum_wrong",
+   "severity": "ask",
+   "params": {
+    "item": "Poly-cotton poplin, white, per metre",
+    "stated": "2,532.00",
+    "real": "2,352.00"
+   },
+   "evidence": [
+    {
+     "doc": "d2",
+     "page": 1,
+     "quote": "Poly-cotton poplin, white, per metre",
+     "verified": true
+    }
+   ]
+  }
+ ],
+ "finished": true,
+ "turns": 3,
+ "usage": {
+  "input": 8,
+  "cache_write": 9019,
+  "cache_read": 14747,
+  "output": 3958,
+  "calls": 3,
+  "usd": 0.0032546450000000005
+ },
+ "ms": 16836,
+ "events": [
+  {
+   "t": 3,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 1,
+     "at": "2026-12-22T07:27:49.061Z",
+     "by": "code",
+     "entry": {
+      "kind": "stray_account",
+      "value": "012663904412",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "012663904412",
+       "verified": true
+      }
+     },
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "hash": "3d7b01ed03eee8d34cc541bfc105f51da7cccf9930b6543fc01d5337129c80ae"
+    }
+   }
+  },
+  {
+   "t": 1531,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d1"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf"
+   }
+  },
+  {
+   "t": 1531,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d2"
+    },
+    "ok": true,
+    "note": "invoice.pdf"
+   }
+  },
+  {
+   "t": 1531,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d3"
+    },
+    "ok": true,
+    "note": "whatsapp-chat.txt"
+   }
+  },
+  {
+   "t": 1531,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "incomplete",
+     "findings": [
+      {
+       "id": "account_not_explained",
+       "severity": "ask",
+       "params": {
+        "account": "•••• 4412"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "012663904412",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": [
+      "Open d1 (purchase-order.pdf).",
+      "Open d2 (invoice.pdf).",
+      "Open d3 (whatsapp-chat.txt).",
+      "Record supplier_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_account with record_facts, or say it is missing with mark_absent.",
+      "Record total with record_facts, or say it is missing with mark_absent.",
+      "Record supplier_country with record_facts, or say it is missing with mark_absent.",
+      "Look the supplier up in the buyer's book with check_supplier_book.",
+      "d2 shows an account number ending 4412 that you have not recorded. Record it as payee_account, or as other_account if it isn't where the money goes."
+     ]
+    }
+   }
+  },
+  {
+   "t": 14352,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 2,
+     "at": "2026-12-22T07:28:03.411Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d1",
+      "role": "order"
+     },
+     "prev": "3d7b01ed03eee8d34cc541bfc105f51da7cccf9930b6543fc01d5337129c80ae",
+     "hash": "0f72e492d81be0e9f606294dfbb838184d300bbe50d15c9eb130bd9bb07ef94c"
+    }
+   }
+  },
+  {
+   "t": 14352,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d1",
+     "role": "order"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf: order"
+   }
+  },
+  {
+   "t": 14352,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 3,
+     "at": "2026-12-22T07:28:03.411Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d2",
+      "role": "invoice"
+     },
+     "prev": "0f72e492d81be0e9f606294dfbb838184d300bbe50d15c9eb130bd9bb07ef94c",
+     "hash": "83f3a500886656a5ea0daeb87d75480b533f57fb23e0cd40f9c02149c4b87d79"
+    }
+   }
+  },
+  {
+   "t": 14352,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d2",
+     "role": "invoice"
+    },
+    "ok": true,
+    "note": "invoice.pdf: invoice"
+   }
+  },
+  {
+   "t": 14352,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 4,
+     "at": "2026-12-22T07:28:03.411Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d3",
+      "role": "message"
+     },
+     "prev": "83f3a500886656a5ea0daeb87d75480b533f57fb23e0cd40f9c02149c4b87d79",
+     "hash": "e2c4282502f00b4b4b54017fe4329ccebe7e91f53e8f8d006d3332dc5b897a79"
+    }
+   }
+  },
+  {
+   "t": 14352,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d3",
+     "role": "message"
+    },
+    "ok": true,
+    "note": "whatsapp-chat.txt: message"
+   }
+  },
+  {
+   "t": 14352,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 5,
+     "at": "2026-12-22T07:28:03.411Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Silvermine Textile Trading Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Silvermine Textile Trading Limited",
+       "verified": true
+      }
+     },
+     "prev": "e2c4282502f00b4b4b54017fe4329ccebe7e91f53e8f8d006d3332dc5b897a79",
+     "hash": "96e8086d332add677367c4e28e64996da6365af6e80425b7c16a64220254a020"
+    }
+   }
+  },
+  {
+   "t": 14353,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 6,
+     "at": "2026-12-22T07:28:03.412Z",
+     "by": "code",
+     "entry": {
+      "kind": "book",
+      "query": "Silvermine Textile Trading Limited",
+      "record": {
+       "name": "Silvermine Textile Trading Limited",
+       "aliases": [
+        "銀礦紡織貿易有限公司"
+       ],
+       "country": "HK",
+       "accounts": [
+        {
+         "account": "012-663-904412",
+         "bank": "Harbour Crest Bank (Hong Kong) Limited",
+         "payee": "Silvermine Textile Trading Limited",
+         "confirmed": "2026-06-11"
+        }
+       ],
+       "phone": "+852 0100 5564",
+       "emails": [
+        "info@silverminetextile.example"
+       ],
+       "paid_invoices": [
+        "SI-2514"
+       ]
+      }
+     },
+     "prev": "96e8086d332add677367c4e28e64996da6365af6e80425b7c16a64220254a020",
+     "hash": "5bd3efeec454cbc3cd90eaa094ce6233f131944fccb4986c73b344196d7c63c2"
+    }
+   }
+  },
+  {
+   "t": 14353,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 7,
+     "at": "2026-12-22T07:28:03.412Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name_zh",
+      "value": "銀礦紡織貿易有限公司",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "銀礦紡織貿易有限公司",
+       "verified": true
+      }
+     },
+     "prev": "5bd3efeec454cbc3cd90eaa094ce6233f131944fccb4986c73b344196d7c63c2",
+     "hash": "fae408b85964ad6e6d8fc1c7c8e0f8a8b786d23b14d0e49c128eb260baa0b565"
+    }
+   }
+  },
+  {
+   "t": 14353,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 8,
+     "at": "2026-12-22T07:28:03.412Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_reg_no",
+      "value": "99000044",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Business Registration No. 99000044",
+       "verified": true
+      }
+     },
+     "prev": "fae408b85964ad6e6d8fc1c7c8e0f8a8b786d23b14d0e49c128eb260baa0b565",
+     "hash": "b32f835c378385cc210d6c61f47c14b3afe8ae4eb0b8fc20e410ed44bd9ae7e3"
+    }
+   }
+  },
+  {
+   "t": 14353,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 9,
+     "at": "2026-12-22T07:28:03.412Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_country",
+      "value": "Hong Kong",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Flat B, 5/F, Example Mansion, Sham Shui Po, Hong Kong",
+       "verified": true
+      }
+     },
+     "prev": "b32f835c378385cc210d6c61f47c14b3afe8ae4eb0b8fc20e410ed44bd9ae7e3",
+     "hash": "6e28f9c2397878ea8e3b1843c1755bd477eb811231235c7ed8450deccdcefeb5"
+    }
+   }
+  },
+  {
+   "t": 14353,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 10,
+     "at": "2026-12-22T07:28:03.412Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_email",
+      "value": "info@silverminetextile.example",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "info@silverminetextile.example",
+       "verified": true
+      }
+     },
+     "prev": "6e28f9c2397878ea8e3b1843c1755bd477eb811231235c7ed8450deccdcefeb5",
+     "hash": "d546087ebda351fcc83e161805050d13720c783bf1d960e30ef6e11406db7ab3"
+    }
+   }
+  },
+  {
+   "t": 14353,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 11,
+     "at": "2026-12-22T07:28:03.412Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_phone",
+      "value": "+852 0100 5564",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Tel +852 0100 5564",
+       "verified": true
+      }
+     },
+     "prev": "d546087ebda351fcc83e161805050d13720c783bf1d960e30ef6e11406db7ab3",
+     "hash": "8b2bc51ea264c85d6d01bf1e7ec5364f2439acb3a863546b5f095ce7987b04b2"
+    }
+   }
+  },
+  {
+   "t": 14353,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 12,
+     "at": "2026-12-22T07:28:03.412Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_name",
+      "value": "Silvermine Textile Trading Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Beneficiary Silvermine Textile Trading Limited",
+       "verified": true
+      }
+     },
+     "prev": "8b2bc51ea264c85d6d01bf1e7ec5364f2439acb3a863546b5f095ce7987b04b2",
+     "hash": "a776e1f43df4cab1e3ca093f6e33922a0382c138ddd8cb2c9006ea0bd1bc63f7"
+    }
+   }
+  },
+  {
+   "t": 14353,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 13,
+     "at": "2026-12-22T07:28:03.412Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_account",
+      "value": "012-663-904412",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Account No. 012-663-904412",
+       "verified": true
+      }
+     },
+     "prev": "a776e1f43df4cab1e3ca093f6e33922a0382c138ddd8cb2c9006ea0bd1bc63f7",
+     "hash": "05a4fa5df831ba75d68040f249c332c439a80803ac804e1a81cb64667d89bace"
+    }
+   }
+  },
+  {
+   "t": 14353,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 14,
+     "at": "2026-12-22T07:28:03.412Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank",
+      "value": "Harbour Crest Bank (Hong Kong) Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank Harbour Crest Bank (Hong Kong) Limited",
+       "verified": true
+      }
+     },
+     "prev": "05a4fa5df831ba75d68040f249c332c439a80803ac804e1a81cb64667d89bace",
+     "hash": "457311284ffee91bece646bd44beeb07587443b5946fe56dba908a52a61666e8"
+    }
+   }
+  },
+  {
+   "t": 14354,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 15,
+     "at": "2026-12-22T07:28:03.412Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_swift",
+      "value": "HCBKHKHH",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "SWIFT HCBKHKHH",
+       "verified": true
+      }
+     },
+     "prev": "457311284ffee91bece646bd44beeb07587443b5946fe56dba908a52a61666e8",
+     "hash": "1d4ca71944d2a6b30b65b4129c7e390bd20436b449f068534c2af9f0df35a19a"
+    }
+   }
+  },
+  {
+   "t": 14354,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 16,
+     "at": "2026-12-22T07:28:03.413Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank_country",
+      "value": "Hong Kong",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank address 18 Example Road Central, Hong Kong",
+       "verified": true
+      }
+     },
+     "prev": "1d4ca71944d2a6b30b65b4129c7e390bd20436b449f068534c2af9f0df35a19a",
+     "hash": "afa2a737f6aa800f55c16720ddde8c20f3cf494618c454b00e78198d9bc6621e"
+    }
+   }
+  },
+  {
+   "t": 14354,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 17,
+     "at": "2026-12-22T07:28:03.413Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_no",
+      "value": "SI-3065",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "No. SI­3065",
+       "verified": true
+      }
+     },
+     "prev": "afa2a737f6aa800f55c16720ddde8c20f3cf494618c454b00e78198d9bc6621e",
+     "hash": "0afa5ef193d3f9ff00314ee7afa57fd4d324c782fc88b9a3e0c496c743d560f9"
+    }
+   }
+  },
+  {
+   "t": 14354,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 18,
+     "at": "2026-12-22T07:28:03.413Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_date",
+      "value": "2026-12-08",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Date 2026­12­08",
+       "verified": true
+      }
+     },
+     "prev": "0afa5ef193d3f9ff00314ee7afa57fd4d324c782fc88b9a3e0c496c743d560f9",
+     "hash": "16fac69f82dc83f56e977a07f53613b7704f6b019896cbbe8586db4590ea9848"
+    }
+   }
+  },
+  {
+   "t": 14354,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 19,
+     "at": "2026-12-22T07:28:03.413Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Currency USD",
+       "verified": true
+      }
+     },
+     "prev": "16fac69f82dc83f56e977a07f53613b7704f6b019896cbbe8586db4590ea9848",
+     "hash": "1f69c1e70ae1d2f82ea2b80a1e9d1478609a23ad0e927164f1bdffd501faeb3f"
+    }
+   }
+  },
+  {
+   "t": 14354,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 20,
+     "at": "2026-12-22T07:28:03.413Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "5,151.00",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Total USD 5,151.00",
+       "verified": true
+      }
+     },
+     "prev": "1f69c1e70ae1d2f82ea2b80a1e9d1478609a23ad0e927164f1bdffd501faeb3f",
+     "hash": "760654762bb4571e8f12d17dedaca9a18e301f36073b7ffa5ea3ed323dc96d04"
+    }
+   }
+  },
+  {
+   "t": 14354,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 21,
+     "at": "2026-12-22T07:28:03.413Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "amount_due_now",
+      "value": "2,060.40",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (40%): USD 2,060.40",
+       "verified": true
+      }
+     },
+     "prev": "760654762bb4571e8f12d17dedaca9a18e301f36073b7ffa5ea3ed323dc96d04",
+     "hash": "e8a0a4438448030efd01060a47a1f9e861fe529ed7a48667162474603849e5a6"
+    }
+   }
+  },
+  {
+   "t": 14354,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 22,
+     "at": "2026-12-22T07:28:03.413Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payment_stage",
+      "value": "deposit",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (40%)",
+       "verified": true
+      }
+     },
+     "prev": "e8a0a4438448030efd01060a47a1f9e861fe529ed7a48667162474603849e5a6",
+     "hash": "3b1036cc64eaedca3f2932f0e354aae395697cd6214112e83c7772cb2119f011"
+    }
+   }
+  },
+  {
+   "t": 14354,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 23,
+     "at": "2026-12-22T07:28:03.413Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "40",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (40%)",
+       "verified": true
+      }
+     },
+     "prev": "3b1036cc64eaedca3f2932f0e354aae395697cd6214112e83c7772cb2119f011",
+     "hash": "b81946fe592e9a15cd3509c97fa36f5d1bd5fad5fe5e7119ec9fcc3fbc6b7f63"
+    }
+   }
+  },
+  {
+   "t": 14354,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 24,
+     "at": "2026-12-22T07:28:03.413Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Silvermine Textile Trading Limited",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "To: Silvermine Textile Trading Limited",
+       "verified": true
+      }
+     },
+     "prev": "b81946fe592e9a15cd3509c97fa36f5d1bd5fad5fe5e7119ec9fcc3fbc6b7f63",
+     "hash": "c7d8f910c97f0b0f7bfd096028ac22897fa53415fd02776d9c02f8453decdeb3"
+    }
+   }
+  },
+  {
+   "t": 14354,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 25,
+     "at": "2026-12-22T07:28:03.413Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "4,971.00",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Total USD 4,971.00",
+       "verified": true
+      }
+     },
+     "prev": "c7d8f910c97f0b0f7bfd096028ac22897fa53415fd02776d9c02f8453decdeb3",
+     "hash": "b095759c1c6b09124195d3382489139ab6dcc739d28624ef3a4e4bea446faed9"
+    }
+   }
+  },
+  {
+   "t": 14354,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 26,
+     "at": "2026-12-22T07:28:03.413Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Total USD 4,971.00",
+       "verified": true
+      }
+     },
+     "prev": "b095759c1c6b09124195d3382489139ab6dcc739d28624ef3a4e4bea446faed9",
+     "hash": "69b350d6d649d273fe27ca36ca6f9209494959524d3636377577280a7549e428"
+    }
+   }
+  },
+  {
+   "t": 14354,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 27,
+     "at": "2026-12-22T07:28:03.413Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "40",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "40% deposit before production",
+       "verified": true
+      }
+     },
+     "prev": "69b350d6d649d273fe27ca36ca6f9209494959524d3636377577280a7549e428",
+     "hash": "1cb8c1ff1f351074641d65ef6204b3e0216a2b118c9e662470babab88a49de54"
+    }
+   }
+  },
+  {
+   "t": 14354,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 28,
+     "at": "2026-12-22T07:28:03.413Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Silvermine Textile Trading Limited",
+      "role": "message",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "WhatsApp chat with Mrs Fung (Silvermine Textile Trading Limited)",
+       "verified": true
+      }
+     },
+     "prev": "1cb8c1ff1f351074641d65ef6204b3e0216a2b118c9e662470babab88a49de54",
+     "hash": "bc06ac3f043cdfbf52616ff148e85ddf81025d7d786ed7f93cd85f28295058c3"
+    }
+   }
+  },
+  {
+   "t": 14354,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 29,
+     "at": "2026-12-22T07:28:03.413Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_no",
+      "value": "SI-3065",
+      "role": "message",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "Here is the invoice SI-3065.",
+       "verified": true
+      }
+     },
+     "prev": "bc06ac3f043cdfbf52616ff148e85ddf81025d7d786ed7f93cd85f28295058c3",
+     "hash": "2802cfcc377c6aff8efd81d3464345cac37a05e3d464113b57ed044861d547d1"
+    }
+   }
+  },
+  {
+   "t": 14354,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 30,
+     "at": "2026-12-22T07:28:03.413Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "40",
+      "role": "message",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "Yes, 40% deposit, balance before shipment.",
+       "verified": true
+      }
+     },
+     "prev": "2802cfcc377c6aff8efd81d3464345cac37a05e3d464113b57ed044861d547d1",
+     "hash": "9680c65a8bcfe4a530d0996039772e11aa96685285b00d2f00102b5e42023236"
+    }
+   }
+  },
+  {
+   "t": 14354,
+   "e": {
+    "type": "step",
+    "tool": "record_facts",
+    "input": {
+     "facts": [
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Silvermine Textile Trading Limited",
+       "quote": "Silvermine Textile Trading Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_name_zh",
+       "value": "銀礦紡織貿易有限公司",
+       "quote": "銀礦紡織貿易有限公司"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_reg_no",
+       "value": "99000044",
+       "quote": "Business Registration No. 99000044"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_country",
+       "value": "Hong Kong",
+       "quote": "Flat B, 5/F, Example Mansion, Sham Shui Po, Hong Kong"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_email",
+       "value": "info@silverminetextile.example",
+       "quote": "info@silverminetextile.example"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_phone",
+       "value": "+852 0100 5564",
+       "quote": "Tel +852 0100 5564"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_name",
+       "value": "Silvermine Textile Trading Limited",
+       "quote": "Beneficiary Silvermine Textile Trading Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_account",
+       "value": "012-663-904412",
+       "quote": "Account No. 012-663-904412"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank",
+       "value": "Harbour Crest Bank (Hong Kong) Limited",
+       "quote": "Bank Harbour Crest Bank (Hong Kong) Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_swift",
+       "value": "HCBKHKHH",
+       "quote": "SWIFT HCBKHKHH"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank_country",
+       "value": "Hong Kong",
+       "quote": "Bank address 18 Example Road Central, Hong Kong"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_no",
+       "value": "SI-3065",
+       "quote": "No. SI­3065"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_date",
+       "value": "2026-12-08",
+       "quote": "Date 2026­12­08"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Currency USD"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "total",
+       "value": "5,151.00",
+       "quote": "Total USD 5,151.00"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "amount_due_now",
+       "value": "2,060.40",
+       "quote": "Deposit due now (40%): USD 2,060.40"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payment_stage",
+       "value": "deposit",
+       "quote": "Deposit due now (40%)"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "40",
+       "quote": "Deposit due now (40%)"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Silvermine Textile Trading Limited",
+       "quote": "To: Silvermine Textile Trading Limited"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "total",
+       "value": "4,971.00",
+       "quote": "Total USD 4,971.00"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Total USD 4,971.00"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "40",
+       "quote": "40% deposit before production"
+      },
+      {
+       "doc_id": "d3",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Silvermine Textile Trading Limited",
+       "quote": "WhatsApp chat with Mrs Fung (Silvermine Textile Trading Limited)"
+      },
+      {
+       "doc_id": "d3",
+       "page": 1,
+       "field": "invoice_no",
+       "value": "SI-3065",
+       "quote": "Here is the invoice SI-3065."
+      },
+      {
+       "doc_id": "d3",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "40",
+       "quote": "Yes, 40% deposit, balance before shipment."
+      }
+     ]
+    },
+    "ok": true,
+    "note": "25 recorded"
+   }
+  },
+  {
+   "t": 14354,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 31,
+     "at": "2026-12-22T07:28:03.413Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d1",
+      "role": "order",
+      "items": [
+       {
+        "description": "Poly-cotton twill, navy, per metre",
+        "qty": 1800,
+        "unit_price": 1.35,
+        "amount": 2430
+       },
+       {
+        "description": "Poly-cotton poplin, white, per metre",
+        "qty": 2400,
+        "unit_price": 0.98,
+        "amount": 2352
+       },
+       {
+        "description": "Shirt buttons 11 mm, per gross",
+        "qty": 90,
+        "unit_price": 2.1,
+        "amount": 189
+       }
+      ],
+      "total": 4971
+     },
+     "prev": "9680c65a8bcfe4a530d0996039772e11aa96685285b00d2f00102b5e42023236",
+     "hash": "8260c0249cf3c6c71390e34ee7c8827f2a41b3dea2640696bb2454eb87773b20"
+    }
+   }
+  },
+  {
+   "t": 14354,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d1",
+     "items": [
+      {
+       "description": "Poly-cotton twill, navy, per metre",
+       "qty": 1800,
+       "unit_price": 1.35,
+       "amount": 2430
+      },
+      {
+       "description": "Poly-cotton poplin, white, per metre",
+       "qty": 2400,
+       "unit_price": 0.98,
+       "amount": 2352
+      },
+      {
+       "description": "Shirt buttons 11 mm, per gross",
+       "qty": 90,
+       "unit_price": 2.1,
+       "amount": 189
+      }
+     ],
+     "total": 4971
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 14355,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 32,
+     "at": "2026-12-22T07:28:03.414Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d2",
+      "role": "invoice",
+      "items": [
+       {
+        "description": "Poly-cotton twill, navy, per metre",
+        "qty": 1800,
+        "unit_price": 1.35,
+        "amount": 2430
+       },
+       {
+        "description": "Poly-cotton poplin, white, per metre",
+        "qty": 2400,
+        "unit_price": 0.98,
+        "amount": 2532
+       },
+       {
+        "description": "Shirt buttons 11 mm, per gross",
+        "qty": 90,
+        "unit_price": 2.1,
+        "amount": 189
+       }
+      ],
+      "total": 5151
+     },
+     "prev": "8260c0249cf3c6c71390e34ee7c8827f2a41b3dea2640696bb2454eb87773b20",
+     "hash": "e10418e4aacf28f5a8b63ab4f5b7042ae0035fe4df5f0cb4200363f7c7edc9e8"
+    }
+   }
+  },
+  {
+   "t": 14355,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d2",
+     "items": [
+      {
+       "description": "Poly-cotton twill, navy, per metre",
+       "qty": 1800,
+       "unit_price": 1.35,
+       "amount": 2430
+      },
+      {
+       "description": "Poly-cotton poplin, white, per metre",
+       "qty": 2400,
+       "unit_price": 0.98,
+       "amount": 2532
+      },
+      {
+       "description": "Shirt buttons 11 mm, per gross",
+       "qty": 90,
+       "unit_price": 2.1,
+       "amount": 189
+      }
+     ],
+     "total": 5151
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 14355,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 33,
+     "at": "2026-12-22T07:28:03.414Z",
+     "by": "code",
+     "entry": {
+      "kind": "book",
+      "query": "Silvermine Textile Trading Limited",
+      "record": {
+       "name": "Silvermine Textile Trading Limited",
+       "aliases": [
+        "銀礦紡織貿易有限公司"
+       ],
+       "country": "HK",
+       "accounts": [
+        {
+         "account": "012-663-904412",
+         "bank": "Harbour Crest Bank (Hong Kong) Limited",
+         "payee": "Silvermine Textile Trading Limited",
+         "confirmed": "2026-06-11"
+        }
+       ],
+       "phone": "+852 0100 5564",
+       "emails": [
+        "info@silverminetextile.example"
+       ],
+       "paid_invoices": [
+        "SI-2514"
+       ]
+      }
+     },
+     "prev": "e10418e4aacf28f5a8b63ab4f5b7042ae0035fe4df5f0cb4200363f7c7edc9e8",
+     "hash": "30e160baa6fc7852350861fdb1281a30dff236295fd10fc78ec509cd7817a8a6"
+    }
+   }
+  },
+  {
+   "t": 14355,
+   "e": {
+    "type": "step",
+    "tool": "check_supplier_book",
+    "input": {
+     "supplier_name": "Silvermine Textile Trading Limited"
+    },
+    "ok": true,
+    "note": "Paid before: Silvermine Textile Trading Limited"
+   }
+  },
+  {
+   "t": 14355,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 34,
+     "at": "2026-12-22T07:28:03.414Z",
+     "by": "code",
+     "entry": {
+      "kind": "company",
+      "query": "99000044",
+      "status": "found",
+      "name": "Silvermine Textile Trading Limited",
+      "name_zh": "銀礦紡織貿易有限公司",
+      "reg_no": "99000044",
+      "incorporated": "21-11-2011",
+      "register": "test"
+     },
+     "prev": "30e160baa6fc7852350861fdb1281a30dff236295fd10fc78ec509cd7817a8a6",
+     "hash": "49251453ec5c29ca227a36b86e111493f82a84fcd18d8e3dc06634160f621e96"
+    }
+   }
+  },
+  {
+   "t": 14355,
+   "e": {
+    "type": "step",
+    "tool": "check_hk_company",
+    "input": {
+     "reg_no": "99000044",
+     "name": ""
+    },
+    "ok": true,
+    "note": "Silvermine Textile Trading Limited (銀礦紡織貿易有限公司), number 99000044, incorporated 21-11-2011"
+   }
+  },
+  {
+   "t": 14355,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 35,
+     "at": "2026-12-22T07:28:03.414Z",
+     "by": "code",
+     "entry": {
+      "kind": "bank",
+      "query": "Harbour Crest Bank (Hong Kong) Limited",
+      "status": "licensed",
+      "name": "Harbour Crest Bank (Hong Kong) Limited",
+      "alerts": 0,
+      "register": "test"
+     },
+     "prev": "49251453ec5c29ca227a36b86e111493f82a84fcd18d8e3dc06634160f621e96",
+     "hash": "8073d4cc326e0a1aeeb3e7a11b2328895b0646e5412cec0a299f4adaba82eadc"
+    }
+   }
+  },
+  {
+   "t": 14355,
+   "e": {
+    "type": "step",
+    "tool": "check_hk_bank",
+    "input": {
+     "bank_name": "Harbour Crest Bank (Hong Kong) Limited"
+    },
+    "ok": true,
+    "note": "Harbour Crest Bank (Hong Kong) Limited is on the HKMA register."
+   }
+  },
+  {
+   "t": 14381,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "ask",
+     "findings": [
+      {
+       "id": "line_sum_wrong",
+       "severity": "ask",
+       "params": {
+        "item": "Poly-cotton poplin, white, per metre",
+        "stated": "2,532.00",
+        "real": "2,352.00"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Poly-cotton poplin, white, per metre",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 16835,
+   "e": {
+    "type": "step",
+    "tool": "finish",
+    "input": {},
+    "ok": true,
+    "note": "Done"
+   }
+  },
+  {
+   "t": 16836,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "ask",
+     "findings": [
+      {
+       "id": "line_sum_wrong",
+       "severity": "ask",
+       "params": {
+        "item": "Poly-cotton poplin, white, per metre",
+        "stated": "2,532.00",
+        "real": "2,352.00"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Poly-cotton poplin, white, per metre",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 16836,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "ask",
+     "findings": [
+      {
+       "id": "line_sum_wrong",
+       "severity": "ask",
+       "params": {
+        "item": "Poly-cotton poplin, white, per metre",
+        "stated": "2,532.00",
+        "real": "2,352.00"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Poly-cotton poplin, white, per metre",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  }
+ ]
+}

@@ -32,7 +32,14 @@ export function makeRegisters(opts: { test?: TestRegister; fetch?: typeof fetch;
   const f = opts.fetch ?? fetch, ms = opts.timeoutMs ?? 15_000;
   const get = (url: string) => f(url, { signal: AbortSignal.timeout(ms), headers: { accept: "application/json" } });
 
-  async function cr(key: "Brn" | "Comp_name", value: string): Promise<any[] | null> {
+  const seen = new Map<string, Promise<any[] | null>>();
+  /** Asks once more if the register is slow, and remembers the answer for this run. */
+  const cr = (key: "Brn" | "Comp_name", value: string): Promise<any[] | null> => {
+    const id = `${key} ${value}`;
+    if (!seen.has(id)) { const p = askCr(key, value).catch(() => askCr(key, value)); p.catch(() => seen.delete(id)); seen.set(id, p); }
+    return seen.get(id)!;
+  };
+  async function askCr(key: "Brn" | "Comp_name", value: string): Promise<any[] | null> {
     const u = new URL(CR);
     u.searchParams.set("query[0][key1]", key);
     u.searchParams.set("query[0][key2]", key === "Brn" ? "equal" : "begins_with");

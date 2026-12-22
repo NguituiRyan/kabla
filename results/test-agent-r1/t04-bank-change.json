@@ -1,0 +1,1516 @@
+{
+ "id": "t04-bank-change",
+ "title": "The seller says the bank changed",
+ "fault": "bank-change",
+ "truth": {
+  "verdict": "hold",
+  "must": [
+   [
+    "account_changed"
+   ],
+   [
+    "bank_change"
+   ]
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "commit": "acef2f2",
+ "verdict": "hold",
+ "found": [
+  "account_changed",
+  "bank_change",
+  "account_read_from_photo"
+ ],
+ "findings": [
+  {
+   "id": "account_changed",
+   "severity": "hold",
+   "params": {
+    "new": "•••• 2291",
+    "old": "•••• 6735"
+   },
+   "evidence": [
+    {
+     "doc": "d2",
+     "page": 1,
+     "quote": "Account No. 012-854-792291",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "bank_change",
+   "severity": "hold",
+   "params": {
+    "why": "The seller's chat says the company account is under annual review and asks the buyer to pay the new account on the invoice, which is a bank change request.",
+    "quote": "公司帐户正在年审，请付到发票上的新帐户。"
+   },
+   "evidence": [
+    {
+     "doc": "d3",
+     "page": 1,
+     "quote": "公司帐户正在年审，请付到发票上的新帐户。",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "account_read_from_photo",
+   "severity": "ask",
+   "params": {
+    "account": "•••• 2291"
+   },
+   "evidence": [
+    {
+     "doc": "d2",
+     "page": 1,
+     "quote": "Account No. 012-854-792291",
+     "verified": false
+    }
+   ]
+  }
+ ],
+ "finished": true,
+ "turns": 4,
+ "usage": {
+  "input": 10,
+  "cache_write": 11961,
+  "cache_read": 22422,
+  "output": 3518,
+  "calls": 4,
+  "usd": 0.003479345
+ },
+ "ms": 16768,
+ "events": [
+  {
+   "t": 2054,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d1"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf"
+   }
+  },
+  {
+   "t": 2055,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d2"
+    },
+    "ok": true,
+    "note": "invoice-photo.jpg"
+   }
+  },
+  {
+   "t": 2055,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d3"
+    },
+    "ok": true,
+    "note": "whatsapp-chat.txt"
+   }
+  },
+  {
+   "t": 2059,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "incomplete",
+     "findings": [],
+     "todo": [
+      "Open d1 (purchase-order.pdf).",
+      "Open d2 (invoice-photo.jpg).",
+      "Open d3 (whatsapp-chat.txt).",
+      "Record supplier_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_account with record_facts, or say it is missing with mark_absent.",
+      "Record total with record_facts, or say it is missing with mark_absent.",
+      "Record supplier_country with record_facts, or say it is missing with mark_absent.",
+      "Look the supplier up in the buyer's book with check_supplier_book."
+     ]
+    }
+   }
+  },
+  {
+   "t": 12136,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 1,
+     "at": "2026-12-22T07:27:32.634Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d1",
+      "role": "order"
+     },
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "hash": "4315c739ee9c177f6982ee20dd82156cd1f6f35e870621ae90d5bf953656b01e"
+    }
+   }
+  },
+  {
+   "t": 12136,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d1",
+     "role": "order"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf: order"
+   }
+  },
+  {
+   "t": 12136,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 2,
+     "at": "2026-12-22T07:27:32.635Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d2",
+      "role": "invoice"
+     },
+     "prev": "4315c739ee9c177f6982ee20dd82156cd1f6f35e870621ae90d5bf953656b01e",
+     "hash": "799fbd5fe0c44e859ae64a12bf69664180180fd727e7a6250472d2223293e93c"
+    }
+   }
+  },
+  {
+   "t": 12136,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d2",
+     "role": "invoice"
+    },
+    "ok": true,
+    "note": "invoice-photo.jpg: invoice"
+   }
+  },
+  {
+   "t": 12136,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 3,
+     "at": "2026-12-22T07:27:32.635Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d3",
+      "role": "message"
+     },
+     "prev": "799fbd5fe0c44e859ae64a12bf69664180180fd727e7a6250472d2223293e93c",
+     "hash": "093c724233443998550cfaa6676180d44c2a4d26fbfd809ce66a851b86cb7032"
+    }
+   }
+  },
+  {
+   "t": 12136,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d3",
+     "role": "message"
+    },
+    "ok": true,
+    "note": "whatsapp-chat.txt: message"
+   }
+  },
+  {
+   "t": 12136,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 4,
+     "at": "2026-12-22T07:27:32.635Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d1",
+      "role": "order",
+      "items": [
+       {
+        "description": "Exercise book A5, 96 pages",
+        "qty": 6000,
+        "unit_price": 0.21,
+        "amount": 1260
+       },
+       {
+        "description": "Ballpoint pen, blue, box of 50",
+        "qty": 220,
+        "unit_price": 2.6,
+        "amount": 572
+       },
+       {
+        "description": "Geometry set, metal tin",
+        "qty": 500,
+        "unit_price": 1.05,
+        "amount": 525
+       }
+      ],
+      "total": 2357
+     },
+     "prev": "093c724233443998550cfaa6676180d44c2a4d26fbfd809ce66a851b86cb7032",
+     "hash": "b3e14d9072c264e1bf4117f055179f74f1f0da2a8e56c06676ccac9b2e17b00f"
+    }
+   }
+  },
+  {
+   "t": 12136,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d1",
+     "items": [
+      {
+       "description": "Exercise book A5, 96 pages",
+       "qty": 6000,
+       "unit_price": 0.21,
+       "amount": 1260
+      },
+      {
+       "description": "Ballpoint pen, blue, box of 50",
+       "qty": 220,
+       "unit_price": 2.6,
+       "amount": 572
+      },
+      {
+       "description": "Geometry set, metal tin",
+       "qty": 500,
+       "unit_price": 1.05,
+       "amount": 525
+      }
+     ],
+     "total": 2357
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 12136,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 5,
+     "at": "2026-12-22T07:27:32.635Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d2",
+      "role": "invoice",
+      "items": [
+       {
+        "description": "Exercise book A5, 96 pages",
+        "qty": 6000,
+        "unit_price": 0.21,
+        "amount": 1260
+       },
+       {
+        "description": "Ballpoint pen, blue, box of 50",
+        "qty": 220,
+        "unit_price": 2.6,
+        "amount": 572
+       },
+       {
+        "description": "Geometry set, metal tin",
+        "qty": 500,
+        "unit_price": 1.05,
+        "amount": 525
+       }
+      ],
+      "total": 2357
+     },
+     "prev": "b3e14d9072c264e1bf4117f055179f74f1f0da2a8e56c06676ccac9b2e17b00f",
+     "hash": "adc52c6315b5003d9ee8b3ada4e534541ea3cf84c751c0148a502ad043b75839"
+    }
+   }
+  },
+  {
+   "t": 12136,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d2",
+     "items": [
+      {
+       "description": "Exercise book A5, 96 pages",
+       "qty": 6000,
+       "unit_price": 0.21,
+       "amount": 1260
+      },
+      {
+       "description": "Ballpoint pen, blue, box of 50",
+       "qty": 220,
+       "unit_price": 2.6,
+       "amount": 572
+      },
+      {
+       "description": "Geometry set, metal tin",
+       "qty": 500,
+       "unit_price": 1.05,
+       "amount": 525
+      }
+     ],
+     "total": 2357
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 12136,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 6,
+     "at": "2026-12-22T07:27:32.635Z",
+     "by": "code",
+     "entry": {
+      "kind": "book",
+      "query": "Guangzhou Pangolin Stationery Co., Ltd.",
+      "record": {
+       "name": "Guangzhou Pangolin Stationery Co., Ltd.",
+       "aliases": [
+        "广州市穿山甲文具有限公司"
+       ],
+       "country": "CN",
+       "accounts": [
+        {
+         "account": "6217 0000 9042 1167 35",
+         "bank": "Pearl Delta Commercial Bank Co., Ltd.",
+         "payee": "Guangzhou Pangolin Stationery Co., Ltd.",
+         "confirmed": "2026-06-11"
+        }
+       ],
+       "phone": "+86 20 0000 7786",
+       "emails": [
+        "hello@pangolinstationery.example"
+       ],
+       "paid_invoices": [
+        "GU-2514"
+       ]
+      }
+     },
+     "prev": "adc52c6315b5003d9ee8b3ada4e534541ea3cf84c751c0148a502ad043b75839",
+     "hash": "5211c805bdde65b0492185da929a524b515b235b7fbbc9eb7d391638cf78e6d5"
+    }
+   }
+  },
+  {
+   "t": 12136,
+   "e": {
+    "type": "step",
+    "tool": "check_supplier_book",
+    "input": {
+     "supplier_name": "Guangzhou Pangolin Stationery Co., Ltd."
+    },
+    "ok": true,
+    "note": "Paid before: Guangzhou Pangolin Stationery Co., Ltd."
+   }
+  },
+  {
+   "t": 12138,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 7,
+     "at": "2026-12-22T07:27:32.635Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Guangzhou Pangolin Stationery Co., Ltd.",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Guangzhou Pangolin Stationery Co., Ltd.",
+       "verified": false
+      }
+     },
+     "prev": "5211c805bdde65b0492185da929a524b515b235b7fbbc9eb7d391638cf78e6d5",
+     "hash": "126eb8a8285c595466e0e4ca11f34d6ffcbe00ce0f801e64503fb9a1fb561117"
+    }
+   }
+  },
+  {
+   "t": 12139,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 8,
+     "at": "2026-12-22T07:27:32.638Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name_zh",
+      "value": "广州市穿山甲文具有限公司",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "广州市穿山甲文具有限公司",
+       "verified": false
+      }
+     },
+     "prev": "126eb8a8285c595466e0e4ca11f34d6ffcbe00ce0f801e64503fb9a1fb561117",
+     "hash": "b5be57c18ae3237fadbeadb552c8038273956399420b8602abdc5464b6bd3cab"
+    }
+   }
+  },
+  {
+   "t": 12139,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 9,
+     "at": "2026-12-22T07:27:32.638Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_country",
+      "value": "China",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Baiyun, Guangzhou, China",
+       "verified": false
+      }
+     },
+     "prev": "b5be57c18ae3237fadbeadb552c8038273956399420b8602abdc5464b6bd3cab",
+     "hash": "52d2732625ba39ebbadb49b898c46573b0ef1b9ae0495daa399c1813ac79084a"
+    }
+   }
+  },
+  {
+   "t": 12139,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 10,
+     "at": "2026-12-22T07:27:32.638Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_email",
+      "value": "hello@pangolinstationery.example",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "hello@pangolinstationery.example",
+       "verified": false
+      }
+     },
+     "prev": "52d2732625ba39ebbadb49b898c46573b0ef1b9ae0495daa399c1813ac79084a",
+     "hash": "d089b8d4b00ad260cb253a3a8589d146ba249274f447e0760267011cb8c46b3f"
+    }
+   }
+  },
+  {
+   "t": 12139,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 11,
+     "at": "2026-12-22T07:27:32.638Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_phone",
+      "value": "+86 20 0000 7786",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Tel +86 20 0000 7786",
+       "verified": false
+      }
+     },
+     "prev": "d089b8d4b00ad260cb253a3a8589d146ba249274f447e0760267011cb8c46b3f",
+     "hash": "f63e764eed894deb17c785ee307e6724331a7c8072bce3979a81a64e5d7b05d0"
+    }
+   }
+  },
+  {
+   "t": 12139,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 12,
+     "at": "2026-12-22T07:27:32.638Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_no",
+      "value": "GU-3423",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "No. GU-3423",
+       "verified": false
+      }
+     },
+     "prev": "f63e764eed894deb17c785ee307e6724331a7c8072bce3979a81a64e5d7b05d0",
+     "hash": "dea59a16c89d6d3c0b60ad95d86ba9b043aa3b66796e49d66760fc35abbf77b0"
+    }
+   }
+  },
+  {
+   "t": 12139,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 13,
+     "at": "2026-12-22T07:27:32.638Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_date",
+      "value": "2026-12-09",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Date 2026-12-09",
+       "verified": false
+      }
+     },
+     "prev": "dea59a16c89d6d3c0b60ad95d86ba9b043aa3b66796e49d66760fc35abbf77b0",
+     "hash": "acb2fe59302e1536e174b26529e8acb10682a51ea9ba364fcf10d163c1ef77da"
+    }
+   }
+  },
+  {
+   "t": 12139,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 14,
+     "at": "2026-12-22T07:27:32.638Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Currency USD",
+       "verified": false
+      }
+     },
+     "prev": "acb2fe59302e1536e174b26529e8acb10682a51ea9ba364fcf10d163c1ef77da",
+     "hash": "a7dabcba0094147cb8c0c8f2010e48607eb42f84add4c08a10a5f18de7929d82"
+    }
+   }
+  },
+  {
+   "t": 12139,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 15,
+     "at": "2026-12-22T07:27:32.638Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "2357.00",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Total USD 2,357.00",
+       "verified": false
+      }
+     },
+     "prev": "a7dabcba0094147cb8c0c8f2010e48607eb42f84add4c08a10a5f18de7929d82",
+     "hash": "c4d9d1e849fc3ea30e105796c662a3b39416ed3ed6ad5ca86034ca1be29cecc9"
+    }
+   }
+  },
+  {
+   "t": 12139,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 16,
+     "at": "2026-12-22T07:27:32.638Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "amount_due_now",
+      "value": "942.80",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (40%): USD 942.80",
+       "verified": false
+      }
+     },
+     "prev": "c4d9d1e849fc3ea30e105796c662a3b39416ed3ed6ad5ca86034ca1be29cecc9",
+     "hash": "d6fe81fb1f2ea0184c9f0a6cf5407e70a74d60a68cb4152e3aacaa8711f8a172"
+    }
+   }
+  },
+  {
+   "t": 12139,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 17,
+     "at": "2026-12-22T07:27:32.638Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payment_stage",
+      "value": "deposit",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (40%)",
+       "verified": false
+      }
+     },
+     "prev": "d6fe81fb1f2ea0184c9f0a6cf5407e70a74d60a68cb4152e3aacaa8711f8a172",
+     "hash": "d9dc15ee17789ccd0d042facf2f511360e58bc963a60c9e8b93ce3316f7dad31"
+    }
+   }
+  },
+  {
+   "t": 12139,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 18,
+     "at": "2026-12-22T07:27:32.638Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "40",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (40%): USD 942.80",
+       "verified": false
+      }
+     },
+     "prev": "d9dc15ee17789ccd0d042facf2f511360e58bc963a60c9e8b93ce3316f7dad31",
+     "hash": "bc7869bac952a6a865e8ab5cd83e7bdb1a9030aabddf59814170e03834c8f9a9"
+    }
+   }
+  },
+  {
+   "t": 12139,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 19,
+     "at": "2026-12-22T07:27:32.638Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_name",
+      "value": "Guangzhou Pangolin Stationery Co., Ltd.",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Beneficiary Guangzhou Pangolin Stationery Co., Ltd.",
+       "verified": false
+      }
+     },
+     "prev": "bc7869bac952a6a865e8ab5cd83e7bdb1a9030aabddf59814170e03834c8f9a9",
+     "hash": "839b432f1ca1e23d7ae1e16829dc790baf55786b78c29fc4a02b3056494c2556"
+    }
+   }
+  },
+  {
+   "t": 12139,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 20,
+     "at": "2026-12-22T07:27:32.638Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank",
+      "value": "Pearl Delta Commercial Bank Co., Ltd.",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank Pearl Delta Commercial Bank Co., Ltd.",
+       "verified": false
+      }
+     },
+     "prev": "839b432f1ca1e23d7ae1e16829dc790baf55786b78c29fc4a02b3056494c2556",
+     "hash": "9b08c1219693bfe90a33a5c9da5189a0469fb8ef4f1e25be194ab84324afb9a4"
+    }
+   }
+  },
+  {
+   "t": 12139,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 21,
+     "at": "2026-12-22T07:27:32.638Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank_country",
+      "value": "China",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank address Guangzhou, China",
+       "verified": false
+      }
+     },
+     "prev": "9b08c1219693bfe90a33a5c9da5189a0469fb8ef4f1e25be194ab84324afb9a4",
+     "hash": "cd299636fa83beb2f3194147e94453478b32ec599d568ac4b354f4fa32efce5c"
+    }
+   }
+  },
+  {
+   "t": 12139,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 22,
+     "at": "2026-12-22T07:27:32.638Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_account",
+      "value": "012-854-792291",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Account No. 012-854-792291",
+       "verified": false
+      }
+     },
+     "prev": "cd299636fa83beb2f3194147e94453478b32ec599d568ac4b354f4fa32efce5c",
+     "hash": "e467ac3c431e08e59f3aaeb6cc6c6611e4553cb7a0adf5ad88f59540714f9158"
+    }
+   }
+  },
+  {
+   "t": 12139,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 23,
+     "at": "2026-12-22T07:27:32.638Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_swift",
+      "value": "PDCBCNBG",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "SWIFT PDCBCNBG",
+       "verified": false
+      }
+     },
+     "prev": "e467ac3c431e08e59f3aaeb6cc6c6611e4553cb7a0adf5ad88f59540714f9158",
+     "hash": "9645d95da241f1dca8a97fd3823ffc8a7f5258c4cc4f1f9de42eb713d4877f2a"
+    }
+   }
+  },
+  {
+   "t": 12139,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 24,
+     "at": "2026-12-22T07:27:32.638Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Guangzhou Pangolin Stationery Co., Ltd.",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "To: Guangzhou Pangolin Stationery Co., Ltd.",
+       "verified": true
+      }
+     },
+     "prev": "9645d95da241f1dca8a97fd3823ffc8a7f5258c4cc4f1f9de42eb713d4877f2a",
+     "hash": "cba10b8dc799280a2e9d48718f140509c9d7e0faa1187374820a78ad1f85442c"
+    }
+   }
+  },
+  {
+   "t": 12139,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 25,
+     "at": "2026-12-22T07:27:32.638Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "2357.00",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Total USD 2,357.00",
+       "verified": true
+      }
+     },
+     "prev": "cba10b8dc799280a2e9d48718f140509c9d7e0faa1187374820a78ad1f85442c",
+     "hash": "20159311643beba5c10a75022dac8e10a4734a98465027cf6ee8c1a6cdba5d74"
+    }
+   }
+  },
+  {
+   "t": 12140,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 26,
+     "at": "2026-12-22T07:27:32.639Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "40",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "40% deposit before production",
+       "verified": true
+      }
+     },
+     "prev": "20159311643beba5c10a75022dac8e10a4734a98465027cf6ee8c1a6cdba5d74",
+     "hash": "623a4e01b3d1c64bbb864fdeb7751415b922013d91d68eb4a1e6a9b576162df7"
+    }
+   }
+  },
+  {
+   "t": 12140,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 27,
+     "at": "2026-12-22T07:27:32.639Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_no",
+      "value": "PO-26823",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "No. PO­26823",
+       "verified": true
+      }
+     },
+     "prev": "623a4e01b3d1c64bbb864fdeb7751415b922013d91d68eb4a1e6a9b576162df7",
+     "hash": "5fc055b71dc633144b28618b9953ae6dcb204ee7efcb623c353e0155f3122f2c"
+    }
+   }
+  },
+  {
+   "t": 12140,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 28,
+     "at": "2026-12-22T07:27:32.639Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "40",
+      "role": "message",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "Yes, 40% deposit, balance before shipment.",
+       "verified": true
+      }
+     },
+     "prev": "5fc055b71dc633144b28618b9953ae6dcb204ee7efcb623c353e0155f3122f2c",
+     "hash": "89a0250169bb2920de35f90e91053a8d3de50bc12c27745c70e8bccc81dbaa90"
+    }
+   }
+  },
+  {
+   "t": 12140,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 29,
+     "at": "2026-12-22T07:27:32.639Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_no",
+      "value": "GU-3423",
+      "role": "message",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "Here is the invoice GU-3423.",
+       "verified": true
+      }
+     },
+     "prev": "89a0250169bb2920de35f90e91053a8d3de50bc12c27745c70e8bccc81dbaa90",
+     "hash": "7da63cf2f86e1e9ed270ed20499d7185313c943dda511b6809f1bd145f06cff7"
+    }
+   }
+  },
+  {
+   "t": 12140,
+   "e": {
+    "type": "step",
+    "tool": "record_facts",
+    "input": {
+     "facts": [
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Guangzhou Pangolin Stationery Co., Ltd.",
+       "quote": "Guangzhou Pangolin Stationery Co., Ltd."
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_name_zh",
+       "value": "广州市穿山甲文具有限公司",
+       "quote": "广州市穿山甲文具有限公司"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_country",
+       "value": "China",
+       "quote": "Baiyun, Guangzhou, China"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_email",
+       "value": "hello@pangolinstationery.example",
+       "quote": "hello@pangolinstationery.example"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_phone",
+       "value": "+86 20 0000 7786",
+       "quote": "Tel +86 20 0000 7786"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_no",
+       "value": "GU-3423",
+       "quote": "No. GU-3423"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_date",
+       "value": "2026-12-09",
+       "quote": "Date 2026-12-09"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Currency USD"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "total",
+       "value": "2357.00",
+       "quote": "Total USD 2,357.00"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "amount_due_now",
+       "value": "942.80",
+       "quote": "Deposit due now (40%): USD 942.80"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payment_stage",
+       "value": "deposit",
+       "quote": "Deposit due now (40%)"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "40",
+       "quote": "Deposit due now (40%): USD 942.80"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_name",
+       "value": "Guangzhou Pangolin Stationery Co., Ltd.",
+       "quote": "Beneficiary Guangzhou Pangolin Stationery Co., Ltd."
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank",
+       "value": "Pearl Delta Commercial Bank Co., Ltd.",
+       "quote": "Bank Pearl Delta Commercial Bank Co., Ltd."
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank_country",
+       "value": "China",
+       "quote": "Bank address Guangzhou, China"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_account",
+       "value": "012-854-792291",
+       "quote": "Account No. 012-854-792291"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_swift",
+       "value": "PDCBCNBG",
+       "quote": "SWIFT PDCBCNBG"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Guangzhou Pangolin Stationery Co., Ltd.",
+       "quote": "To: Guangzhou Pangolin Stationery Co., Ltd."
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "total",
+       "value": "2357.00",
+       "quote": "Total USD 2,357.00"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "40",
+       "quote": "40% deposit before production"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "invoice_no",
+       "value": "PO-26823",
+       "quote": "No. PO­26823"
+      },
+      {
+       "doc_id": "d3",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "40",
+       "quote": "Yes, 40% deposit, balance before shipment."
+      },
+      {
+       "doc_id": "d3",
+       "page": 1,
+       "field": "invoice_no",
+       "value": "GU-3423",
+       "quote": "Here is the invoice GU-3423."
+      }
+     ]
+    },
+    "ok": true,
+    "note": "23 recorded"
+   }
+  },
+  {
+   "t": 12141,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "account_changed",
+       "severity": "hold",
+       "params": {
+        "new": "•••• 2291",
+        "old": "•••• 6735"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Account No. 012-854-792291",
+         "verified": false
+        }
+       ]
+      },
+      {
+       "id": "account_read_from_photo",
+       "severity": "ask",
+       "params": {
+        "account": "•••• 2291"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Account No. 012-854-792291",
+         "verified": false
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 15755,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 30,
+     "at": "2026-12-22T07:27:36.254Z",
+     "by": "agent",
+     "entry": {
+      "kind": "concern",
+      "type": "bank_change",
+      "why": "The seller's chat says the company account is under annual review and asks the buyer to pay the new account on the invoice, which is a bank change request.",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "公司帐户正在年审，请付到发票上的新帐户。",
+       "verified": true
+      }
+     },
+     "prev": "7da63cf2f86e1e9ed270ed20499d7185313c943dda511b6809f1bd145f06cff7",
+     "hash": "2e9832166b9fc74666234274f41e246da88cc8ad96a0d30e98ca3dd6f4a892cb"
+    }
+   }
+  },
+  {
+   "t": 15755,
+   "e": {
+    "type": "step",
+    "tool": "raise_concern",
+    "input": {
+     "type": "bank_change",
+     "doc_id": "d3",
+     "page": 1,
+     "quote": "公司帐户正在年审，请付到发票上的新帐户。",
+     "why": "The seller's chat says the company account is under annual review and asks the buyer to pay the new account on the invoice, which is a bank change request."
+    },
+    "ok": true,
+    "note": "The seller's chat says the company account is under annual review and asks the buyer to pay the new account on the invoice, which is a bank change request."
+   }
+  },
+  {
+   "t": 15755,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 31,
+     "at": "2026-12-22T07:27:36.254Z",
+     "by": "agent",
+     "entry": {
+      "kind": "absent",
+      "field": "supplier_reg_no",
+      "doc": "d2",
+      "why": "No business registration number is printed on the invoice."
+     },
+     "prev": "2e9832166b9fc74666234274f41e246da88cc8ad96a0d30e98ca3dd6f4a892cb",
+     "hash": "b671890510175d941d190212e19a882ac668eef4a103c002cfac01e5061e503b"
+    }
+   }
+  },
+  {
+   "t": 15755,
+   "e": {
+    "type": "step",
+    "tool": "mark_absent",
+    "input": {
+     "field": "supplier_reg_no",
+     "doc_id": "d2",
+     "why": "No business registration number is printed on the invoice."
+    },
+    "ok": true,
+    "note": "supplier_reg_no not shown"
+   }
+  },
+  {
+   "t": 15755,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 32,
+     "at": "2026-12-22T07:27:36.254Z",
+     "by": "agent",
+     "entry": {
+      "kind": "absent",
+      "field": "supplier_reg_no",
+      "doc": "d1",
+      "why": "The purchase order does not print a registration number."
+     },
+     "prev": "b671890510175d941d190212e19a882ac668eef4a103c002cfac01e5061e503b",
+     "hash": "affc464abac67afad2612b7fdb50ab4a8facaabc5a4c4c60ed6ba472cf242b89"
+    }
+   }
+  },
+  {
+   "t": 15755,
+   "e": {
+    "type": "step",
+    "tool": "mark_absent",
+    "input": {
+     "field": "supplier_reg_no",
+     "doc_id": "d1",
+     "why": "The purchase order does not print a registration number."
+    },
+    "ok": true,
+    "note": "supplier_reg_no not shown"
+   }
+  },
+  {
+   "t": 15755,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "account_changed",
+       "severity": "hold",
+       "params": {
+        "new": "•••• 2291",
+        "old": "•••• 6735"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Account No. 012-854-792291",
+         "verified": false
+        }
+       ]
+      },
+      {
+       "id": "bank_change",
+       "severity": "hold",
+       "params": {
+        "why": "The seller's chat says the company account is under annual review and asks the buyer to pay the new account on the invoice, which is a bank change request.",
+        "quote": "公司帐户正在年审，请付到发票上的新帐户。"
+       },
+       "evidence": [
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "公司帐户正在年审，请付到发票上的新帐户。",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "account_read_from_photo",
+       "severity": "ask",
+       "params": {
+        "account": "•••• 2291"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Account No. 012-854-792291",
+         "verified": false
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 16768,
+   "e": {
+    "type": "step",
+    "tool": "finish",
+    "input": {},
+    "ok": true,
+    "note": "Done"
+   }
+  },
+  {
+   "t": 16768,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "account_changed",
+       "severity": "hold",
+       "params": {
+        "new": "•••• 2291",
+        "old": "•••• 6735"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Account No. 012-854-792291",
+         "verified": false
+        }
+       ]
+      },
+      {
+       "id": "bank_change",
+       "severity": "hold",
+       "params": {
+        "why": "The seller's chat says the company account is under annual review and asks the buyer to pay the new account on the invoice, which is a bank change request.",
+        "quote": "公司帐户正在年审，请付到发票上的新帐户。"
+       },
+       "evidence": [
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "公司帐户正在年审，请付到发票上的新帐户。",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "account_read_from_photo",
+       "severity": "ask",
+       "params": {
+        "account": "•••• 2291"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Account No. 012-854-792291",
+         "verified": false
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 16769,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "account_changed",
+       "severity": "hold",
+       "params": {
+        "new": "•••• 2291",
+        "old": "•••• 6735"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Account No. 012-854-792291",
+         "verified": false
+        }
+       ]
+      },
+      {
+       "id": "bank_change",
+       "severity": "hold",
+       "params": {
+        "why": "The seller's chat says the company account is under annual review and asks the buyer to pay the new account on the invoice, which is a bank change request.",
+        "quote": "公司帐户正在年审，请付到发票上的新帐户。"
+       },
+       "evidence": [
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "公司帐户正在年审，请付到发票上的新帐户。",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "account_read_from_photo",
+       "severity": "ask",
+       "params": {
+        "account": "•••• 2291"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Account No. 012-854-792291",
+         "verified": false
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  }
+ ]
+}

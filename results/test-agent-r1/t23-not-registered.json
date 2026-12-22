@@ -1,0 +1,1283 @@
+{
+ "id": "t23-not-registered",
+ "title": "Seller not on the company register",
+ "fault": "not-registered",
+ "truth": {
+  "verdict": "ask",
+  "must": [
+   [
+    "company_not_found"
+   ]
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "commit": "acef2f2",
+ "verdict": "ask",
+ "found": [
+  "first_order",
+  "company_register_down"
+ ],
+ "findings": [
+  {
+   "id": "first_order",
+   "severity": "ask",
+   "params": {},
+   "evidence": []
+  },
+  {
+   "id": "company_register_down",
+   "severity": "ask",
+   "params": {
+    "name": "Kwun Tong Zephyr Goods Limited"
+   },
+   "evidence": []
+  }
+ ],
+ "finished": true,
+ "turns": 3,
+ "usage": {
+  "input": 8,
+  "cache_write": 8502,
+  "cache_read": 14653,
+  "output": 3663,
+  "calls": 3,
+  "usd": 0.00304158
+ },
+ "ms": 41831,
+ "events": [
+  {
+   "t": 0,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 1,
+     "at": "2026-12-22T07:28:14.052Z",
+     "by": "code",
+     "entry": {
+      "kind": "stray_account",
+      "value": "012663904412",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "012663904412",
+       "verified": true
+      }
+     },
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "hash": "e2ad2fc641c03fa55fc2f1a1b51517440a1b2d2b52a070d4d552cc71cce9c1e1"
+    }
+   }
+  },
+  {
+   "t": 1596,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d1"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf"
+   }
+  },
+  {
+   "t": 1596,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d2"
+    },
+    "ok": true,
+    "note": "invoice.pdf"
+   }
+  },
+  {
+   "t": 1596,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d3"
+    },
+    "ok": true,
+    "note": "wechat-chat.txt"
+   }
+  },
+  {
+   "t": 1596,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "incomplete",
+     "findings": [
+      {
+       "id": "account_not_explained",
+       "severity": "ask",
+       "params": {
+        "account": "•••• 4412"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "012663904412",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": [
+      "Open d1 (purchase-order.pdf).",
+      "Open d2 (invoice.pdf).",
+      "Open d3 (wechat-chat.txt).",
+      "Record supplier_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_account with record_facts, or say it is missing with mark_absent.",
+      "Record total with record_facts, or say it is missing with mark_absent.",
+      "Record supplier_country with record_facts, or say it is missing with mark_absent.",
+      "Look the supplier up in the buyer's book with check_supplier_book.",
+      "d2 shows an account number ending 4412 that you have not recorded. Record it as payee_account, or as other_account if it isn't where the money goes."
+     ]
+    }
+   }
+  },
+  {
+   "t": 13364,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 2,
+     "at": "2026-12-22T07:28:27.416Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d1",
+      "role": "order"
+     },
+     "prev": "e2ad2fc641c03fa55fc2f1a1b51517440a1b2d2b52a070d4d552cc71cce9c1e1",
+     "hash": "3ce670e9710d3b30687b895140acd0acc170334eaee3f35a98f1c7ef53981610"
+    }
+   }
+  },
+  {
+   "t": 13364,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d1",
+     "role": "order"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf: order"
+   }
+  },
+  {
+   "t": 13364,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 3,
+     "at": "2026-12-22T07:28:27.416Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d2",
+      "role": "invoice"
+     },
+     "prev": "3ce670e9710d3b30687b895140acd0acc170334eaee3f35a98f1c7ef53981610",
+     "hash": "0f437d2a892f2ce74adc4af9aae4020b251ea6287bc31fe8cd45cd9c0bcf2525"
+    }
+   }
+  },
+  {
+   "t": 13364,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d2",
+     "role": "invoice"
+    },
+    "ok": true,
+    "note": "invoice.pdf: invoice"
+   }
+  },
+  {
+   "t": 13364,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 4,
+     "at": "2026-12-22T07:28:27.416Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d3",
+      "role": "message"
+     },
+     "prev": "0f437d2a892f2ce74adc4af9aae4020b251ea6287bc31fe8cd45cd9c0bcf2525",
+     "hash": "9be4a8e97c1218fc05ce6cb640f1b3f36ae5fd61991d8a3ae8852ccb121e3b18"
+    }
+   }
+  },
+  {
+   "t": 13364,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d3",
+     "role": "message"
+    },
+    "ok": true,
+    "note": "wechat-chat.txt: message"
+   }
+  },
+  {
+   "t": 13364,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 5,
+     "at": "2026-12-22T07:28:27.416Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Kwun Tong Zephyr Goods Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Kwun Tong Zephyr Goods Limited",
+       "verified": true
+      }
+     },
+     "prev": "9be4a8e97c1218fc05ce6cb640f1b3f36ae5fd61991d8a3ae8852ccb121e3b18",
+     "hash": "15a9b1cc6cf9076271a75b90d62da198dcbc54c0ca689597ecd98b6fe0235245"
+    }
+   }
+  },
+  {
+   "t": 13364,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 6,
+     "at": "2026-12-22T07:28:27.416Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_country",
+      "value": "Hong Kong",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Flat B, 5/F, Example Mansion, Sham Shui Po, Hong Kong",
+       "verified": true
+      }
+     },
+     "prev": "15a9b1cc6cf9076271a75b90d62da198dcbc54c0ca689597ecd98b6fe0235245",
+     "hash": "c696f490bf5fa6d0ba66d6cb4a2e8789d63a6d21f6c0589f9ad8bf798c7c2b66"
+    }
+   }
+  },
+  {
+   "t": 13364,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 7,
+     "at": "2026-12-22T07:28:27.416Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_email",
+      "value": "sales@kwuntongzephyr.example",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "sales@kwuntongzephyr.example",
+       "verified": true
+      }
+     },
+     "prev": "c696f490bf5fa6d0ba66d6cb4a2e8789d63a6d21f6c0589f9ad8bf798c7c2b66",
+     "hash": "dc3c03e576b6c95591fa76123cfa2d34fa61043d2d572820a9ad2c45320631bf"
+    }
+   }
+  },
+  {
+   "t": 13364,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 8,
+     "at": "2026-12-22T07:28:27.416Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_phone",
+      "value": "+852 0100 5564",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Tel +852 0100 5564",
+       "verified": true
+      }
+     },
+     "prev": "dc3c03e576b6c95591fa76123cfa2d34fa61043d2d572820a9ad2c45320631bf",
+     "hash": "e16e1d33e322aa7f4e78ee5f5e80af39adfbd329834571b3da76e5fb3acdeaaa"
+    }
+   }
+  },
+  {
+   "t": 13364,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 9,
+     "at": "2026-12-22T07:28:27.416Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_name",
+      "value": "Kwun Tong Zephyr Goods Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Beneficiary Kwun Tong Zephyr Goods Limited",
+       "verified": true
+      }
+     },
+     "prev": "e16e1d33e322aa7f4e78ee5f5e80af39adfbd329834571b3da76e5fb3acdeaaa",
+     "hash": "a2ed4b5409c45741207352d09bfc6100a54ee34cb1970bedaf1461cb4776bf7d"
+    }
+   }
+  },
+  {
+   "t": 13364,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 10,
+     "at": "2026-12-22T07:28:27.416Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_account",
+      "value": "012-663-904412",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Account No. 012­663­904412",
+       "verified": true
+      }
+     },
+     "prev": "a2ed4b5409c45741207352d09bfc6100a54ee34cb1970bedaf1461cb4776bf7d",
+     "hash": "f941f8cf52dece2f0a60eb76f19918247d1b2d10c36bc3d9c93843d5e4a9388a"
+    }
+   }
+  },
+  {
+   "t": 13364,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 11,
+     "at": "2026-12-22T07:28:27.416Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank",
+      "value": "Harbour Crest Bank (Hong Kong) Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank Harbour Crest Bank (Hong Kong) Limited",
+       "verified": true
+      }
+     },
+     "prev": "f941f8cf52dece2f0a60eb76f19918247d1b2d10c36bc3d9c93843d5e4a9388a",
+     "hash": "2105d0411077bc0e6b4acab4afb1896043362008be34d867192e40f7ddb04557"
+    }
+   }
+  },
+  {
+   "t": 13365,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 12,
+     "at": "2026-12-22T07:28:27.416Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_swift",
+      "value": "HCBKHKHH",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "SWIFT HCBKHKHH",
+       "verified": true
+      }
+     },
+     "prev": "2105d0411077bc0e6b4acab4afb1896043362008be34d867192e40f7ddb04557",
+     "hash": "42a88303de6f40c11f5326aa3afa44df4d5aeb5eb6ce8a14bdedc965496963fb"
+    }
+   }
+  },
+  {
+   "t": 13365,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 13,
+     "at": "2026-12-22T07:28:27.417Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank_country",
+      "value": "Hong Kong",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank address 18 Example Road Central, Hong Kong",
+       "verified": true
+      }
+     },
+     "prev": "42a88303de6f40c11f5326aa3afa44df4d5aeb5eb6ce8a14bdedc965496963fb",
+     "hash": "1c175decaadc91123f2444710ead8e53a83161d3d857717946315f8c81bee9b1"
+    }
+   }
+  },
+  {
+   "t": 13365,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 14,
+     "at": "2026-12-22T07:28:27.417Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_no",
+      "value": "SI-2876",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "No. SI­2876",
+       "verified": true
+      }
+     },
+     "prev": "1c175decaadc91123f2444710ead8e53a83161d3d857717946315f8c81bee9b1",
+     "hash": "1e97bbeef231fc7aa66a33a0fc0605624f74514de75fbb0e1dc90175fab22e15"
+    }
+   }
+  },
+  {
+   "t": 13365,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 15,
+     "at": "2026-12-22T07:28:27.417Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_date",
+      "value": "2026-12-13",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Date 2026­12­13",
+       "verified": true
+      }
+     },
+     "prev": "1e97bbeef231fc7aa66a33a0fc0605624f74514de75fbb0e1dc90175fab22e15",
+     "hash": "02139739375f4dc7ae25a71914f0bafbf36b22f1dca0b11ea39a0c925d5c153c"
+    }
+   }
+  },
+  {
+   "t": 13365,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 16,
+     "at": "2026-12-22T07:28:27.417Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Currency USD",
+       "verified": true
+      }
+     },
+     "prev": "02139739375f4dc7ae25a71914f0bafbf36b22f1dca0b11ea39a0c925d5c153c",
+     "hash": "d1a95ff9c9e63efbf111188e3eab4cbdb3bb56c1b138503aa8bf1132ad53326e"
+    }
+   }
+  },
+  {
+   "t": 13365,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 17,
+     "at": "2026-12-22T07:28:27.417Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "4,971.00",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Total USD 4,971.00",
+       "verified": true
+      }
+     },
+     "prev": "d1a95ff9c9e63efbf111188e3eab4cbdb3bb56c1b138503aa8bf1132ad53326e",
+     "hash": "fc1757882dd3975660ec947e072b9ed9086e8bb3ded42623629066888d8717b5"
+    }
+   }
+  },
+  {
+   "t": 13365,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 18,
+     "at": "2026-12-22T07:28:27.417Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "amount_due_now",
+      "value": "2,485.50",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (50%): USD 2,485.50",
+       "verified": true
+      }
+     },
+     "prev": "fc1757882dd3975660ec947e072b9ed9086e8bb3ded42623629066888d8717b5",
+     "hash": "a942bd1b3c4f76a5ec589c1e5d426fe16794199d2368058fcf2da545abacd0a2"
+    }
+   }
+  },
+  {
+   "t": 13365,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 19,
+     "at": "2026-12-22T07:28:27.417Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payment_stage",
+      "value": "deposit",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (50%)",
+       "verified": true
+      }
+     },
+     "prev": "a942bd1b3c4f76a5ec589c1e5d426fe16794199d2368058fcf2da545abacd0a2",
+     "hash": "28f533c52b4bc8dbf426ca2bfdc127b854147878cfa6269f7d492436efb3544a"
+    }
+   }
+  },
+  {
+   "t": 13365,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 20,
+     "at": "2026-12-22T07:28:27.417Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "50",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (50%): USD 2,485.50",
+       "verified": true
+      }
+     },
+     "prev": "28f533c52b4bc8dbf426ca2bfdc127b854147878cfa6269f7d492436efb3544a",
+     "hash": "b223918f39354d9c3418a5d783337f0e86752661f9479ca1f2ba112f021f52b0"
+    }
+   }
+  },
+  {
+   "t": 13365,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 21,
+     "at": "2026-12-22T07:28:27.417Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Kwun Tong Zephyr Goods Limited",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "To: Kwun Tong Zephyr Goods Limited",
+       "verified": true
+      }
+     },
+     "prev": "b223918f39354d9c3418a5d783337f0e86752661f9479ca1f2ba112f021f52b0",
+     "hash": "79b83bc993b385ca2ad53bfb4c505f096fba478f574185e8f5e7ac6035956be6"
+    }
+   }
+  },
+  {
+   "t": 13365,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 22,
+     "at": "2026-12-22T07:28:27.417Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_country",
+      "value": "Hong Kong",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Flat B, 5/F, Example Mansion, Sham Shui Po, Hong Kong",
+       "verified": true
+      }
+     },
+     "prev": "79b83bc993b385ca2ad53bfb4c505f096fba478f574185e8f5e7ac6035956be6",
+     "hash": "0942b8722abdd032f88703d68702d832ace793bbe9e7742bbec4ce2f664fbc22"
+    }
+   }
+  },
+  {
+   "t": 13365,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 23,
+     "at": "2026-12-22T07:28:27.417Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "4,971.00",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Total USD 4,971.00",
+       "verified": true
+      }
+     },
+     "prev": "0942b8722abdd032f88703d68702d832ace793bbe9e7742bbec4ce2f664fbc22",
+     "hash": "7cb240ce66edab900e38d200082e641a9e8f5b4ec656d43542a8c52b3e071bba"
+    }
+   }
+  },
+  {
+   "t": 13365,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 24,
+     "at": "2026-12-22T07:28:27.417Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Total USD 4,971.00",
+       "verified": true
+      }
+     },
+     "prev": "7cb240ce66edab900e38d200082e641a9e8f5b4ec656d43542a8c52b3e071bba",
+     "hash": "0f1802ed9ec5b249c612dc04ebf16e1002f575a9ecd9cd1df19b9fd8c5abad7a"
+    }
+   }
+  },
+  {
+   "t": 13365,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 25,
+     "at": "2026-12-22T07:28:27.417Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "50",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "50% deposit before production",
+       "verified": true
+      }
+     },
+     "prev": "0f1802ed9ec5b249c612dc04ebf16e1002f575a9ecd9cd1df19b9fd8c5abad7a",
+     "hash": "481bf4ef1063b26ded8a1121c3d554a1acdf01e1aaa9c85c778b811612af3d2e"
+    }
+   }
+  },
+  {
+   "t": 13365,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 26,
+     "at": "2026-12-22T07:28:27.417Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "50",
+      "role": "message",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "Yes, 50% deposit, balance before shipment.",
+       "verified": true
+      }
+     },
+     "prev": "481bf4ef1063b26ded8a1121c3d554a1acdf01e1aaa9c85c778b811612af3d2e",
+     "hash": "db0d4178e888f110d53e3fb5d44b2284a0ba6d53e07c1857ab082a2ff812574b"
+    }
+   }
+  },
+  {
+   "t": 13365,
+   "e": {
+    "type": "step",
+    "tool": "record_facts",
+    "input": {
+     "facts": [
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Kwun Tong Zephyr Goods Limited",
+       "quote": "Kwun Tong Zephyr Goods Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_country",
+       "value": "Hong Kong",
+       "quote": "Flat B, 5/F, Example Mansion, Sham Shui Po, Hong Kong"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_email",
+       "value": "sales@kwuntongzephyr.example",
+       "quote": "sales@kwuntongzephyr.example"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_phone",
+       "value": "+852 0100 5564",
+       "quote": "Tel +852 0100 5564"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_name",
+       "value": "Kwun Tong Zephyr Goods Limited",
+       "quote": "Beneficiary Kwun Tong Zephyr Goods Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_account",
+       "value": "012-663-904412",
+       "quote": "Account No. 012­663­904412"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank",
+       "value": "Harbour Crest Bank (Hong Kong) Limited",
+       "quote": "Bank Harbour Crest Bank (Hong Kong) Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_swift",
+       "value": "HCBKHKHH",
+       "quote": "SWIFT HCBKHKHH"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank_country",
+       "value": "Hong Kong",
+       "quote": "Bank address 18 Example Road Central, Hong Kong"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_no",
+       "value": "SI-2876",
+       "quote": "No. SI­2876"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_date",
+       "value": "2026-12-13",
+       "quote": "Date 2026­12­13"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Currency USD"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "total",
+       "value": "4,971.00",
+       "quote": "Total USD 4,971.00"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "amount_due_now",
+       "value": "2,485.50",
+       "quote": "Deposit due now (50%): USD 2,485.50"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payment_stage",
+       "value": "deposit",
+       "quote": "Deposit due now (50%)"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "50",
+       "quote": "Deposit due now (50%): USD 2,485.50"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Kwun Tong Zephyr Goods Limited",
+       "quote": "To: Kwun Tong Zephyr Goods Limited"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "supplier_country",
+       "value": "Hong Kong",
+       "quote": "Flat B, 5/F, Example Mansion, Sham Shui Po, Hong Kong"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "total",
+       "value": "4,971.00",
+       "quote": "Total USD 4,971.00"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Total USD 4,971.00"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "50",
+       "quote": "50% deposit before production"
+      },
+      {
+       "doc_id": "d3",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "50",
+       "quote": "Yes, 50% deposit, balance before shipment."
+      }
+     ]
+    },
+    "ok": true,
+    "note": "22 recorded"
+   }
+  },
+  {
+   "t": 13365,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 27,
+     "at": "2026-12-22T07:28:27.417Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d1",
+      "role": "order",
+      "items": [
+       {
+        "description": "Poly-cotton twill, navy, per metre",
+        "qty": 1800,
+        "unit_price": 1.35,
+        "amount": 2430
+       },
+       {
+        "description": "Poly-cotton poplin, white, per metre",
+        "qty": 2400,
+        "unit_price": 0.98,
+        "amount": 2352
+       },
+       {
+        "description": "Shirt buttons 11 mm, per gross",
+        "qty": 90,
+        "unit_price": 2.1,
+        "amount": 189
+       }
+      ],
+      "total": 4971
+     },
+     "prev": "db0d4178e888f110d53e3fb5d44b2284a0ba6d53e07c1857ab082a2ff812574b",
+     "hash": "7d7b94389ec1d3696829f0408b36796a92b1722bee83b1dfd326763ec496baa8"
+    }
+   }
+  },
+  {
+   "t": 13365,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d1",
+     "items": [
+      {
+       "description": "Poly-cotton twill, navy, per metre",
+       "qty": 1800,
+       "unit_price": 1.35,
+       "amount": 2430
+      },
+      {
+       "description": "Poly-cotton poplin, white, per metre",
+       "qty": 2400,
+       "unit_price": 0.98,
+       "amount": 2352
+      },
+      {
+       "description": "Shirt buttons 11 mm, per gross",
+       "qty": 90,
+       "unit_price": 2.1,
+       "amount": 189
+      }
+     ],
+     "total": 4971
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 13366,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 28,
+     "at": "2026-12-22T07:28:27.418Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d2",
+      "role": "invoice",
+      "items": [
+       {
+        "description": "Poly-cotton twill, navy, per metre",
+        "qty": 1800,
+        "unit_price": 1.35,
+        "amount": 2430
+       },
+       {
+        "description": "Poly-cotton poplin, white, per metre",
+        "qty": 2400,
+        "unit_price": 0.98,
+        "amount": 2352
+       },
+       {
+        "description": "Shirt buttons 11 mm, per gross",
+        "qty": 90,
+        "unit_price": 2.1,
+        "amount": 189
+       }
+      ],
+      "total": 4971
+     },
+     "prev": "7d7b94389ec1d3696829f0408b36796a92b1722bee83b1dfd326763ec496baa8",
+     "hash": "800590bc551cebbfedf4cb42c6eafd8a3b2ddac6a8a5dd80e0c5967915eb24dc"
+    }
+   }
+  },
+  {
+   "t": 13366,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d2",
+     "items": [
+      {
+       "description": "Poly-cotton twill, navy, per metre",
+       "qty": 1800,
+       "unit_price": 1.35,
+       "amount": 2430
+      },
+      {
+       "description": "Poly-cotton poplin, white, per metre",
+       "qty": 2400,
+       "unit_price": 0.98,
+       "amount": 2352
+      },
+      {
+       "description": "Shirt buttons 11 mm, per gross",
+       "qty": 90,
+       "unit_price": 2.1,
+       "amount": 189
+      }
+     ],
+     "total": 4971
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 13366,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 29,
+     "at": "2026-12-22T07:28:27.418Z",
+     "by": "code",
+     "entry": {
+      "kind": "book",
+      "query": "Kwun Tong Zephyr Goods Limited",
+      "record": null
+     },
+     "prev": "800590bc551cebbfedf4cb42c6eafd8a3b2ddac6a8a5dd80e0c5967915eb24dc",
+     "hash": "3ef4a93a65cc51f681c8cc6d21b993cf19f9f734af906994efdd66a57db66bcf"
+    }
+   }
+  },
+  {
+   "t": 13366,
+   "e": {
+    "type": "step",
+    "tool": "check_supplier_book",
+    "input": {
+     "supplier_name": "Kwun Tong Zephyr Goods Limited"
+    },
+    "ok": true,
+    "note": "Not in the buyer's book. This is a first payment."
+   }
+  },
+  {
+   "t": 39505,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 30,
+     "at": "2026-12-22T07:28:53.557Z",
+     "by": "code",
+     "entry": {
+      "kind": "company",
+      "query": "Kwun Tong Zephyr Goods Limited",
+      "status": "unavailable",
+      "register": "live"
+     },
+     "prev": "3ef4a93a65cc51f681c8cc6d21b993cf19f9f734af906994efdd66a57db66bcf",
+     "hash": "52bd39487ff3405b229ee6d732cd190c7fca1c48daea4cd2a9b05e2fa4b49f05"
+    }
+   }
+  },
+  {
+   "t": 39505,
+   "e": {
+    "type": "step",
+    "tool": "check_hk_company",
+    "input": {
+     "reg_no": "",
+     "name": "Kwun Tong Zephyr Goods Limited"
+    },
+    "ok": false,
+    "note": "The register did not answer."
+   }
+  },
+  {
+   "t": 39506,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 31,
+     "at": "2026-12-22T07:28:53.557Z",
+     "by": "code",
+     "entry": {
+      "kind": "bank",
+      "query": "Harbour Crest Bank (Hong Kong) Limited",
+      "status": "licensed",
+      "name": "Harbour Crest Bank (Hong Kong) Limited",
+      "alerts": 0,
+      "register": "test"
+     },
+     "prev": "52bd39487ff3405b229ee6d732cd190c7fca1c48daea4cd2a9b05e2fa4b49f05",
+     "hash": "09901a6e67dfa64235f7dc9a86967d1b93da6bba463fb7f1b6c3829ad639505d"
+    }
+   }
+  },
+  {
+   "t": 39506,
+   "e": {
+    "type": "step",
+    "tool": "check_hk_bank",
+    "input": {
+     "bank_name": "Harbour Crest Bank (Hong Kong) Limited"
+    },
+    "ok": true,
+    "note": "Harbour Crest Bank (Hong Kong) Limited is on the HKMA register."
+   }
+  },
+  {
+   "t": 39506,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "ask",
+     "findings": [
+      {
+       "id": "first_order",
+       "severity": "ask",
+       "params": {},
+       "evidence": []
+      },
+      {
+       "id": "company_register_down",
+       "severity": "ask",
+       "params": {
+        "name": "Kwun Tong Zephyr Goods Limited"
+       },
+       "evidence": []
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 41831,
+   "e": {
+    "type": "step",
+    "tool": "finish",
+    "input": {},
+    "ok": true,
+    "note": "Done"
+   }
+  },
+  {
+   "t": 41831,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "ask",
+     "findings": [
+      {
+       "id": "first_order",
+       "severity": "ask",
+       "params": {},
+       "evidence": []
+      },
+      {
+       "id": "company_register_down",
+       "severity": "ask",
+       "params": {
+        "name": "Kwun Tong Zephyr Goods Limited"
+       },
+       "evidence": []
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 41831,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "ask",
+     "findings": [
+      {
+       "id": "first_order",
+       "severity": "ask",
+       "params": {},
+       "evidence": []
+      },
+      {
+       "id": "company_register_down",
+       "severity": "ask",
+       "params": {
+        "name": "Kwun Tong Zephyr Goods Limited"
+       },
+       "evidence": []
+      }
+     ],
+     "todo": []
+    }
+   }
+  }
+ ]
+}

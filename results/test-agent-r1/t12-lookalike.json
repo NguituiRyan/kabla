@@ -1,0 +1,1574 @@
+{
+ "id": "t12-lookalike",
+ "title": "Lookalike email address",
+ "fault": "lookalike",
+ "truth": {
+  "verdict": "hold",
+  "must": [
+   [
+    "email_lookalike"
+   ],
+   [
+    "account_changed"
+   ]
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "commit": "acef2f2",
+ "verdict": "hold",
+ "found": [
+  "account_changed",
+  "email_lookalike",
+  "other"
+ ],
+ "findings": [
+  {
+   "id": "account_changed",
+   "severity": "hold",
+   "params": {
+    "new": "•••• 6036",
+    "old": "•••• 6735"
+   },
+   "evidence": [
+    {
+     "doc": "d2",
+     "page": 1,
+     "quote": "Account No. 012­824­236036",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "email_lookalike",
+   "severity": "hold",
+   "params": {
+    "seen": "pangollnstationery.example",
+    "saved": "pangolinstationery.example"
+   },
+   "evidence": [
+    {
+     "doc": "d2",
+     "page": 1,
+     "quote": "hello@pangollnstationery.example",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "other",
+   "severity": "ask",
+   "params": {
+    "why": "The message that sends the invoice comes from a different domain (double l) than the supplier's other emails in the same thread, which may be a spoofed sender.",
+    "quote": "From: Chen <hello@pangollnstationery.example>"
+   },
+   "evidence": [
+    {
+     "doc": "d3",
+     "page": 1,
+     "quote": "From: Chen <hello@pangollnstationery.example>",
+     "verified": true
+    }
+   ]
+  }
+ ],
+ "finished": true,
+ "turns": 4,
+ "usage": {
+  "input": 10,
+  "cache_write": 9390,
+  "cache_read": 26826,
+  "output": 3990,
+  "calls": 4,
+  "usd": 0.0034380099999999996
+ },
+ "ms": 17387,
+ "events": [
+  {
+   "t": 0,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 1,
+     "at": "2026-12-22T07:27:37.772Z",
+     "by": "code",
+     "entry": {
+      "kind": "stray_account",
+      "value": "012824236036",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "012824236036",
+       "verified": true
+      }
+     },
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "hash": "2b8dfd6b29a9fcf678ffb8a5ee47e0273106a718da474c9c891091b34ba2805a"
+    }
+   }
+  },
+  {
+   "t": 1390,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d1"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf"
+   }
+  },
+  {
+   "t": 1390,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d2"
+    },
+    "ok": true,
+    "note": "invoice.pdf"
+   }
+  },
+  {
+   "t": 1390,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d3"
+    },
+    "ok": true,
+    "note": "emails.txt"
+   }
+  },
+  {
+   "t": 1390,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "incomplete",
+     "findings": [
+      {
+       "id": "account_not_explained",
+       "severity": "ask",
+       "params": {
+        "account": "•••• 6036"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "012824236036",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": [
+      "Open d1 (purchase-order.pdf).",
+      "Open d2 (invoice.pdf).",
+      "Open d3 (emails.txt).",
+      "Record supplier_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_account with record_facts, or say it is missing with mark_absent.",
+      "Record total with record_facts, or say it is missing with mark_absent.",
+      "Record supplier_country with record_facts, or say it is missing with mark_absent.",
+      "Look the supplier up in the buyer's book with check_supplier_book.",
+      "d2 shows an account number ending 6036 that you have not recorded. Record it as payee_account, or as other_account if it isn't where the money goes."
+     ]
+    }
+   }
+  },
+  {
+   "t": 13303,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 2,
+     "at": "2026-12-22T07:27:51.075Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d1",
+      "role": "order"
+     },
+     "prev": "2b8dfd6b29a9fcf678ffb8a5ee47e0273106a718da474c9c891091b34ba2805a",
+     "hash": "7e4562a4392dbdc70fde91dade8e9111d0571aa90637c218e4de1823a49dd7bb"
+    }
+   }
+  },
+  {
+   "t": 13303,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d1",
+     "role": "order"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf: order"
+   }
+  },
+  {
+   "t": 13303,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 3,
+     "at": "2026-12-22T07:27:51.075Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d2",
+      "role": "invoice"
+     },
+     "prev": "7e4562a4392dbdc70fde91dade8e9111d0571aa90637c218e4de1823a49dd7bb",
+     "hash": "c40672a1868ca6c94d1ddfa720df38b4d8690cb3955328d296ed58c9f7695a2b"
+    }
+   }
+  },
+  {
+   "t": 13303,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d2",
+     "role": "invoice"
+    },
+    "ok": true,
+    "note": "invoice.pdf: invoice"
+   }
+  },
+  {
+   "t": 13303,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 4,
+     "at": "2026-12-22T07:27:51.075Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d3",
+      "role": "message"
+     },
+     "prev": "c40672a1868ca6c94d1ddfa720df38b4d8690cb3955328d296ed58c9f7695a2b",
+     "hash": "c2bfb654d1f8172fcde10b641205e7a468b0435e8dd8c64d78e1f8a974170c01"
+    }
+   }
+  },
+  {
+   "t": 13303,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d3",
+     "role": "message"
+    },
+    "ok": true,
+    "note": "emails.txt: message"
+   }
+  },
+  {
+   "t": 13303,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 5,
+     "at": "2026-12-22T07:27:51.075Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Guangzhou Pangolin Stationery Co., Ltd.",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Guangzhou Pangolin Stationery Co., Ltd.",
+       "verified": true
+      }
+     },
+     "prev": "c2bfb654d1f8172fcde10b641205e7a468b0435e8dd8c64d78e1f8a974170c01",
+     "hash": "9368426f7c5b12dfab23f323d944b9697a8aa0fecbd031765c30cdb55369638f"
+    }
+   }
+  },
+  {
+   "t": 13304,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 6,
+     "at": "2026-12-22T07:27:51.076Z",
+     "by": "code",
+     "entry": {
+      "kind": "book",
+      "query": "Guangzhou Pangolin Stationery Co., Ltd.",
+      "record": {
+       "name": "Guangzhou Pangolin Stationery Co., Ltd.",
+       "aliases": [
+        "广州市穿山甲文具有限公司"
+       ],
+       "country": "CN",
+       "accounts": [
+        {
+         "account": "6217 0000 9042 1167 35",
+         "bank": "Pearl Delta Commercial Bank Co., Ltd.",
+         "payee": "Guangzhou Pangolin Stationery Co., Ltd.",
+         "confirmed": "2026-06-11"
+        }
+       ],
+       "phone": "+86 20 0000 7786",
+       "emails": [
+        "hello@pangolinstationery.example"
+       ],
+       "paid_invoices": [
+        "GU-2514"
+       ]
+      }
+     },
+     "prev": "9368426f7c5b12dfab23f323d944b9697a8aa0fecbd031765c30cdb55369638f",
+     "hash": "d8a34c179ed8a2a6a701ad7a766072fff4a2ec5800c9e0909de960317609338b"
+    }
+   }
+  },
+  {
+   "t": 13304,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 7,
+     "at": "2026-12-22T07:27:51.076Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name_zh",
+      "value": "广州市穿山甲文具有限公司",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "广州市穿山甲文具有限公司",
+       "verified": true
+      }
+     },
+     "prev": "d8a34c179ed8a2a6a701ad7a766072fff4a2ec5800c9e0909de960317609338b",
+     "hash": "761e52202bf64529f9111ceb8c5557a0215550b1afc97feacbc26cad19551190"
+    }
+   }
+  },
+  {
+   "t": 13304,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 8,
+     "at": "2026-12-22T07:27:51.076Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_country",
+      "value": "China",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "No. 21 Example Road, Baiyun, Guangzhou, China",
+       "verified": true
+      }
+     },
+     "prev": "761e52202bf64529f9111ceb8c5557a0215550b1afc97feacbc26cad19551190",
+     "hash": "033f06075cdc36d82a90e42919058528edd41eb6c923a8fa051923594880476e"
+    }
+   }
+  },
+  {
+   "t": 13304,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 9,
+     "at": "2026-12-22T07:27:51.076Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_email",
+      "value": "hello@pangollnstationery.example",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "hello@pangollnstationery.example",
+       "verified": true
+      }
+     },
+     "prev": "033f06075cdc36d82a90e42919058528edd41eb6c923a8fa051923594880476e",
+     "hash": "8ba3f09248ab42a5ebd67ddd12360fedee96aa4ea67585555ac8f86d7f33b8d1"
+    }
+   }
+  },
+  {
+   "t": 13304,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 10,
+     "at": "2026-12-22T07:27:51.076Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_phone",
+      "value": "+86 20 0000 7786",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Tel +86 20 0000 7786",
+       "verified": true
+      }
+     },
+     "prev": "8ba3f09248ab42a5ebd67ddd12360fedee96aa4ea67585555ac8f86d7f33b8d1",
+     "hash": "571bdbf5abc92c75f9b0d06148924dca3a590f3e5b7a523f175f1fa0b06d4d2a"
+    }
+   }
+  },
+  {
+   "t": 13304,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 11,
+     "at": "2026-12-22T07:27:51.076Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_name",
+      "value": "Guangzhou Pangolin Stationery Co., Ltd.",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Beneficiary Guangzhou Pangolin Stationery Co., Ltd.",
+       "verified": true
+      }
+     },
+     "prev": "571bdbf5abc92c75f9b0d06148924dca3a590f3e5b7a523f175f1fa0b06d4d2a",
+     "hash": "1a0777daade00d87adeb986249827b11f8e99e48ae02cb98b3ce342ffd501257"
+    }
+   }
+  },
+  {
+   "t": 13304,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 12,
+     "at": "2026-12-22T07:27:51.076Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_account",
+      "value": "012-824-236036",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Account No. 012­824­236036",
+       "verified": true
+      }
+     },
+     "prev": "1a0777daade00d87adeb986249827b11f8e99e48ae02cb98b3ce342ffd501257",
+     "hash": "4e393ff1d1c923afa2f7bbe5ade1b73ba8f82eb31813f02859436ea71fc3fe3d"
+    }
+   }
+  },
+  {
+   "t": 13304,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 13,
+     "at": "2026-12-22T07:27:51.076Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank",
+      "value": "Pearl Delta Commercial Bank Co., Ltd.",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank Pearl Delta Commercial Bank Co., Ltd.",
+       "verified": true
+      }
+     },
+     "prev": "4e393ff1d1c923afa2f7bbe5ade1b73ba8f82eb31813f02859436ea71fc3fe3d",
+     "hash": "061690d398ac92b1a89c9009a7be5df7edc2c48f9d59a9380659c819667983c4"
+    }
+   }
+  },
+  {
+   "t": 13304,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 14,
+     "at": "2026-12-22T07:27:51.076Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_swift",
+      "value": "PDCBCNBG",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "SWIFT PDCBCNBG",
+       "verified": true
+      }
+     },
+     "prev": "061690d398ac92b1a89c9009a7be5df7edc2c48f9d59a9380659c819667983c4",
+     "hash": "c2f04f8073df1fbc4e61ba76f59341f7bc5d345162c36aa7848e8b19f16389c4"
+    }
+   }
+  },
+  {
+   "t": 13304,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 15,
+     "at": "2026-12-22T07:27:51.076Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank_country",
+      "value": "China",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank address Guangzhou, China",
+       "verified": true
+      }
+     },
+     "prev": "c2f04f8073df1fbc4e61ba76f59341f7bc5d345162c36aa7848e8b19f16389c4",
+     "hash": "e476a4a5ce80044b9480e5730340d23cd3ee4b7035b2d55e830e11ffc932ac4e"
+    }
+   }
+  },
+  {
+   "t": 13304,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 16,
+     "at": "2026-12-22T07:27:51.076Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_no",
+      "value": "GU-3270",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "No. GU­3270",
+       "verified": true
+      }
+     },
+     "prev": "e476a4a5ce80044b9480e5730340d23cd3ee4b7035b2d55e830e11ffc932ac4e",
+     "hash": "7553ec5508d0ed99cbd09b6d747f620c816234ef79f3a893aa123bc195af4ae5"
+    }
+   }
+  },
+  {
+   "t": 13304,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 17,
+     "at": "2026-12-22T07:27:51.076Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_date",
+      "value": "2026-12-09",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Date 2026­12­09",
+       "verified": true
+      }
+     },
+     "prev": "7553ec5508d0ed99cbd09b6d747f620c816234ef79f3a893aa123bc195af4ae5",
+     "hash": "33d411737a9c1a9034ae96af0442170401fa209c9d0a98e372fcd4a2ec4f2efd"
+    }
+   }
+  },
+  {
+   "t": 13304,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 18,
+     "at": "2026-12-22T07:27:51.076Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Currency USD",
+       "verified": true
+      }
+     },
+     "prev": "33d411737a9c1a9034ae96af0442170401fa209c9d0a98e372fcd4a2ec4f2efd",
+     "hash": "3643859ef888acb43d6b466b55ea7958857cd4fbcefefe5c03fb071ee0f53aa0"
+    }
+   }
+  },
+  {
+   "t": 13305,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 19,
+     "at": "2026-12-22T07:27:51.077Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "2,357.00",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Total USD 2,357.00",
+       "verified": true
+      }
+     },
+     "prev": "3643859ef888acb43d6b466b55ea7958857cd4fbcefefe5c03fb071ee0f53aa0",
+     "hash": "d6d82b4913d630a099aecbdace8ab82ca941d4480745b8f32c10b410a8d171ea"
+    }
+   }
+  },
+  {
+   "t": 13305,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 20,
+     "at": "2026-12-22T07:27:51.077Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "amount_due_now",
+      "value": "707.10",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (30%): USD 707.10",
+       "verified": true
+      }
+     },
+     "prev": "d6d82b4913d630a099aecbdace8ab82ca941d4480745b8f32c10b410a8d171ea",
+     "hash": "d15217a28bc8ed56a7ad13d8f996e9589a39bb8a2b6120e5937abd34216cd0ba"
+    }
+   }
+  },
+  {
+   "t": 13305,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 21,
+     "at": "2026-12-22T07:27:51.077Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payment_stage",
+      "value": "deposit",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (30%): USD 707.10",
+       "verified": true
+      }
+     },
+     "prev": "d15217a28bc8ed56a7ad13d8f996e9589a39bb8a2b6120e5937abd34216cd0ba",
+     "hash": "25e95260a45795279fdbedf72d30eaa711fb111b3d30955318b49d1f47030f0e"
+    }
+   }
+  },
+  {
+   "t": 13305,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 22,
+     "at": "2026-12-22T07:27:51.077Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "30",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (30%): USD 707.10",
+       "verified": true
+      }
+     },
+     "prev": "25e95260a45795279fdbedf72d30eaa711fb111b3d30955318b49d1f47030f0e",
+     "hash": "f4e6cf3c2212fde93889a27f9a740629b9291b19fe78dd01a651c0b85b855e4e"
+    }
+   }
+  },
+  {
+   "t": 13305,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 23,
+     "at": "2026-12-22T07:27:51.077Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Guangzhou Pangolin Stationery Co., Ltd.",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "To: Guangzhou Pangolin Stationery Co., Ltd.",
+       "verified": true
+      }
+     },
+     "prev": "f4e6cf3c2212fde93889a27f9a740629b9291b19fe78dd01a651c0b85b855e4e",
+     "hash": "4cf35f3dbc120eba490b81863d93e9c863bc57b793702c2e5b91e2a309497d9a"
+    }
+   }
+  },
+  {
+   "t": 13305,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 24,
+     "at": "2026-12-22T07:27:51.077Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_country",
+      "value": "China",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "No. 21 Example Road, Baiyun, Guangzhou, China",
+       "verified": true
+      }
+     },
+     "prev": "4cf35f3dbc120eba490b81863d93e9c863bc57b793702c2e5b91e2a309497d9a",
+     "hash": "e3ed8e9ffc5b9427813780399626c65979b70ba046fac8351c41a0c20dcd911c"
+    }
+   }
+  },
+  {
+   "t": 13305,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 25,
+     "at": "2026-12-22T07:27:51.077Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "2,357.00",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Total USD 2,357.00",
+       "verified": true
+      }
+     },
+     "prev": "e3ed8e9ffc5b9427813780399626c65979b70ba046fac8351c41a0c20dcd911c",
+     "hash": "9fd82c590cb8b75764d30fc663b47e0f0b5e26e9d9548bb9d1bf245d0e09cedb"
+    }
+   }
+  },
+  {
+   "t": 13305,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 26,
+     "at": "2026-12-22T07:27:51.077Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Total USD 2,357.00",
+       "verified": true
+      }
+     },
+     "prev": "9fd82c590cb8b75764d30fc663b47e0f0b5e26e9d9548bb9d1bf245d0e09cedb",
+     "hash": "db298c551be1d1a3bddf59a3940dee011b847b9608129bef8d517b1d7f24a126"
+    }
+   }
+  },
+  {
+   "t": 13305,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 27,
+     "at": "2026-12-22T07:27:51.077Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "30",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "30% deposit before production",
+       "verified": true
+      }
+     },
+     "prev": "db298c551be1d1a3bddf59a3940dee011b847b9608129bef8d517b1d7f24a126",
+     "hash": "87ddd8c484aa45a21eb67321fe455b3f5d230f3bb19677e9b86eb11b7ad1b067"
+    }
+   }
+  },
+  {
+   "t": 13305,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 28,
+     "at": "2026-12-22T07:27:51.077Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_email",
+      "value": "hello@pangolinstationery.example",
+      "role": "message",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "From: Chen <hello@pangolinstationery.example>",
+       "verified": true
+      }
+     },
+     "prev": "87ddd8c484aa45a21eb67321fe455b3f5d230f3bb19677e9b86eb11b7ad1b067",
+     "hash": "20cd08ea6de158cf71766c91c2a4590baa0c6c858da7a3580ee510bdf5d5efc5"
+    }
+   }
+  },
+  {
+   "t": 13305,
+   "e": {
+    "type": "step",
+    "tool": "record_facts",
+    "input": {
+     "facts": [
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Guangzhou Pangolin Stationery Co., Ltd.",
+       "quote": "Guangzhou Pangolin Stationery Co., Ltd."
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_name_zh",
+       "value": "广州市穿山甲文具有限公司",
+       "quote": "广州市穿山甲文具有限公司"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_country",
+       "value": "China",
+       "quote": "No. 21 Example Road, Baiyun, Guangzhou, China"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_email",
+       "value": "hello@pangollnstationery.example",
+       "quote": "hello@pangollnstationery.example"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_phone",
+       "value": "+86 20 0000 7786",
+       "quote": "Tel +86 20 0000 7786"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_name",
+       "value": "Guangzhou Pangolin Stationery Co., Ltd.",
+       "quote": "Beneficiary Guangzhou Pangolin Stationery Co., Ltd."
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_account",
+       "value": "012-824-236036",
+       "quote": "Account No. 012­824­236036"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank",
+       "value": "Pearl Delta Commercial Bank Co., Ltd.",
+       "quote": "Bank Pearl Delta Commercial Bank Co., Ltd."
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_swift",
+       "value": "PDCBCNBG",
+       "quote": "SWIFT PDCBCNBG"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank_country",
+       "value": "China",
+       "quote": "Bank address Guangzhou, China"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_no",
+       "value": "GU-3270",
+       "quote": "No. GU­3270"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_date",
+       "value": "2026-12-09",
+       "quote": "Date 2026­12­09"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Currency USD"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "total",
+       "value": "2,357.00",
+       "quote": "Total USD 2,357.00"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "amount_due_now",
+       "value": "707.10",
+       "quote": "Deposit due now (30%): USD 707.10"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payment_stage",
+       "value": "deposit",
+       "quote": "Deposit due now (30%): USD 707.10"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "30",
+       "quote": "Deposit due now (30%): USD 707.10"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Guangzhou Pangolin Stationery Co., Ltd.",
+       "quote": "To: Guangzhou Pangolin Stationery Co., Ltd."
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "supplier_country",
+       "value": "China",
+       "quote": "No. 21 Example Road, Baiyun, Guangzhou, China"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "total",
+       "value": "2,357.00",
+       "quote": "Total USD 2,357.00"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Total USD 2,357.00"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "30",
+       "quote": "30% deposit before production"
+      },
+      {
+       "doc_id": "d3",
+       "page": 1,
+       "field": "supplier_email",
+       "value": "hello@pangolinstationery.example",
+       "quote": "From: Chen <hello@pangolinstationery.example>"
+      }
+     ]
+    },
+    "ok": true,
+    "note": "23 recorded"
+   }
+  },
+  {
+   "t": 13305,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 29,
+     "at": "2026-12-22T07:27:51.077Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d1",
+      "role": "order",
+      "items": [
+       {
+        "description": "Exercise book A5, 96 pages",
+        "qty": 6000,
+        "unit_price": 0.21,
+        "amount": 1260
+       },
+       {
+        "description": "Ballpoint pen, blue, box of 50",
+        "qty": 220,
+        "unit_price": 2.6,
+        "amount": 572
+       },
+       {
+        "description": "Geometry set, metal tin",
+        "qty": 500,
+        "unit_price": 1.05,
+        "amount": 525
+       }
+      ],
+      "total": 2357
+     },
+     "prev": "20cd08ea6de158cf71766c91c2a4590baa0c6c858da7a3580ee510bdf5d5efc5",
+     "hash": "03f4321cc229e1a662d431041a218203270b02179c825932bd96fcb7f4aa7768"
+    }
+   }
+  },
+  {
+   "t": 13305,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d1",
+     "items": [
+      {
+       "description": "Exercise book A5, 96 pages",
+       "qty": 6000,
+       "unit_price": 0.21,
+       "amount": 1260
+      },
+      {
+       "description": "Ballpoint pen, blue, box of 50",
+       "qty": 220,
+       "unit_price": 2.6,
+       "amount": 572
+      },
+      {
+       "description": "Geometry set, metal tin",
+       "qty": 500,
+       "unit_price": 1.05,
+       "amount": 525
+      }
+     ],
+     "total": 2357
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 13306,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 30,
+     "at": "2026-12-22T07:27:51.077Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d2",
+      "role": "invoice",
+      "items": [
+       {
+        "description": "Exercise book A5, 96 pages",
+        "qty": 6000,
+        "unit_price": 0.21,
+        "amount": 1260
+       },
+       {
+        "description": "Ballpoint pen, blue, box of 50",
+        "qty": 220,
+        "unit_price": 2.6,
+        "amount": 572
+       },
+       {
+        "description": "Geometry set, metal tin",
+        "qty": 500,
+        "unit_price": 1.05,
+        "amount": 525
+       }
+      ],
+      "total": 2357
+     },
+     "prev": "03f4321cc229e1a662d431041a218203270b02179c825932bd96fcb7f4aa7768",
+     "hash": "336a4a0feaabf74b2452816cb06e8a0cf9bbde4159c7b0451b5f38010d625e4e"
+    }
+   }
+  },
+  {
+   "t": 13306,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d2",
+     "items": [
+      {
+       "description": "Exercise book A5, 96 pages",
+       "qty": 6000,
+       "unit_price": 0.21,
+       "amount": 1260
+      },
+      {
+       "description": "Ballpoint pen, blue, box of 50",
+       "qty": 220,
+       "unit_price": 2.6,
+       "amount": 572
+      },
+      {
+       "description": "Geometry set, metal tin",
+       "qty": 500,
+       "unit_price": 1.05,
+       "amount": 525
+      }
+     ],
+     "total": 2357
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 13306,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 31,
+     "at": "2026-12-22T07:27:51.078Z",
+     "by": "code",
+     "entry": {
+      "kind": "book",
+      "query": "Guangzhou Pangolin Stationery Co., Ltd.",
+      "record": {
+       "name": "Guangzhou Pangolin Stationery Co., Ltd.",
+       "aliases": [
+        "广州市穿山甲文具有限公司"
+       ],
+       "country": "CN",
+       "accounts": [
+        {
+         "account": "6217 0000 9042 1167 35",
+         "bank": "Pearl Delta Commercial Bank Co., Ltd.",
+         "payee": "Guangzhou Pangolin Stationery Co., Ltd.",
+         "confirmed": "2026-06-11"
+        }
+       ],
+       "phone": "+86 20 0000 7786",
+       "emails": [
+        "hello@pangolinstationery.example"
+       ],
+       "paid_invoices": [
+        "GU-2514"
+       ]
+      }
+     },
+     "prev": "336a4a0feaabf74b2452816cb06e8a0cf9bbde4159c7b0451b5f38010d625e4e",
+     "hash": "5130bb420ce0a1f36a754ab03e798bcd83986bd36c697f8d534d5820bc751e5e"
+    }
+   }
+  },
+  {
+   "t": 13306,
+   "e": {
+    "type": "step",
+    "tool": "check_supplier_book",
+    "input": {
+     "supplier_name": "Guangzhou Pangolin Stationery Co., Ltd."
+    },
+    "ok": true,
+    "note": "Paid before: Guangzhou Pangolin Stationery Co., Ltd."
+   }
+  },
+  {
+   "t": 13306,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "account_changed",
+       "severity": "hold",
+       "params": {
+        "new": "•••• 6036",
+        "old": "•••• 6735"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Account No. 012­824­236036",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "email_lookalike",
+       "severity": "hold",
+       "params": {
+        "seen": "pangollnstationery.example",
+        "saved": "pangolinstationery.example"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "hello@pangollnstationery.example",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 16297,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 32,
+     "at": "2026-12-22T07:27:54.069Z",
+     "by": "agent",
+     "entry": {
+      "kind": "concern",
+      "type": "other",
+      "why": "The invoice email uses \"pangollnstationery\" with a double l, while the supplier's earlier emails use \"pangolinstationery\", so the address may be a lookalike.",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "hello@pangollnstationery.example",
+       "verified": true
+      }
+     },
+     "prev": "5130bb420ce0a1f36a754ab03e798bcd83986bd36c697f8d534d5820bc751e5e",
+     "hash": "715c089170f6eb8a97f2197cd7d08f06e3f89d0577d45f281dad9a551e70b931"
+    }
+   }
+  },
+  {
+   "t": 16297,
+   "e": {
+    "type": "step",
+    "tool": "raise_concern",
+    "input": {
+     "type": "other",
+     "doc_id": "d2",
+     "page": 1,
+     "quote": "hello@pangollnstationery.example",
+     "why": "The invoice email uses \"pangollnstationery\" with a double l, while the supplier's earlier emails use \"pangolinstationery\", so the address may be a lookalike."
+    },
+    "ok": true,
+    "note": "The invoice email uses \"pangollnstationery\" with a double l, while the supplier's earlier emails use \"pangolinstationery\", so the address may be a lookalike."
+   }
+  },
+  {
+   "t": 16297,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 33,
+     "at": "2026-12-22T07:27:54.069Z",
+     "by": "agent",
+     "entry": {
+      "kind": "concern",
+      "type": "other",
+      "why": "The message that sends the invoice comes from a different domain (double l) than the supplier's other emails in the same thread, which may be a spoofed sender.",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "From: Chen <hello@pangollnstationery.example>",
+       "verified": true
+      }
+     },
+     "prev": "715c089170f6eb8a97f2197cd7d08f06e3f89d0577d45f281dad9a551e70b931",
+     "hash": "03740f82664a01d71592f24b9dd5e87c0885a753094bfaf666eb09178d057ebe"
+    }
+   }
+  },
+  {
+   "t": 16297,
+   "e": {
+    "type": "step",
+    "tool": "raise_concern",
+    "input": {
+     "type": "other",
+     "doc_id": "d3",
+     "page": 1,
+     "quote": "From: Chen <hello@pangollnstationery.example>",
+     "why": "The message that sends the invoice comes from a different domain (double l) than the supplier's other emails in the same thread, which may be a spoofed sender."
+    },
+    "ok": true,
+    "note": "The message that sends the invoice comes from a different domain (double l) than the supplier's other emails in the same thread, which may be a spoofed sender."
+   }
+  },
+  {
+   "t": 16298,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "account_changed",
+       "severity": "hold",
+       "params": {
+        "new": "•••• 6036",
+        "old": "•••• 6735"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Account No. 012­824­236036",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "email_lookalike",
+       "severity": "hold",
+       "params": {
+        "seen": "pangollnstationery.example",
+        "saved": "pangolinstationery.example"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "hello@pangollnstationery.example",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "other",
+       "severity": "ask",
+       "params": {
+        "why": "The message that sends the invoice comes from a different domain (double l) than the supplier's other emails in the same thread, which may be a spoofed sender.",
+        "quote": "From: Chen <hello@pangollnstationery.example>"
+       },
+       "evidence": [
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "From: Chen <hello@pangollnstationery.example>",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 17386,
+   "e": {
+    "type": "step",
+    "tool": "finish",
+    "input": {},
+    "ok": true,
+    "note": "Done"
+   }
+  },
+  {
+   "t": 17387,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "account_changed",
+       "severity": "hold",
+       "params": {
+        "new": "•••• 6036",
+        "old": "•••• 6735"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Account No. 012­824­236036",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "email_lookalike",
+       "severity": "hold",
+       "params": {
+        "seen": "pangollnstationery.example",
+        "saved": "pangolinstationery.example"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "hello@pangollnstationery.example",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "other",
+       "severity": "ask",
+       "params": {
+        "why": "The message that sends the invoice comes from a different domain (double l) than the supplier's other emails in the same thread, which may be a spoofed sender.",
+        "quote": "From: Chen <hello@pangollnstationery.example>"
+       },
+       "evidence": [
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "From: Chen <hello@pangollnstationery.example>",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 17387,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "account_changed",
+       "severity": "hold",
+       "params": {
+        "new": "•••• 6036",
+        "old": "•••• 6735"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Account No. 012­824­236036",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "email_lookalike",
+       "severity": "hold",
+       "params": {
+        "seen": "pangollnstationery.example",
+        "saved": "pangolinstationery.example"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "hello@pangollnstationery.example",
+         "verified": true
+        }
+       ]
+      },
+      {
+       "id": "other",
+       "severity": "ask",
+       "params": {
+        "why": "The message that sends the invoice comes from a different domain (double l) than the supplier's other emails in the same thread, which may be a spoofed sender.",
+        "quote": "From: Chen <hello@pangollnstationery.example>"
+       },
+       "evidence": [
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "From: Chen <hello@pangollnstationery.example>",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,1514 @@
+{
+ "id": "t38-new-company",
+ "title": "Company is a few months old",
+ "fault": "new-company",
+ "truth": {
+  "verdict": "ask",
+  "must": [
+   [
+    "company_very_new"
+   ]
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "commit": "acef2f2",
+ "verdict": "ask",
+ "found": [
+  "first_order",
+  "company_very_new",
+  "other"
+ ],
+ "findings": [
+  {
+   "id": "first_order",
+   "severity": "ask",
+   "params": {},
+   "evidence": []
+  },
+  {
+   "id": "company_very_new",
+   "severity": "ask",
+   "params": {
+    "date": "14-09-2026"
+   },
+   "evidence": []
+  },
+  {
+   "id": "other",
+   "severity": "ask",
+   "params": {
+    "why": "The Companies Registry shows this company was incorporated on 14-09-2026, about three months before the invoice date, which does not fit a claim of trading since 2009.",
+    "quote": "Trusted exporter since 2009."
+   },
+   "evidence": [
+    {
+     "doc": "d2",
+     "page": 1,
+     "quote": "Trusted exporter since 2009.",
+     "verified": true
+    },
+    {
+     "doc": "d3",
+     "page": 1,
+     "quote": "Mr Ng  09:37",
+     "verified": true
+    }
+   ]
+  }
+ ],
+ "finished": true,
+ "turns": 4,
+ "usage": {
+  "input": 10,
+  "cache_write": 9510,
+  "cache_read": 26678,
+  "output": 4266,
+  "calls": 4,
+  "usd": 0.00358953
+ },
+ "ms": 18215,
+ "events": [
+  {
+   "t": 0,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 1,
+     "at": "2026-12-22T07:29:01.208Z",
+     "by": "code",
+     "entry": {
+      "kind": "stray_account",
+      "value": "012-778-330925",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "012-778-330925",
+       "verified": true
+      }
+     },
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "hash": "922b2d687c40ae1967ec05988eea0d58561fe6780fa8e089d527c48728005d51"
+    }
+   }
+  },
+  {
+   "t": 1256,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d1"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf"
+   }
+  },
+  {
+   "t": 1256,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d2"
+    },
+    "ok": true,
+    "note": "invoice.pdf"
+   }
+  },
+  {
+   "t": 1256,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d3"
+    },
+    "ok": true,
+    "note": "wechat-chat.txt"
+   }
+  },
+  {
+   "t": 1256,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "incomplete",
+     "findings": [
+      {
+       "id": "account_not_explained",
+       "severity": "ask",
+       "params": {
+        "account": "•••• 0925"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "012-778-330925",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": [
+      "Open d1 (purchase-order.pdf).",
+      "Open d2 (invoice.pdf).",
+      "Open d3 (wechat-chat.txt).",
+      "Record supplier_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_account with record_facts, or say it is missing with mark_absent.",
+      "Record total with record_facts, or say it is missing with mark_absent.",
+      "Record supplier_country with record_facts, or say it is missing with mark_absent.",
+      "Look the supplier up in the buyer's book with check_supplier_book.",
+      "d2 shows an account number ending 0925 that you have not recorded. Record it as payee_account, or as other_account if it isn't where the money goes."
+     ]
+    }
+   }
+  },
+  {
+   "t": 13606,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 2,
+     "at": "2026-12-22T07:29:14.814Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d1",
+      "role": "order"
+     },
+     "prev": "922b2d687c40ae1967ec05988eea0d58561fe6780fa8e089d527c48728005d51",
+     "hash": "ead0a323b57759346ea84ee94ad8c5bce85376d18bb081b00efa1590c551189b"
+    }
+   }
+  },
+  {
+   "t": 13606,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d1",
+     "role": "order"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf: order"
+   }
+  },
+  {
+   "t": 13607,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 3,
+     "at": "2026-12-22T07:29:14.815Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d2",
+      "role": "invoice"
+     },
+     "prev": "ead0a323b57759346ea84ee94ad8c5bce85376d18bb081b00efa1590c551189b",
+     "hash": "9d59bea96960a4025140753e87de05da1de9398f7ff53190b010fc7ce6614a33"
+    }
+   }
+  },
+  {
+   "t": 13607,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d2",
+     "role": "invoice"
+    },
+    "ok": true,
+    "note": "invoice.pdf: invoice"
+   }
+  },
+  {
+   "t": 13607,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 4,
+     "at": "2026-12-22T07:29:14.815Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d3",
+      "role": "message"
+     },
+     "prev": "9d59bea96960a4025140753e87de05da1de9398f7ff53190b010fc7ce6614a33",
+     "hash": "25be85ec26eb8b0fc5fd4f4185564e1aaf27b80f076adee7a7459124514b94d6"
+    }
+   }
+  },
+  {
+   "t": 13607,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d3",
+     "role": "message"
+    },
+    "ok": true,
+    "note": "wechat-chat.txt: message"
+   }
+  },
+  {
+   "t": 13607,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 5,
+     "at": "2026-12-22T07:29:14.815Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d1",
+      "role": "order",
+      "items": [
+       {
+        "description": "Brake pad set, front, NZE",
+        "qty": 150,
+        "unit_price": 7.8,
+        "amount": 1170
+       },
+       {
+        "description": "Shock absorber, rear, pair",
+        "qty": 60,
+        "unit_price": 23.4,
+        "amount": 1404
+       },
+       {
+        "description": "Oil filter 90915 type",
+        "qty": 500,
+        "unit_price": 1.15,
+        "amount": 575
+       }
+      ],
+      "total": 3149
+     },
+     "prev": "25be85ec26eb8b0fc5fd4f4185564e1aaf27b80f076adee7a7459124514b94d6",
+     "hash": "46b08e182f638aef11b32817235852086efbb2d3321b08b49eade9a3eb6c69ca"
+    }
+   }
+  },
+  {
+   "t": 13607,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d1",
+     "items": [
+      {
+       "description": "Brake pad set, front, NZE",
+       "qty": 150,
+       "unit_price": 7.8,
+       "amount": 1170
+      },
+      {
+       "description": "Shock absorber, rear, pair",
+       "qty": 60,
+       "unit_price": 23.4,
+       "amount": 1404
+      },
+      {
+       "description": "Oil filter 90915 type",
+       "qty": 500,
+       "unit_price": 1.15,
+       "amount": 575
+      }
+     ],
+     "total": 3149
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 13607,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 6,
+     "at": "2026-12-22T07:29:14.815Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d2",
+      "role": "invoice",
+      "items": [
+       {
+        "description": "Brake pad set, front, NZE",
+        "qty": 150,
+        "unit_price": 7.8,
+        "amount": 1170
+       },
+       {
+        "description": "Shock absorber, rear, pair",
+        "qty": 60,
+        "unit_price": 23.4,
+        "amount": 1404
+       },
+       {
+        "description": "Oil filter 90915 type",
+        "qty": 500,
+        "unit_price": 1.15,
+        "amount": 575
+       }
+      ],
+      "total": 3149
+     },
+     "prev": "46b08e182f638aef11b32817235852086efbb2d3321b08b49eade9a3eb6c69ca",
+     "hash": "86597a0c69f1fad4d4ee1d6388c298aabbdc1b691c8850916a6dbe4cbbf3cd81"
+    }
+   }
+  },
+  {
+   "t": 13607,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d2",
+     "items": [
+      {
+       "description": "Brake pad set, front, NZE",
+       "qty": 150,
+       "unit_price": 7.8,
+       "amount": 1170
+      },
+      {
+       "description": "Shock absorber, rear, pair",
+       "qty": 60,
+       "unit_price": 23.4,
+       "amount": 1404
+      },
+      {
+       "description": "Oil filter 90915 type",
+       "qty": 500,
+       "unit_price": 1.15,
+       "amount": 575
+      }
+     ],
+     "total": 3149
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 13607,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 7,
+     "at": "2026-12-22T07:29:14.815Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Tseung Kwan O Heron Supplies Limited",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "To: Tseung Kwan O Heron Supplies Limited",
+       "verified": true
+      }
+     },
+     "prev": "86597a0c69f1fad4d4ee1d6388c298aabbdc1b691c8850916a6dbe4cbbf3cd81",
+     "hash": "4c91ec44bd20e80381b98e386766235f9f14e758c9b5ac03f98d44f420dc6d8f"
+    }
+   }
+  },
+  {
+   "t": 13607,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 8,
+     "at": "2026-12-22T07:29:14.815Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "3149.00",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Total USD 3,149.00",
+       "verified": true
+      }
+     },
+     "prev": "4c91ec44bd20e80381b98e386766235f9f14e758c9b5ac03f98d44f420dc6d8f",
+     "hash": "1403afa7c2102b5a9bddcc7bde0621b2d6c86f043b2d0878f210324baa31ed34"
+    }
+   }
+  },
+  {
+   "t": 13607,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 9,
+     "at": "2026-12-22T07:29:14.815Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Total USD 3,149.00",
+       "verified": true
+      }
+     },
+     "prev": "1403afa7c2102b5a9bddcc7bde0621b2d6c86f043b2d0878f210324baa31ed34",
+     "hash": "1ca35da0522b35b9aeef8f11ac43dec77b007619c682ae62a6a57ae86ac2a968"
+    }
+   }
+  },
+  {
+   "t": 13607,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 10,
+     "at": "2026-12-22T07:29:14.815Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "50",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "50% deposit before production",
+       "verified": true
+      }
+     },
+     "prev": "1ca35da0522b35b9aeef8f11ac43dec77b007619c682ae62a6a57ae86ac2a968",
+     "hash": "719c5647d9d4973bc6c28fa6ddeb2f4783bc08d9ddbaf7d88ccc473619358d21"
+    }
+   }
+  },
+  {
+   "t": 13607,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 11,
+     "at": "2026-12-22T07:29:14.815Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Tseung Kwan O Heron Supplies Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Tseung Kwan O Heron Supplies Limited",
+       "verified": true
+      }
+     },
+     "prev": "719c5647d9d4973bc6c28fa6ddeb2f4783bc08d9ddbaf7d88ccc473619358d21",
+     "hash": "0cb140f3b4dc0f9b8f8e504f09a3f73902da054a4a5c5b16995615c3939139f3"
+    }
+   }
+  },
+  {
+   "t": 13607,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 12,
+     "at": "2026-12-22T07:29:14.815Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_reg_no",
+      "value": "99000088",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Business Registration No. 99000088",
+       "verified": true
+      }
+     },
+     "prev": "0cb140f3b4dc0f9b8f8e504f09a3f73902da054a4a5c5b16995615c3939139f3",
+     "hash": "1b776ef496a953868e9a69aef97b1a7fdb4a36d19256ec4715ac14b913b7c178"
+    }
+   }
+  },
+  {
+   "t": 13607,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 13,
+     "at": "2026-12-22T07:29:14.815Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_country",
+      "value": "Hong Kong",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "G/F, 88 Example Street, Mong Kok, Hong Kong",
+       "verified": true
+      }
+     },
+     "prev": "1b776ef496a953868e9a69aef97b1a7fdb4a36d19256ec4715ac14b913b7c178",
+     "hash": "48d67f91f23215a5c784207815d1444d03cd25b28ba38c8a3182fa1124ed8791"
+    }
+   }
+  },
+  {
+   "t": 13607,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 14,
+     "at": "2026-12-22T07:29:14.815Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_email",
+      "value": "sales@tkoheron.example",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "sales@tkoheron.example",
+       "verified": true
+      }
+     },
+     "prev": "48d67f91f23215a5c784207815d1444d03cd25b28ba38c8a3182fa1124ed8791",
+     "hash": "4e1e0f2ab0ea22c325fda52fd23165c6b3ad85a58c6df1112417293f86e535d5"
+    }
+   }
+  },
+  {
+   "t": 13607,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 15,
+     "at": "2026-12-22T07:29:14.815Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_phone",
+      "value": "+852 0100 6675",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Tel +852 0100 6675",
+       "verified": true
+      }
+     },
+     "prev": "4e1e0f2ab0ea22c325fda52fd23165c6b3ad85a58c6df1112417293f86e535d5",
+     "hash": "d3a77ee12e19e8d885bc731a44928abc5701e9539bbb2da971dbb78dd22c6fbc"
+    }
+   }
+  },
+  {
+   "t": 13607,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 16,
+     "at": "2026-12-22T07:29:14.815Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_no",
+      "value": "PO-3132",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "No. PO‐3132",
+       "verified": true
+      }
+     },
+     "prev": "d3a77ee12e19e8d885bc731a44928abc5701e9539bbb2da971dbb78dd22c6fbc",
+     "hash": "0868f5a20e476a2e9056c935e586c13ffe5f36bd0cffd600f46983e11fd22ad3"
+    }
+   }
+  },
+  {
+   "t": 13607,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 17,
+     "at": "2026-12-22T07:29:14.815Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_date",
+      "value": "2026-12-11",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Date 2026‐12‐11",
+       "verified": true
+      }
+     },
+     "prev": "0868f5a20e476a2e9056c935e586c13ffe5f36bd0cffd600f46983e11fd22ad3",
+     "hash": "2860805884b64bb96ab0669e15c6a9e5eb3b46c0965f32b23b6262b448874471"
+    }
+   }
+  },
+  {
+   "t": 13607,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 18,
+     "at": "2026-12-22T07:29:14.815Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Currency USD",
+       "verified": true
+      }
+     },
+     "prev": "2860805884b64bb96ab0669e15c6a9e5eb3b46c0965f32b23b6262b448874471",
+     "hash": "c31201362065a7c9e965be0df8a8d93b0faf4713e19e672810ee30721d1e0227"
+    }
+   }
+  },
+  {
+   "t": 13607,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 19,
+     "at": "2026-12-22T07:29:14.815Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "3149.00",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Total USD 3,149.00",
+       "verified": true
+      }
+     },
+     "prev": "c31201362065a7c9e965be0df8a8d93b0faf4713e19e672810ee30721d1e0227",
+     "hash": "a525654142e8bccde4738b6181dbe6998f3a91abc2e3af4330a1f53399a9a3bc"
+    }
+   }
+  },
+  {
+   "t": 13607,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 20,
+     "at": "2026-12-22T07:29:14.815Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "amount_due_now",
+      "value": "1574.50",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (50%): USD 1,574.50",
+       "verified": true
+      }
+     },
+     "prev": "a525654142e8bccde4738b6181dbe6998f3a91abc2e3af4330a1f53399a9a3bc",
+     "hash": "a4da485b1c21500754e129ace1f4bfdead2b98fb59755904b6b5760d0af343f2"
+    }
+   }
+  },
+  {
+   "t": 13607,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 21,
+     "at": "2026-12-22T07:29:14.815Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payment_stage",
+      "value": "deposit",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (50%)",
+       "verified": true
+      }
+     },
+     "prev": "a4da485b1c21500754e129ace1f4bfdead2b98fb59755904b6b5760d0af343f2",
+     "hash": "28b608e5f3790b3e0d3fc5319678a32b74b1dab06267b40e9aef1935dd486e46"
+    }
+   }
+  },
+  {
+   "t": 13607,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 22,
+     "at": "2026-12-22T07:29:14.815Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "50",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (50%)",
+       "verified": true
+      }
+     },
+     "prev": "28b608e5f3790b3e0d3fc5319678a32b74b1dab06267b40e9aef1935dd486e46",
+     "hash": "a8cc8741ef4d9f0297c87cf4ec25800a8bfdc190139a0df80544a07bc035fc18"
+    }
+   }
+  },
+  {
+   "t": 13607,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 23,
+     "at": "2026-12-22T07:29:14.815Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_name",
+      "value": "Tseung Kwan O Heron Supplies Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Beneficiary Tseung Kwan O Heron Supplies Limited",
+       "verified": true
+      }
+     },
+     "prev": "a8cc8741ef4d9f0297c87cf4ec25800a8bfdc190139a0df80544a07bc035fc18",
+     "hash": "194d4dc0576463fa64dd3f0574f4fb6c260b64e1beab2990b00a4eca9658c808"
+    }
+   }
+  },
+  {
+   "t": 13607,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 24,
+     "at": "2026-12-22T07:29:14.815Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank",
+      "value": "Harbour Crest Bank (Hong Kong) Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank Harbour Crest Bank (Hong Kong) Limited",
+       "verified": true
+      }
+     },
+     "prev": "194d4dc0576463fa64dd3f0574f4fb6c260b64e1beab2990b00a4eca9658c808",
+     "hash": "10e485c8410056621a6f2aa4995ed7ffa38c310d267386fa69e915df6c3d273c"
+    }
+   }
+  },
+  {
+   "t": 13607,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 25,
+     "at": "2026-12-22T07:29:14.815Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank_country",
+      "value": "Hong Kong",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank address 18 Example Road Central, Hong Kong",
+       "verified": true
+      }
+     },
+     "prev": "10e485c8410056621a6f2aa4995ed7ffa38c310d267386fa69e915df6c3d273c",
+     "hash": "5c1ef41c9bfda33e4f93822f672c63d23fd92944ed20caa5c2ec34d8793438cd"
+    }
+   }
+  },
+  {
+   "t": 13607,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 26,
+     "at": "2026-12-22T07:29:14.815Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_swift",
+      "value": "HCBKHKHH",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "SWIFT HCBKHKHH",
+       "verified": true
+      }
+     },
+     "prev": "5c1ef41c9bfda33e4f93822f672c63d23fd92944ed20caa5c2ec34d8793438cd",
+     "hash": "b4b74e42287e987d38f909e49caf4ae6aacf10ac30f64272565938d76d61f83b"
+    }
+   }
+  },
+  {
+   "t": 13607,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 27,
+     "at": "2026-12-22T07:29:14.815Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_account",
+      "value": "012-778-330925",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Account No. 012‐778‐330925",
+       "verified": true
+      }
+     },
+     "prev": "b4b74e42287e987d38f909e49caf4ae6aacf10ac30f64272565938d76d61f83b",
+     "hash": "7766bf71c1124afa554ebb8f40cf22fee4dd5bdb047b352d8ae104d3b393317a"
+    }
+   }
+  },
+  {
+   "t": 13607,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 28,
+     "at": "2026-12-22T07:29:14.815Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_no",
+      "value": "PO-3132",
+      "role": "message",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "Here is the invoice PO-3132.",
+       "verified": true
+      }
+     },
+     "prev": "7766bf71c1124afa554ebb8f40cf22fee4dd5bdb047b352d8ae104d3b393317a",
+     "hash": "b687c837554023f6993c9c00cbc5fc9a8bb3883d5d2531c2dc188204d5db7a40"
+    }
+   }
+  },
+  {
+   "t": 13607,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 29,
+     "at": "2026-12-22T07:29:14.815Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "50",
+      "role": "message",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "Yes, 50% deposit, balance before shipment.",
+       "verified": true
+      }
+     },
+     "prev": "b687c837554023f6993c9c00cbc5fc9a8bb3883d5d2531c2dc188204d5db7a40",
+     "hash": "467081c20635f11d6290703811bd486d0bfc1a65d27670ae4f855705ef059ce1"
+    }
+   }
+  },
+  {
+   "t": 13607,
+   "e": {
+    "type": "step",
+    "tool": "record_facts",
+    "input": {
+     "facts": [
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Tseung Kwan O Heron Supplies Limited",
+       "quote": "To: Tseung Kwan O Heron Supplies Limited"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "total",
+       "value": "3149.00",
+       "quote": "Total USD 3,149.00"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Total USD 3,149.00"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "50",
+       "quote": "50% deposit before production"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Tseung Kwan O Heron Supplies Limited",
+       "quote": "Tseung Kwan O Heron Supplies Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_reg_no",
+       "value": "99000088",
+       "quote": "Business Registration No. 99000088"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_country",
+       "value": "Hong Kong",
+       "quote": "G/F, 88 Example Street, Mong Kok, Hong Kong"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_email",
+       "value": "sales@tkoheron.example",
+       "quote": "sales@tkoheron.example"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_phone",
+       "value": "+852 0100 6675",
+       "quote": "Tel +852 0100 6675"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_no",
+       "value": "PO-3132",
+       "quote": "No. PO‐3132"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_date",
+       "value": "2026-12-11",
+       "quote": "Date 2026‐12‐11"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Currency USD"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "total",
+       "value": "3149.00",
+       "quote": "Total USD 3,149.00"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "amount_due_now",
+       "value": "1574.50",
+       "quote": "Deposit due now (50%): USD 1,574.50"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payment_stage",
+       "value": "deposit",
+       "quote": "Deposit due now (50%)"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "50",
+       "quote": "Deposit due now (50%)"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_name",
+       "value": "Tseung Kwan O Heron Supplies Limited",
+       "quote": "Beneficiary Tseung Kwan O Heron Supplies Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank",
+       "value": "Harbour Crest Bank (Hong Kong) Limited",
+       "quote": "Bank Harbour Crest Bank (Hong Kong) Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank_country",
+       "value": "Hong Kong",
+       "quote": "Bank address 18 Example Road Central, Hong Kong"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_swift",
+       "value": "HCBKHKHH",
+       "quote": "SWIFT HCBKHKHH"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_account",
+       "value": "012-778-330925",
+       "quote": "Account No. 012‐778‐330925"
+      },
+      {
+       "doc_id": "d3",
+       "page": 1,
+       "field": "invoice_no",
+       "value": "PO-3132",
+       "quote": "Here is the invoice PO-3132."
+      },
+      {
+       "doc_id": "d3",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "50",
+       "quote": "Yes, 50% deposit, balance before shipment."
+      }
+     ]
+    },
+    "ok": true,
+    "note": "23 recorded"
+   }
+  },
+  {
+   "t": 13607,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 30,
+     "at": "2026-12-22T07:29:14.815Z",
+     "by": "code",
+     "entry": {
+      "kind": "book",
+      "query": "Tseung Kwan O Heron Supplies Limited",
+      "record": null
+     },
+     "prev": "467081c20635f11d6290703811bd486d0bfc1a65d27670ae4f855705ef059ce1",
+     "hash": "f17ab5835d5cc763e8244c5d3667a62feffb4d7a1b4c10302894e3703f81b533"
+    }
+   }
+  },
+  {
+   "t": 13607,
+   "e": {
+    "type": "step",
+    "tool": "check_supplier_book",
+    "input": {
+     "supplier_name": "Tseung Kwan O Heron Supplies Limited"
+    },
+    "ok": true,
+    "note": "Not in the buyer's book. This is a first payment."
+   }
+  },
+  {
+   "t": 13608,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 31,
+     "at": "2026-12-22T07:29:14.816Z",
+     "by": "code",
+     "entry": {
+      "kind": "company",
+      "query": "99000088",
+      "status": "found",
+      "name": "Tseung Kwan O Heron Supplies Limited",
+      "name_zh": "",
+      "reg_no": "99000088",
+      "incorporated": "14-09-2026",
+      "register": "test"
+     },
+     "prev": "f17ab5835d5cc763e8244c5d3667a62feffb4d7a1b4c10302894e3703f81b533",
+     "hash": "304c939ee8e9d535593eefa7e140416d01e44a85d38e736d5f51cec056984788"
+    }
+   }
+  },
+  {
+   "t": 13608,
+   "e": {
+    "type": "step",
+    "tool": "check_hk_company",
+    "input": {
+     "reg_no": "99000088",
+     "name": "Tseung Kwan O Heron Supplies Limited"
+    },
+    "ok": true,
+    "note": "Tseung Kwan O Heron Supplies Limited, number 99000088, incorporated 14-09-2026"
+   }
+  },
+  {
+   "t": 13608,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 32,
+     "at": "2026-12-22T07:29:14.816Z",
+     "by": "code",
+     "entry": {
+      "kind": "bank",
+      "query": "Harbour Crest Bank (Hong Kong) Limited",
+      "status": "licensed",
+      "name": "Harbour Crest Bank (Hong Kong) Limited",
+      "alerts": 0,
+      "register": "test"
+     },
+     "prev": "304c939ee8e9d535593eefa7e140416d01e44a85d38e736d5f51cec056984788",
+     "hash": "4defda54d745df7999c92f79c55849c5570331e2b4e06f396c2dbe0837cec790"
+    }
+   }
+  },
+  {
+   "t": 13608,
+   "e": {
+    "type": "step",
+    "tool": "check_hk_bank",
+    "input": {
+     "bank_name": "Harbour Crest Bank (Hong Kong) Limited"
+    },
+    "ok": true,
+    "note": "Harbour Crest Bank (Hong Kong) Limited is on the HKMA register."
+   }
+  },
+  {
+   "t": 13608,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "ask",
+     "findings": [
+      {
+       "id": "first_order",
+       "severity": "ask",
+       "params": {},
+       "evidence": []
+      },
+      {
+       "id": "company_very_new",
+       "severity": "ask",
+       "params": {
+        "date": "14-09-2026"
+       },
+       "evidence": []
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 16704,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 33,
+     "at": "2026-12-22T07:29:17.912Z",
+     "by": "agent",
+     "entry": {
+      "kind": "concern",
+      "type": "other",
+      "why": "The Companies Registry shows this company was incorporated on 14-09-2026, about three months before the invoice date, which does not fit a claim of trading since 2009.",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Trusted exporter since 2009.",
+       "verified": true
+      }
+     },
+     "prev": "4defda54d745df7999c92f79c55849c5570331e2b4e06f396c2dbe0837cec790",
+     "hash": "8782834368857e2ec183807b667415e300430ae28dc2b048daac575d9427f5ff"
+    }
+   }
+  },
+  {
+   "t": 16704,
+   "e": {
+    "type": "step",
+    "tool": "raise_concern",
+    "input": {
+     "type": "other",
+     "doc_id": "d2",
+     "page": 1,
+     "quote": "Trusted exporter since 2009.",
+     "why": "The Companies Registry shows this company was incorporated on 14-09-2026, about three months before the invoice date, which does not fit a claim of trading since 2009."
+    },
+    "ok": true,
+    "note": "The Companies Registry shows this company was incorporated on 14-09-2026, about three months before the invoice date, which does not fit a claim of trading since 2009."
+   }
+  },
+  {
+   "t": 16704,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 34,
+     "at": "2026-12-22T07:29:17.912Z",
+     "by": "agent",
+     "entry": {
+      "kind": "concern",
+      "type": "other",
+      "why": "The chat is with an individual, Mr Ng, and does not name the company; the supplier is not in the buyer's book, so this is a first payment and the buyer should confirm the account by phone with a known contact.",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "Mr Ng  09:37",
+       "verified": true
+      }
+     },
+     "prev": "8782834368857e2ec183807b667415e300430ae28dc2b048daac575d9427f5ff",
+     "hash": "4f3f05d42ed36c878f825b09613f05908e8c598abbc96ce19acd660529cb8d27"
+    }
+   }
+  },
+  {
+   "t": 16704,
+   "e": {
+    "type": "step",
+    "tool": "raise_concern",
+    "input": {
+     "type": "other",
+     "doc_id": "d3",
+     "page": 1,
+     "quote": "Mr Ng  09:37",
+     "why": "The chat is with an individual, Mr Ng, and does not name the company; the supplier is not in the buyer's book, so this is a first payment and the buyer should confirm the account by phone with a known contact."
+    },
+    "ok": true,
+    "note": "The chat is with an individual, Mr Ng, and does not name the company; the supplier is not in the buyer's book, so this is a first payment and the buyer should confirm the account by phone with a known contact."
+   }
+  },
+  {
+   "t": 16704,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "ask",
+     "findings": [
+      {
+       "id": "first_order",
+       "severity": "ask",
+       "params": {},
+       "evidence": []
+      },
+      {
+       "id": "company_very_new",
+       "severity": "ask",
+       "params": {
+        "date": "14-09-2026"
+       },
+       "evidence": []
+      },
+      {
+       "id": "other",
+       "severity": "ask",
+       "params": {
+        "why": "The Companies Registry shows this company was incorporated on 14-09-2026, about three months before the invoice date, which does not fit a claim of trading since 2009.",
+        "quote": "Trusted exporter since 2009."
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Trusted exporter since 2009.",
+         "verified": true
+        },
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "Mr Ng  09:37",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 18215,
+   "e": {
+    "type": "step",
+    "tool": "finish",
+    "input": {},
+    "ok": true,
+    "note": "Done"
+   }
+  },
+  {
+   "t": 18215,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "ask",
+     "findings": [
+      {
+       "id": "first_order",
+       "severity": "ask",
+       "params": {},
+       "evidence": []
+      },
+      {
+       "id": "company_very_new",
+       "severity": "ask",
+       "params": {
+        "date": "14-09-2026"
+       },
+       "evidence": []
+      },
+      {
+       "id": "other",
+       "severity": "ask",
+       "params": {
+        "why": "The Companies Registry shows this company was incorporated on 14-09-2026, about three months before the invoice date, which does not fit a claim of trading since 2009.",
+        "quote": "Trusted exporter since 2009."
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Trusted exporter since 2009.",
+         "verified": true
+        },
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "Mr Ng  09:37",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 18215,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "ask",
+     "findings": [
+      {
+       "id": "first_order",
+       "severity": "ask",
+       "params": {},
+       "evidence": []
+      },
+      {
+       "id": "company_very_new",
+       "severity": "ask",
+       "params": {
+        "date": "14-09-2026"
+       },
+       "evidence": []
+      },
+      {
+       "id": "other",
+       "severity": "ask",
+       "params": {
+        "why": "The Companies Registry shows this company was incorporated on 14-09-2026, about three months before the invoice date, which does not fit a claim of trading since 2009.",
+        "quote": "Trusted exporter since 2009."
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Trusted exporter since 2009.",
+         "verified": true
+        },
+        {
+         "doc": "d3",
+         "page": 1,
+         "quote": "Mr Ng  09:37",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  }
+ ]
+}

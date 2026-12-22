@@ -1,0 +1,33 @@
+{
+ "id": "t10-third-country",
+ "title": "Bank in an unrelated country",
+ "fault": "third-country",
+ "truth": {
+  "verdict": "hold",
+  "must": [
+   [
+    "bank_in_third_country",
+    "account_changed"
+   ]
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "commit": "acef2f2",
+ "verdict": "hold",
+ "found": [
+  "Invoice KW-2999 bank account 198861733014 at Thames Lark Bank plc (London, UK, SWIFT TLRKGB2L) differs from the buyer's saved account 012-551-207719 at Harbour Crest Bank (Hong Kong) confirmed 2026-06-11.",
+  "Bank look-up reports 'Not a Hong Kong bank' for the payee bank, so the bank is not licensed in the supplier's country.",
+  "The supplier's Hong Kong company registration 99000022 matches the register and the company was incorporated 2016, so the company itself checks out.",
+  "Amounts, quantities, unit prices, totals and the 40% deposit (USD 2,575.20) agree across the purchase order, invoice and chat.",
+  "Invoice KW-2999 is a proforma with a new bank account, which conflicts with the verified payment record; payment should not be sent to the changed account without verification."
+ ],
+ "usage": {
+  "input": 5058,
+  "cache_write": 0,
+  "cache_read": 0,
+  "output": 316,
+  "calls": 1,
+  "usd": 0.0006638
+ },
+ "ms": 2112
+}
