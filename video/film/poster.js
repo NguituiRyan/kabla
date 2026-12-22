@@ -11,6 +11,6 @@ export async function poster(glass, n = 48) {
   const k = 1.92, page = K.card(K.PW * k, K.PH * k, await K.picture("assets/invoice.png"), { rough: 0.7 }), hold = K.group(page); hold.position.set(3.15, -0.12, 0.34); hold.rotation.set(-0.04, -0.16, -0.075); w.add(hold);
   const seal = K.rbox(2.2, 2.2, 0.36, 0.13, std(0xa82313, 0.45), 0.75, -0.35, 0.2), face = K.card(2.14, 2.14, K.sealMap("#c4301c", false), { rough: 0.45, transparent: true }); face.position.z = 0.186; seal.add(face); seal.rotation.z = 0.1; hold.add(seal);
   w.middle.set(0, 0, 0); await w.prepare(0); w.update?.(0);
-  write([], 0, 0); glass.needsUpdate = true;
+  write([], 0); glass.needsUpdate = true;
   const pos = V(0.35, -0.25, 10.4), at = V(0.02, 0.02, 0); expose(0, [{ world: w, look: () => ({ pos: pos.clone(), at: at.clone(), focus: V(0, 0, 0.4), roll: 0, fov: 37, lens: 0.02 }), weight: 1 }], 0, { n, dim: 1, red: 0 });
 }

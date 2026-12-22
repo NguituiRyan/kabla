@@ -1,6 +1,7 @@
 // Draws the film: node video/film/render.mjs still 3.5 7.2      pictures of single moments, in video/work/film
 //                 node video/film/render.mjs part 0 20 [samples]  seconds 0 to 20 as video/work/film/part-0000.mp4
 //                 node video/film/render.mjs plan                 when each shot plays
+// SOFT=1 draws without a graphics chip (slow; for stills on a GitHub runner). WIDE=960 makes the stills smaller.
 import { spawn, spawnSync } from "node:child_process";
 import { createReadStream, existsSync, mkdirSync, renameSync, writeFileSync } from "node:fs";
 import http from "node:http";
@@ -12,16 +13,17 @@ mkdirSync(OUT, { recursive: true });
 const kinds = { ".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".woff2": "font/woff2", ".ttf": "font/ttf" };
 let take = () => {};
 const server = http.createServer((q, r) => { if (q.method === "POST") { const all = []; q.on("data", (d) => all.push(d)).on("end", async () => { await take(all); r.writeHead(204).end(); }); return; } const url = decodeURIComponent(q.url.split("?")[0]), base = url.startsWith("/dist/") ? ROOT : HERE, file = path.join(base, url); if (!file.startsWith(ROOT) || !existsSync(file)) { r.writeHead(404).end(); return; } r.writeHead(200, { "content-type": kinds[path.extname(file)] ?? "application/octet-stream", "cache-control": "no-store" }); createReadStream(file).pipe(r); }).listen(PORT, "127.0.0.1");
-const { page, close } = await chrome(9400 + (process.pid % 300), ["--use-angle=d3d11", "--ignore-gpu-blocklist", "--enable-gpu", "--force-color-profile=srgb", "--disable-gpu-vsync", "--disable-frame-rate-limit"]);
+const SOFT = !!process.env.SOFT, gl = SOFT ? ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--no-sandbox"] : ["--use-angle=d3d11", "--ignore-gpu-blocklist", "--enable-gpu"];
+const { page, close } = await chrome(9400 + (process.pid % 300), [...gl, "--force-color-profile=srgb", "--disable-gpu-vsync", "--disable-frame-rate-limit"]);
 try {
   await page.size(1920, 1080, 1); await page.send("Runtime.enable");
   page.socket.addEventListener("message", (e) => { const m = JSON.parse(e.data); if (m.method === "Runtime.exceptionThrown") console.error("page:", m.params.exceptionDetails.exception?.description ?? m.params.exceptionDetails.text); if (m.method === "Runtime.consoleAPICalled" && ["error", "warning"].includes(m.params.type)) console.error("page:", m.params.args.map((a) => a.value ?? a.description).join(" ").slice(0, 600)); });
-  await page.goto(`http://127.0.0.1:${PORT}/film.html`); await page.until("window.ready", 40000);
+  await page.goto(`http://127.0.0.1:${PORT}/film.html`); await page.until("window.ready", SOFT ? 400000 : 40000);
   if (mode === "plan") { const p = await page.eval("plan"); writeFileSync(path.join(OUT, "plan.json"), JSON.stringify(p, null, 1)); console.log(p.total.toFixed(2), "s"); for (const s of p.shots) console.log(s.name.padEnd(12), s.from.toFixed(2), s.to.toFixed(2)); }
   const RAW = ["-f", "rawvideo", "-pix_fmt", "rgba", "-s", "1920x1080", "-framerate", "30", "-i", "-"];
   if (mode === "still") for (const a of args) {
     const t0 = performance.now(), file = path.join(OUT, `still-${Number(a).toFixed(2).padStart(6, "0")}.jpg`); let data; take = (d) => { data = d; };
-    const name = await page.eval(`still(${a}, ${Number(process.env.SAMPLES || 16)})`); spawnSync("ffmpeg", ["-v", "error", "-y", ...RAW, "-vf", "vflip", "-frames:v", "1", "-q:v", "2", file], { input: Buffer.concat(data) }); console.log(a, name, Math.round(performance.now() - t0), "ms");
+    const name = await page.eval(`still(${a}, ${Number(process.env.SAMPLES || 16)})`); spawnSync("ffmpeg", ["-v", "error", "-y", ...RAW, "-vf", `vflip,scale=${process.env.WIDE || 1920}:-2:flags=lanczos`, "-frames:v", "1", "-q:v", "2", file], { input: Buffer.concat(data) }); console.log(a, name, Math.round(performance.now() - t0), "ms");
   }
   if (mode === "poster") { let data; take = (d) => { data = d; }; await page.eval(`poster(${Number(process.env.SAMPLES || 48)})`); spawnSync("ffmpeg", ["-v", "error", "-y", ...RAW, "-vf", "vflip,scale=1280:720:flags=lanczos", "-frames:v", "1", path.join(HERE, "../out/kabla-thumbnail.png")], { input: Buffer.concat(data) }); console.log("poster"); }
   if (mode === "part") {

@@ -1,0 +1,46 @@
+name: film stills
+# Draws a few small, rough pictures of this project's demo film, to check a scene before it is rendered.
+# Started by hand only. One job, 28 minutes at most.
+on:
+  workflow_dispatch:
+    inputs:
+      times:
+        description: Seconds of the film, with spaces between them
+        required: true
+      samples:
+        description: Renders to average for each picture (not a multiple of 5, 7 or 11)
+        default: "6"
+permissions:
+  contents: read
+concurrency:
+  group: film
+jobs:
+  stills:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Pictures of the app and the invented papers
+        run: git fetch --depth 1 origin film-assets && git checkout FETCH_HEAD -- video/film/assets dist/vendor
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-cjk
+      - run: npm ci --no-audit --no-fund
+        working-directory: video/film
+      - name: Draw
+        env:
+          TIMES: ${{ inputs.times }}
+          SAMPLES: ${{ inputs.samples }}
+          CHROME: /usr/bin/google-chrome
+          SOFT: "1"
+          WIDE: "960"
+        run: |
+          echo "$TIMES" | grep -Eq '^[0-9. ]+$'
+          node video/film/render.mjs still $TIMES
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stills
+          path: video/work/film/still-*.jpg
+          retention-days: 3
