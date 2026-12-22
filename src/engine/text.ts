@@ -9,7 +9,7 @@ const EN: Record<string, Line> = {
   account_changed: [() => "The account number has changed", (p) => `This invoice asks for money to account ${p.new}. The account you have paid before is ${p.old}.`],
   first_order: [() => "You have not paid this supplier before", () => "There is no earlier account to compare with. Confirm the account by phone before the first payment."],
   accounts_disagree: [() => "The documents give different accounts", (p) => `Accounts seen: ${p.list}.`],
-  account_read_from_photo: [() => "Account number read from a photo", (p) => `Compare account ${p.account} with the paper yourself, digit by digit.`],
+  account_read_from_photo: [() => "Account number read from a picture", (p) => `Compare account ${p.account} with the paper yourself, digit by digit.`],
   account_not_explained: [() => "Another account number appears", (p) => `Account ${p.account} is printed in these papers, and you have never paid it.`],
   account_not_seen: [() => "The account number could not be checked by code", (p) => `Compare the account on the invoice with your saved one, ${p.account}, digit by digit.`],
   payee_other_script: [() => "The payee is written in another language", (p) => `Payee: ${p.payee}. Ask the supplier to confirm it is the same company as ${p.supplier}.`],
@@ -52,10 +52,10 @@ const EN: Record<string, Line> = {
 const FIELD_EN: P = { supplier_name: "supplier's name", payee_name: "payee's name", payee_account: "account number", total: "total", supplier_country: "supplier's country" };
 
 const ZH: Record<string, Line> = {
-  account_changed: [() => "收款帳號改了", (p) => `這張發票要求匯款到帳戶 ${p.new}。你以往付款的帳戶是 ${p.old}。`],
-  first_order: [() => "你從未付款給這家供應商", () => "沒有舊帳號可以比較。首次付款前，請先打電話核實帳號。"],
-  accounts_disagree: [() => "文件上的帳號不一致", (p) => `出現的帳戶：${p.list}。`],
-  account_read_from_photo: [() => "帳號是從照片讀出來的", (p) => `請你親自對照紙本，逐個數字核對帳戶 ${p.account}。`],
+  account_changed: [() => "收款戶口號碼已更改", (p) => `這張發票要求匯款到戶口 ${p.new}。你以往付款的戶口是 ${p.old}。`],
+  first_order: [() => "你從未付款給這家供應商", () => "沒有舊戶口可以比較。首次付款前，請先打電話核實戶口號碼。"],
+  accounts_disagree: [() => "文件上的戶口號碼不一致", (p) => `出現的戶口：${p.list}。`],
+  account_read_from_photo: [() => "戶口號碼是從圖像讀出來的", (p) => `請你親自對照紙本，逐個數字核對戶口 ${p.account}。`],
   account_not_explained: [() => "文件中出現另一個戶口號碼", (p) => `文件印有戶口 ${p.account}，你從未付款到這個戶口。`],
   account_not_seen: [() => "程式未能自行核對戶口號碼", (p) => `請親自把發票上的戶口號碼與你儲存的 ${p.account} 逐個數字核對。`],
   payee_other_script: [() => "收款人名稱用了另一種文字", (p) => `收款人：${p.payee}。請供應商確認這與 ${p.supplier} 是同一家公司。`],
@@ -95,7 +95,7 @@ const ZH: Record<string, Line> = {
   call_wrong_number: [() => "這個電話不算數", (p) => `${p.phone} 印在這些文件上，或不是你儲存的號碼。請用你原有的或自行查到的號碼。`],
   field_missing: [() => "缺少一項資料", (p) => `沒有文件顯示${FIELD_ZH[p.field!] ?? p.field}。`],
 };
-const FIELD_ZH: P = { supplier_name: "供應商名稱", payee_name: "收款人名稱", payee_account: "帳號", total: "總數", supplier_country: "供應商所在地" };
+const FIELD_ZH: P = { supplier_name: "供應商名稱", payee_name: "收款人名稱", payee_account: "戶口號碼", total: "總數", supplier_country: "供應商所在地" };
 
 export function say(f: Pick<Finding, "id" | "params">, lang: Lang): { title: string; detail: string } {
   const line = (lang === "zh" ? ZH : EN)[f.id];

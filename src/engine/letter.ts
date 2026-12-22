@@ -1,5 +1,5 @@
 // The message to the seller. Fixed text, not the model's: it may reach a thief who has taken over the
-// seller's email, so it never says which check failed and never writes out an account number.
+// seller's email, so it never mentions what Kabla found about the account and never writes out an account number.
 import type { Decision } from "./types.ts";
 
 export type LetterLang = "en" | "zh-Hant" | "zh-Hans";
@@ -20,7 +20,7 @@ const ASK: Record<string, Say> = {
 };
 const CALL: Record<LetterLang, [known: string, first: string]> = {
   en: ["Before we pay, we will phone you on the number we already have and ask you to read the account number to us.", "Before we pay, we will phone your company's main line and ask you to read the account number to us."],
-  "zh-Hant": ["付款前，我們會撥打我們原有的電話號碼聯絡貴公司，請你們讀出收款帳號。", "付款前，我們會致電貴公司的總機，請你們讀出收款帳號。"],
+  "zh-Hant": ["付款前，我們會撥打我們原有的電話號碼聯絡貴公司，請你們讀出收款戶口號碼。", "付款前，我們會致電貴公司的總機，請你們讀出收款戶口號碼。"],
   "zh-Hans": ["付款前，我们会拨打我们原有的电话号码联系贵公司，请你们读出收款账号。", "付款前，我们会致电贵公司的总机，请你们读出收款账号。"],
 };
 const OPEN: Record<LetterLang, (no: string) => string> = {

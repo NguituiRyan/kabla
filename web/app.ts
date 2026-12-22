@@ -11,7 +11,7 @@ import { show, type Paper } from "./viewer.ts";
 interface Line { n: number; at: string; by: string; entry: Entry; prev: string; hash: string }
 interface Sample { id: string; supplier: string; buyer: string; title: Record<Lang, string>; story: Record<Lang, string>; docs: string[]; book: SupplierRecord[]; reads_out: string | null }
 interface Recording { ms: number; usd: number; at: string; lines: { t: number; line: Line }[] }
-interface Check { sample: Sample | null; papers: Paper[]; book: SupplierRecord[]; lines: Line[]; done: boolean; problem: string; rec: Recording | null; showing: string; quotes: string[]; letterLang: LetterLang; seal: string; saved: boolean; moved: boolean }
+interface Check { sample: Sample | null; papers: Paper[]; book: SupplierRecord[]; lines: Line[]; done: boolean; problem: string; rec: Recording | null; showing: string; quotes: string[]; letterLang: LetterLang; lie: boolean; seal: string; saved: boolean; moved: boolean }
 
 let lang: Lang = (localStorage.getItem("kabla-lang") as Lang) || (navigator.language.startsWith("zh") ? "zh" : "en");
 let samples: Sample[] = [], live = false, bookSize = 0, check: Check | null = null, picked: File[] = [], stop: AbortController | null = null;
@@ -53,7 +53,7 @@ function papersOf(x: Sample): Promise<Paper[]> {
 const paper = (id: string, name: string, bytes: Uint8Array): Paper => ({ id, name, bytes, kind: /\.pdf$/i.test(name) ? "pdf" : /\.(jpe?g|png)$/i.test(name) ? "image" : "text" });
 
 // ---- running ----------------------------------------------------------------
-const fresh = (o: Partial<Check>): Check => ({ sample: null, papers: [], book: [], lines: [], done: false, problem: "", rec: null, showing: "", quotes: [], letterLang: "en", seal: "", saved: false, moved: false, ...o });
+const fresh = (o: Partial<Check>): Check => ({ sample: null, papers: [], book: [], lines: [], done: false, problem: "", rec: null, showing: "", quotes: [], letterLang: lang === "zh" ? "zh-Hant" : "en", lie: false, seal: "", saved: false, moved: false, ...o });
 async function open(x: Sample) {
   stop?.abort(); const ctl = (stop = new AbortController());
   const papers = await papersOf(x), c = (check = fresh({ sample: x, papers, book: x.book, showing: papers.find((p) => /invoice/.test(p.name))!.id }));
@@ -101,14 +101,16 @@ const judge = (c: Check): Decision => {
 const fact = (c: Check, field: string) => c.lines.flatMap((l) => (l.entry.kind === "fact" && l.entry.field === field && l.entry.role !== "earlier_invoice" ? [l.entry.value] : []))[0] ?? "";
 
 // ---- result -----------------------------------------------------------------
-const box = { viewer: el("div.viewer"), tabs: el("div.tabs"), side: el("div.side") };
+const box = { viewer: el("div.viewer"), tabs: el("div.tabs"), side: el("div.side"), back: el("button.back", { type: "button", hidden: true, onclick: () => { box.back.hidden = true; box.side.scrollIntoView({ block: "start", behavior: "smooth" }); } }) };
 function draw() {
-  app.replaceChildren(el("section.desk", {}, el("div.papers", {}, box.tabs, box.viewer), box.side));
+  box.viewer.replaceChildren();
+  app.replaceChildren(el("section.desk", {}, el("div.papers", {}, box.tabs, box.viewer, box.back), box.side));
   drawPaper(); drawResult();
 }
 function drawPaper() {
   const c = check!, now = c.papers.find((p) => p.id === c.showing)!;
   box.tabs.replaceChildren(...c.papers.map((p) => el("button", { type: "button", "aria-pressed": String(p === now), onclick: () => { c.showing = p.id; c.quotes = []; c.moved = true; drawPaper(); } }, p.name)));
+  box.back.textContent = t().back;
   void show(box.viewer, now, c.quotes);
 }
 function chop(v: Decision["verdict"], still = false): HTMLElement { return el(`div.chop.${v}${still ? ".still" : ""}`, { lang: "zh-Hant", "aria-hidden": "true" }, VERDICT[lang][v].stamp); }
@@ -118,12 +120,12 @@ function drawResult() {
   const s = t(), d = judge(c), over = c.done || !!c.problem, v = VERDICT[lang][d.verdict];
   const live1 = c.rec ? s.recorded({ s: (c.rec.ms / 1000).toFixed(0), usd: c.rec.usd.toFixed(4), date: c.rec.at.slice(0, 10) }) : s.live;
   const head = over
-    ? el(`div.verdict.${d.verdict}`, {}, (() => { const x = chop(d.verdict, stamped === d.verdict + c.lines.length); stamped = d.verdict + c.lines.length; return x; })(), el("div", {}, el("h1", {}, v.title), el("p", {}, c.problem ? `${s.failed}: ${c.problem}` : d.verdict === "clear" && d.findings.some((f) => f.settled) ? s.afterCall : v.detail)))
+    ? el(`div.verdict.${d.verdict}`, {}, (() => { const x = chop(d.verdict, stamped === d.verdict + c.lines.length); stamped = d.verdict + c.lines.length; return x; })(), el("div", {}, el("h1", {}, v.title), el("p", {}, c.problem ? `${s.failed}: ${c.problem}` : d.verdict === "clear" && d.findings.some((f) => f.settled) ? s.afterCall : d.verdict === "hold" && !saved(c) ? s.holdFirst : v.detail)))
     : el("div.verdict.busy", {}, el("div.spin", { "aria-hidden": "true" }), el("div", {}, el("h1", {}, s.working), el("p", {}, c.sample ? c.sample.title[lang] : c.papers.map((p) => p.name).join(", "))));
   head.setAttribute("role", "status");
   const list = d.findings.filter((f) => over || f.severity === "hold").map((f) => finding(c, f));
   const parts: Child[] = [head, list.length ? el("section", {}, el("h2", {}, s.found), el("ul.findings", {}, ...list)) : over && d.verdict === "clear" ? el("p", {}, s.fine) : null];
-  if (over && !c.problem) parts.push(call(c, d), message(c, d), remember(c, d));
+  if (over && !c.problem) parts.push(...(d.findings.some((f) => f.id === "call_digits_differ") ? [caught(c)] : [call(c, d), message(c, d)]), lie(c), remember(c, d));
   parts.push(el("section", {}, el("h2", {}, s.steps), el("ol.steps", {}, ...steps(c)), el("p.small", {}, live1)));
   if (over) parts.push(log(c), el("button", { type: "button", onclick: start }, s.again));
   const typed = [...box.side.querySelectorAll("input")].map((i) => [i.id, i.value] as const);
@@ -136,19 +138,38 @@ function finding(c: Check, f: Finding): HTMLElement {
   const x = say(f, lang), e = f.evidence[0];
   return el(`li.${f.settled ? "settled" : f.severity}`, {}, el("strong", {}, x.title), el("span", {}, x.detail),
     f.settled ? el("em", {}, `${t().settled}: ${f.settled}`) : f.severity === "note" ? el("em", {}, t().note) : null,
-    e && c.papers.some((p) => p.id === e.doc) ? el("button.link", { type: "button", onclick: () => { c.showing = e.doc; c.quotes = f.evidence.filter((q) => q.doc === e.doc).map((q) => q.quote); drawPaper(); box.viewer.scrollIntoView({ block: "nearest", behavior: "smooth" }); } }, t().show) : null);
+    e && c.papers.some((p) => p.id === e.doc) ? el("button.link", { type: "button", onclick: () => { c.showing = e.doc; c.quotes = f.evidence.filter((q) => q.doc === e.doc).map((q) => q.quote); drawPaper(); box.back.hidden = false; box.viewer.scrollIntoView({ block: "nearest", behavior: "smooth" }); } }, t().show) : null);
+}
+const saved = (c: Check): SupplierRecord | undefined => c.lines.flatMap((l) => (l.entry.kind === "book" && l.entry.record ? [l.entry.record] : []))[0];
+
+/** The supplier read out another number: the account on the invoice is not theirs. */
+function caught(c: Check): HTMLElement {
+  const s = t(), rec = saved(c);
+  return el("section.caught", {}, el("h2", {}, s.caught), el("ol", {}, ...s.caughtSteps(rec?.phone ?? "").map((x) => el("li", {}, x))));
+}
+
+/** The visitor can turn the reader into a liar. The verdict is worked out again, here, by the same code. */
+function lie(c: Check): Child {
+  const s = t(), rec = saved(c), real = fact(c, "payee_account"), old = rec?.accounts[0];
+  if (!c.sample || !old || !real || c.lines.some((l) => l.entry.kind === "call") || !c.lines.some((l) => l.entry.kind === "scan")) return null;
+  const told = c.lines.filter((l) => l.entry.kind !== "concern").map((l): Entry => (l.entry.kind === "fact" && l.entry.field === "payee_account" ? { ...l.entry, value: old.account } : l.entry));
+  const d = decide(told, c.papers.map((p) => ({ id: p.id, name: p.name, kind: p.kind, pages: [] }))), why = d.findings.find((f) => f.id === "account_not_explained");
+  if (d.verdict !== "hold" || !why) return null;
+  return el("section.lie", {}, el("h2", {}, s.lie), el("p", {}, s.lieNote),
+    el("button", { type: "button", "aria-pressed": String(c.lie), onclick: () => { c.lie = !c.lie; drawResult(); } }, c.lie ? s.lieOff : s.lieOn),
+    c.lie ? el("div.lied", { role: "status" }, el("p", {}, s.lieSays({ old: mask(old.account) })), el("p.big", {}, VERDICT[lang][d.verdict].title), el("p", {}, s.lieWhy({ account: why.params["account"]! }))) : null);
 }
 function call(c: Check, d: Decision): Child {
   const s = t(), open = d.findings.filter((f) => !f.settled && f.severity !== "note");
   if (!open.length || c.lines.some((l) => l.entry.kind === "call")) return null;
   if (!open.some((f) => CALL_SETTLES.has(f.id))) return null;
-  const rec = d.findings.length ? c.lines.flatMap((l) => (l.entry.kind === "book" && l.entry.record ? [l.entry.record] : []))[0] : undefined;
+  const rec = saved(c);
   const form = el("form.call", { onsubmit: async (ev: Event) => {
     ev.preventDefault(); const v = (id: string) => (document.getElementById(id) as HTMLInputElement | null)?.value.trim() ?? "";
     await add(c, { kind: "call", phone: rec ? rec.phone : v("phone"), from_book: !!rec, last4: v("digits").toUpperCase(), by: v("by") || (lang === "zh" ? "買方" : "Buyer"), at: new Date().toISOString() });
     drawResult();
   } },
-    el("h2", {}, s.call), el("p", {}, rec ? s.callSaved(rec.phone) : s.callFind), el("p.big", {}, s.callHow),
+    el("h2", {}, s.call), rec ? el("p", {}, s.callSaved, " ", el("a", { href: `tel:${rec.phone.replace(/[^+\d]/g, "")}` }, rec.phone)) : el("p", {}, s.callFind), el("p.big", {}, s.callHow),
     c.sample?.reads_out ? el("p.small", {}, s.sampleHint({ d: c.sample.reads_out })) : null,
     el("div.fields", {}, rec ? null : field("phone", s.phone, { type: "tel", required: true }), field("digits", s.last4, { required: true, pattern: "[0-9A-Za-z]{4}", maxLength: 4, autocomplete: "off" }), field("by", s.name, { autocomplete: "name" })),
     el("button.main", { type: "submit" }, s.record));
@@ -166,7 +187,7 @@ function remember(c: Check, d: Decision): Child {
   if (c.sample || !live || d.verdict === "hold" || d.verdict === "incomplete") return null;
   const s = t(); if (c.saved) return el("p", {}, s.remembered);
   return el("button", { type: "button", onclick: async () => {
-    const old = c.lines.flatMap((l) => (l.entry.kind === "book" && l.entry.record ? [l.entry.record] : []))[0], today = new Date().toLocaleDateString("sv"), phoned = c.lines.flatMap((l) => (l.entry.kind === "call" ? [l.entry.phone] : []))[0];
+    const old = saved(c), today = new Date().toLocaleDateString("sv"), phoned = c.lines.flatMap((l) => (l.entry.kind === "call" ? [l.entry.phone] : []))[0];
     const acct = { account: fact(c, "payee_account"), bank: fact(c, "payee_bank"), payee: fact(c, "payee_name"), confirmed: today };
     const record: SupplierRecord = old
       ? { ...old, accounts: [...old.accounts.filter((a) => a.account !== acct.account), acct], paid_invoices: [...new Set([...old.paid_invoices, fact(c, "invoice_no")])] }
@@ -213,7 +234,7 @@ function log(c: Check): HTMLElement {
   const brief = (e: Entry): string => e.kind === "fact" ? `${e.field}: ${e.field.endsWith("account") ? mask(e.value) : e.value}` : e.kind === "items" ? `${e.items.length} × ${money(e.total)}` : e.kind === "opened" ? `${e.doc} ${e.role}` : e.kind === "concern" ? `${e.type}: ${e.source.quote}` : e.kind === "hidden_text" ? e.source.quote : e.kind === "stray_account" ? mask(e.value) : e.kind === "absent" ? e.field : e.kind === "call" ? `${e.phone} ${e.last4}` : e.kind === "book" ? e.record?.name ?? "-" : e.kind === "scan" ? `${e.doc}: ${e.text ? s.scanText : s.scanPhoto}` : `${e.query}: ${e.status}`;
   return el("details.log", {}, el("summary", {}, `${s.log} (${c.lines.length})`), el("p.small", {}, s.logNote),
     el("p", {}, el("button", { type: "button", onclick: async () => { const b = await firstBroken(c.lines); c.seal = b === null ? s.sealed(String(c.lines.length)) : s.broken(String(b)); drawResult(); } }, s.verify), " ", el("span", { role: "status" }, c.seal)),
-    el("div.scroll", {}, el("table", {}, ...c.lines.map((l) => el("tr", {}, el("td", {}, String(l.n)), el("td", {}, s.who[l.by] ?? l.by), el("td", {}, l.entry.kind.replace("_", " ")), el("td", {}, brief(l.entry)), el("td.hash", {}, l.hash.slice(0, 8)))))));
+    el("div.scroll", {}, el("table", {}, ...c.lines.map((l) => el("tr", {}, el("td", {}, String(l.n)), el("td", {}, s.who[l.by] ?? l.by), el("td", {}, s.kinds[l.entry.kind]), el("td", {}, brief(l.entry)), el("td.hash", {}, l.hash.slice(0, 8)))))));
 }
 
 // ---- language, start-up ---------------------------------------------------------
