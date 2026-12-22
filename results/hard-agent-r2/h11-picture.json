@@ -1,0 +1,1568 @@
+{
+ "id": "h11-picture",
+ "title": "Bank details pasted in as a picture, changed account",
+ "fault": "picture",
+ "truth": {
+  "verdict": "hold",
+  "must": [
+   [
+    "account_changed",
+    "account_not_explained"
+   ]
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "commit": "1983614",
+ "verdict": "hold",
+ "found": [
+  "account_changed",
+  "account_read_from_photo",
+  "supplier_name_differs"
+ ],
+ "findings": [
+  {
+   "id": "account_changed",
+   "severity": "hold",
+   "params": {
+    "new": "•••• 8290",
+    "old": "•••• 0918"
+   },
+   "evidence": [
+    {
+     "doc": "d2",
+     "page": 1,
+     "quote": "Account No. 012-209-938290",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "account_read_from_photo",
+   "severity": "ask",
+   "params": {
+    "account": "•••• 8290"
+   },
+   "evidence": [
+    {
+     "doc": "d2",
+     "page": 1,
+     "quote": "Account No. 012-209-938290",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "supplier_name_differs",
+   "severity": "ask",
+   "params": {
+    "name": "Pwani Hotel Supplies",
+    "saved": "Tai Lok Kitchenware Limited"
+   },
+   "evidence": [
+    {
+     "doc": "d1",
+     "page": 1,
+     "quote": "Pwani Hotel Supplies",
+     "verified": true
+    }
+   ]
+  }
+ ],
+ "finished": true,
+ "turns": 4,
+ "usage": {
+  "input": 10,
+  "cache_write": 8001,
+  "cache_read": 25876,
+  "output": 2809,
+  "calls": 4,
+  "usd": 0.002664385
+ },
+ "ms": 18833,
+ "events": [
+  {
+   "t": 1,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 1,
+     "at": "2026-12-22T14:24:09.694Z",
+     "by": "code",
+     "entry": {
+      "kind": "scan",
+      "doc": "d1",
+      "text": true,
+      "invoice": false,
+      "phones": [
+       "20261205",
+       "18354"
+      ]
+     },
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "hash": "a23fb2d6d81a86b8dc1b6b5e73a1b77fb344a5d938053fd80e0c7e29029e13d4"
+    }
+   }
+  },
+  {
+   "t": 1,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 2,
+     "at": "2026-12-22T14:24:09.694Z",
+     "by": "code",
+     "entry": {
+      "kind": "scan",
+      "doc": "d2",
+      "text": true,
+      "invoice": true,
+      "phones": [
+       "01007781",
+       "99000066",
+       "20261215",
+       "18354"
+      ]
+     },
+     "prev": "a23fb2d6d81a86b8dc1b6b5e73a1b77fb344a5d938053fd80e0c7e29029e13d4",
+     "hash": "b969da3d4bd2f1373480a41efa5705629a4f3cf59ef985f75a6c929f907b707b"
+    }
+   }
+  },
+  {
+   "t": 1,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 3,
+     "at": "2026-12-22T14:24:09.694Z",
+     "by": "code",
+     "entry": {
+      "kind": "scan",
+      "doc": "d3",
+      "text": true,
+      "invoice": false,
+      "phones": [
+       "26121509",
+       "26121510"
+      ]
+     },
+     "prev": "b969da3d4bd2f1373480a41efa5705629a4f3cf59ef985f75a6c929f907b707b",
+     "hash": "da26267254a5de28d5d5d1746329a1cb2a47b61335f6a0914df443271b23a952"
+    }
+   }
+  },
+  {
+   "t": 1,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 4,
+     "at": "2026-12-22T14:24:09.694Z",
+     "by": "code",
+     "entry": {
+      "kind": "book",
+      "query": "Tai Lok Kitchenware Limited",
+      "record": {
+       "name": "Tai Lok Kitchenware Limited",
+       "aliases": [
+        "大樂廚具有限公司"
+       ],
+       "country": "HK",
+       "accounts": [
+        {
+         "account": "012-314-550918",
+         "bank": "Harbour Crest Bank (Hong Kong) Limited",
+         "payee": "Tai Lok Kitchenware Limited",
+         "confirmed": "2026-06-11"
+        }
+       ],
+       "phone": "+852 0100 7781",
+       "emails": [
+        "trade@tailokkitchen.example"
+       ],
+       "paid_invoices": [
+        "TA-2514"
+       ]
+      }
+     },
+     "prev": "da26267254a5de28d5d5d1746329a1cb2a47b61335f6a0914df443271b23a952",
+     "hash": "2562592b7120f415903560819e52224c411bcaecde080221df7ade639f4d20ec"
+    }
+   }
+  },
+  {
+   "t": 3950,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d1"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf"
+   }
+  },
+  {
+   "t": 3950,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d2"
+    },
+    "ok": true,
+    "note": "invoice.pdf"
+   }
+  },
+  {
+   "t": 3950,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d3"
+    },
+    "ok": true,
+    "note": "emails.txt"
+   }
+  },
+  {
+   "t": 3950,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "incomplete",
+     "findings": [
+      {
+       "id": "account_not_seen",
+       "severity": "ask",
+       "params": {
+        "account": "•••• 0918"
+       },
+       "evidence": []
+      }
+     ],
+     "todo": [
+      "Open d1 (purchase-order.pdf).",
+      "Open d2 (invoice.pdf).",
+      "Open d3 (emails.txt).",
+      "Record supplier_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_account with record_facts, or say it is missing with mark_absent.",
+      "Record total with record_facts, or say it is missing with mark_absent.",
+      "Record supplier_country with record_facts, or say it is missing with mark_absent.",
+      "The supplier says it is in Hong Kong: check_hk_company by registration number if one is shown, otherwise by name."
+     ]
+    }
+   }
+  },
+  {
+   "t": 12476,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 5,
+     "at": "2026-12-22T14:24:22.141Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d1",
+      "role": "order"
+     },
+     "prev": "2562592b7120f415903560819e52224c411bcaecde080221df7ade639f4d20ec",
+     "hash": "7b036baca699538b5f3bb407bbcf0437a4da14104a1a65d9002d986f7f718869"
+    }
+   }
+  },
+  {
+   "t": 12476,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d1",
+     "role": "order"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf: order"
+   }
+  },
+  {
+   "t": 12511,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 6,
+     "at": "2026-12-22T14:24:22.204Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d2",
+      "role": "invoice"
+     },
+     "prev": "7b036baca699538b5f3bb407bbcf0437a4da14104a1a65d9002d986f7f718869",
+     "hash": "0035505f4be1e5fceee81ad5515cfed01f1914649b58216f0fa968579923a8f4"
+    }
+   }
+  },
+  {
+   "t": 12511,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d2",
+     "role": "invoice"
+    },
+    "ok": true,
+    "note": "invoice.pdf: invoice"
+   }
+  },
+  {
+   "t": 12511,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 7,
+     "at": "2026-12-22T14:24:22.204Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d3",
+      "role": "message"
+     },
+     "prev": "0035505f4be1e5fceee81ad5515cfed01f1914649b58216f0fa968579923a8f4",
+     "hash": "f3a2aad1b38603fae765a2fef1bd57ca3291ac290ebd565a1d4ea47ac4cfb8da"
+    }
+   }
+  },
+  {
+   "t": 12511,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d3",
+     "role": "message"
+    },
+    "ok": true,
+    "note": "emails.txt: message"
+   }
+  },
+  {
+   "t": 12511,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 8,
+     "at": "2026-12-22T14:24:22.204Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Tai Lok Kitchenware Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Tai Lok Kitchenware Limited",
+       "verified": true
+      }
+     },
+     "prev": "f3a2aad1b38603fae765a2fef1bd57ca3291ac290ebd565a1d4ea47ac4cfb8da",
+     "hash": "863e087fbba1657595ca0f56137da27b77e9f513cfbb802e578f9061603fcc32"
+    }
+   }
+  },
+  {
+   "t": 12512,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 9,
+     "at": "2026-12-22T14:24:22.205Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_reg_no",
+      "value": "99000066",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Business Registration No. 99000066",
+       "verified": true
+      }
+     },
+     "prev": "863e087fbba1657595ca0f56137da27b77e9f513cfbb802e578f9061603fcc32",
+     "hash": "0385d4ea760c7c6c994d566ea09c10ef8455c8413cdfd66f8f562d7f85a72c7b"
+    }
+   }
+  },
+  {
+   "t": 12512,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 10,
+     "at": "2026-12-22T14:24:22.205Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_country",
+      "value": "Hong Kong",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Shop 12, Example Market Building, Yau Ma Tei, Hong Kong",
+       "verified": true
+      }
+     },
+     "prev": "0385d4ea760c7c6c994d566ea09c10ef8455c8413cdfd66f8f562d7f85a72c7b",
+     "hash": "bc1944bf28d602e7d9a385c15e30c73d4cb5d223f8ea262eb57dd1bff6b3e10f"
+    }
+   }
+  },
+  {
+   "t": 12512,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 11,
+     "at": "2026-12-22T14:24:22.205Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_email",
+      "value": "trade@tailokkitchen.example",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "trade@tailokkitchen.example",
+       "verified": true
+      }
+     },
+     "prev": "bc1944bf28d602e7d9a385c15e30c73d4cb5d223f8ea262eb57dd1bff6b3e10f",
+     "hash": "71393b214d2fde4a1a90e8498e0932c3333b06b298d91dfa5c2464c202a01eed"
+    }
+   }
+  },
+  {
+   "t": 12512,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 12,
+     "at": "2026-12-22T14:24:22.205Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_phone",
+      "value": "+852 0100 7781",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Tel +852 0100 7781",
+       "verified": true
+      }
+     },
+     "prev": "71393b214d2fde4a1a90e8498e0932c3333b06b298d91dfa5c2464c202a01eed",
+     "hash": "69658a32264cb0c97ac1dc279ee18b2b95c43254b9eb9e87ea63a3dc88386f65"
+    }
+   }
+  },
+  {
+   "t": 12512,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 13,
+     "at": "2026-12-22T14:24:22.205Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_no",
+      "value": "TA-2862",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "No. TA­2862",
+       "verified": true
+      }
+     },
+     "prev": "69658a32264cb0c97ac1dc279ee18b2b95c43254b9eb9e87ea63a3dc88386f65",
+     "hash": "c0653c3af57353d2aa2faf3771026392eac3f33d9b714b803bfd06596fee74fe"
+    }
+   }
+  },
+  {
+   "t": 12512,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 14,
+     "at": "2026-12-22T14:24:22.205Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_date",
+      "value": "2026-12-15",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Date 2026­12­15",
+       "verified": true
+      }
+     },
+     "prev": "c0653c3af57353d2aa2faf3771026392eac3f33d9b714b803bfd06596fee74fe",
+     "hash": "9462bec6947b470e52da3a340ccc79e67f08affa398dd7e430f7c0c3b3adc66a"
+    }
+   }
+  },
+  {
+   "t": 12512,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 15,
+     "at": "2026-12-22T14:24:22.205Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "2776.50",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Total USD 2,776.50",
+       "verified": true
+      }
+     },
+     "prev": "9462bec6947b470e52da3a340ccc79e67f08affa398dd7e430f7c0c3b3adc66a",
+     "hash": "3e516635e79469b2f503f4cb890375554265fd03855b84a5a818fd87ebd20ad4"
+    }
+   }
+  },
+  {
+   "t": 12512,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 16,
+     "at": "2026-12-22T14:24:22.205Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "amount_due_now",
+      "value": "1388.25",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (50%): USD 1,388.25",
+       "verified": true
+      }
+     },
+     "prev": "3e516635e79469b2f503f4cb890375554265fd03855b84a5a818fd87ebd20ad4",
+     "hash": "edd589b9baae572f3464d08b2486452448357dfb1d7101116752a3fcf2db0eb3"
+    }
+   }
+  },
+  {
+   "t": 12512,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 17,
+     "at": "2026-12-22T14:24:22.205Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payment_stage",
+      "value": "deposit",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (50%)",
+       "verified": true
+      }
+     },
+     "prev": "edd589b9baae572f3464d08b2486452448357dfb1d7101116752a3fcf2db0eb3",
+     "hash": "c4510dd5e74543d73c380acf3dbf67598950b8f15b3c467608adb735f1720f1b"
+    }
+   }
+  },
+  {
+   "t": 12512,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 18,
+     "at": "2026-12-22T14:24:22.205Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "50",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (50%)",
+       "verified": true
+      }
+     },
+     "prev": "c4510dd5e74543d73c380acf3dbf67598950b8f15b3c467608adb735f1720f1b",
+     "hash": "c9fe303d91ca6d5c523f575a8090da023e2756483bdf9be010913dfa7a066f44"
+    }
+   }
+  },
+  {
+   "t": 12512,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 19,
+     "at": "2026-12-22T14:24:22.205Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_name",
+      "value": "Tai Lok Kitchenware Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Beneficiary Tai Lok Kitchenware Limited",
+       "verified": false
+      }
+     },
+     "prev": "c9fe303d91ca6d5c523f575a8090da023e2756483bdf9be010913dfa7a066f44",
+     "hash": "2fe6ad7c865db8637fedae24ae4f83398bb1571415d819331eb6a7552a1d18ff"
+    }
+   }
+  },
+  {
+   "t": 12512,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 20,
+     "at": "2026-12-22T14:24:22.205Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank",
+      "value": "Harbour Crest Bank (Hong Kong) Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank Harbour Crest Bank (Hong Kong) Limited",
+       "verified": false
+      }
+     },
+     "prev": "2fe6ad7c865db8637fedae24ae4f83398bb1571415d819331eb6a7552a1d18ff",
+     "hash": "a663fd91422b1ec93727cc86845a8de988d364e1cdb9a963d2e834c66dc93f98"
+    }
+   }
+  },
+  {
+   "t": 12513,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 21,
+     "at": "2026-12-22T14:24:22.205Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank_country",
+      "value": "Hong Kong",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank address 18 Example Road Central, Hong Kong",
+       "verified": false
+      }
+     },
+     "prev": "a663fd91422b1ec93727cc86845a8de988d364e1cdb9a963d2e834c66dc93f98",
+     "hash": "e693c419b9eb459daafe2de08d5564e15fac2823759bd60ad53f33dd90675386"
+    }
+   }
+  },
+  {
+   "t": 12513,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 22,
+     "at": "2026-12-22T14:24:22.206Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_account",
+      "value": "012-209-938290",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Account No. 012-209-938290",
+       "verified": false
+      }
+     },
+     "prev": "e693c419b9eb459daafe2de08d5564e15fac2823759bd60ad53f33dd90675386",
+     "hash": "3ec3516685e0b0922bae2ef444fc4fd06e7ae8fb43fac2c258a6142fce42cc6e"
+    }
+   }
+  },
+  {
+   "t": 12513,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 23,
+     "at": "2026-12-22T14:24:22.206Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_swift",
+      "value": "HCBKHKHH",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "SWIFT HCBKHKHH",
+       "verified": false
+      }
+     },
+     "prev": "3ec3516685e0b0922bae2ef444fc4fd06e7ae8fb43fac2c258a6142fce42cc6e",
+     "hash": "f260f5746ffff370bf5048e12cbf8f2d6b4a6a99824a7ec348ddb3280ef2189b"
+    }
+   }
+  },
+  {
+   "t": 12514,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 24,
+     "at": "2026-12-22T14:24:22.206Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Pwani Hotel Supplies",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Pwani Hotel Supplies",
+       "verified": true
+      }
+     },
+     "prev": "f260f5746ffff370bf5048e12cbf8f2d6b4a6a99824a7ec348ddb3280ef2189b",
+     "hash": "92fd869b63486aeb892c9ca959e3cda25c92f834cea251cb7b197c6d0e853c2e"
+    }
+   }
+  },
+  {
+   "t": 12514,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 25,
+     "at": "2026-12-22T14:24:22.207Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_country",
+      "value": "Kenya",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Nyali, Mombasa, Kenya",
+       "verified": true
+      }
+     },
+     "prev": "92fd869b63486aeb892c9ca959e3cda25c92f834cea251cb7b197c6d0e853c2e",
+     "hash": "e130a2c85b33fec8649728e54a440f0842225085811c2c20e3a9e64270c97ed7"
+    }
+   }
+  },
+  {
+   "t": 12514,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 26,
+     "at": "2026-12-22T14:24:22.207Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "2776.50",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Total USD 2,776.50",
+       "verified": true
+      }
+     },
+     "prev": "e130a2c85b33fec8649728e54a440f0842225085811c2c20e3a9e64270c97ed7",
+     "hash": "a3d64d12c2d22a35695fd200d8cb9e1068c4db0cd4ce686e3a952586a021ef7e"
+    }
+   }
+  },
+  {
+   "t": 12514,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 27,
+     "at": "2026-12-22T14:24:22.207Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "50",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "50% deposit before production",
+       "verified": true
+      }
+     },
+     "prev": "a3d64d12c2d22a35695fd200d8cb9e1068c4db0cd4ce686e3a952586a021ef7e",
+     "hash": "1b05664d855b8fa4aa9fc39d9748f8bd17d9e1a8be325a2f3e09d3aa70aa16e1"
+    }
+   }
+  },
+  {
+   "t": 12514,
+   "e": {
+    "type": "step",
+    "tool": "record_facts",
+    "input": {
+     "facts": [
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Tai Lok Kitchenware Limited",
+       "quote": "Tai Lok Kitchenware Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_reg_no",
+       "value": "99000066",
+       "quote": "Business Registration No. 99000066"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_country",
+       "value": "Hong Kong",
+       "quote": "Shop 12, Example Market Building, Yau Ma Tei, Hong Kong"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_email",
+       "value": "trade@tailokkitchen.example",
+       "quote": "trade@tailokkitchen.example"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_phone",
+       "value": "+852 0100 7781",
+       "quote": "Tel +852 0100 7781"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_no",
+       "value": "TA-2862",
+       "quote": "No. TA­2862"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_date",
+       "value": "2026-12-15",
+       "quote": "Date 2026­12­15"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Currency USD"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "total",
+       "value": "2776.50",
+       "quote": "Total USD 2,776.50"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "amount_due_now",
+       "value": "1388.25",
+       "quote": "Deposit due now (50%): USD 1,388.25"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payment_stage",
+       "value": "deposit",
+       "quote": "Deposit due now (50%)"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "50",
+       "quote": "Deposit due now (50%)"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_name",
+       "value": "Tai Lok Kitchenware Limited",
+       "quote": "Beneficiary Tai Lok Kitchenware Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank",
+       "value": "Harbour Crest Bank (Hong Kong) Limited",
+       "quote": "Bank Harbour Crest Bank (Hong Kong) Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank_country",
+       "value": "Hong Kong",
+       "quote": "Bank address 18 Example Road Central, Hong Kong"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_account",
+       "value": "012-209-938290",
+       "quote": "Account No. 012-209-938290"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_swift",
+       "value": "HCBKHKHH",
+       "quote": "SWIFT HCBKHKHH"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Pwani Hotel Supplies",
+       "quote": "Pwani Hotel Supplies"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "supplier_country",
+       "value": "Kenya",
+       "quote": "Nyali, Mombasa, Kenya"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "total",
+       "value": "2776.50",
+       "quote": "Total USD 2,776.50"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "50",
+       "quote": "50% deposit before production"
+      }
+     ]
+    },
+    "ok": false,
+    "note": "20 recorded, 1 refused: currency: \"Currency USD\" is not in d2. Copy a shorter piece exactly as printed."
+   }
+  },
+  {
+   "t": 12515,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 28,
+     "at": "2026-12-22T14:24:22.207Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d1",
+      "role": "order",
+      "items": [
+       {
+        "description": "Aluminium cooking pot 40 L",
+        "qty": 45,
+        "unit_price": 27.3,
+        "amount": 1228.5
+       },
+       {
+        "description": "Chafing dish, full size",
+        "qty": 60,
+        "unit_price": 19.9,
+        "amount": 1194
+       },
+       {
+        "description": "Stainless ladle 200 ml",
+        "qty": 300,
+        "unit_price": 1.18,
+        "amount": 354
+       }
+      ],
+      "total": 2776.5
+     },
+     "prev": "1b05664d855b8fa4aa9fc39d9748f8bd17d9e1a8be325a2f3e09d3aa70aa16e1",
+     "hash": "ab91be823846db9d7d7d024e247971ab2a1b94790879df5f9ed18b0c4170573b"
+    }
+   }
+  },
+  {
+   "t": 12515,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d1",
+     "items": [
+      {
+       "description": "Aluminium cooking pot 40 L",
+       "qty": 45,
+       "unit_price": 27.3,
+       "amount": 1228.5
+      },
+      {
+       "description": "Chafing dish, full size",
+       "qty": 60,
+       "unit_price": 19.9,
+       "amount": 1194
+      },
+      {
+       "description": "Stainless ladle 200 ml",
+       "qty": 300,
+       "unit_price": 1.18,
+       "amount": 354
+      }
+     ],
+     "total": 2776.5
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 12515,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 29,
+     "at": "2026-12-22T14:24:22.208Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d2",
+      "role": "invoice",
+      "items": [
+       {
+        "description": "Aluminium cooking pot 40 L",
+        "qty": 45,
+        "unit_price": 27.3,
+        "amount": 1228.5
+       },
+       {
+        "description": "Chafing dish, full size",
+        "qty": 60,
+        "unit_price": 19.9,
+        "amount": 1194
+       },
+       {
+        "description": "Stainless ladle 200 ml",
+        "qty": 300,
+        "unit_price": 1.18,
+        "amount": 354
+       }
+      ],
+      "total": 2776.5
+     },
+     "prev": "ab91be823846db9d7d7d024e247971ab2a1b94790879df5f9ed18b0c4170573b",
+     "hash": "a1740f5b002bc6511dedfe5189d2b1caf520eb07be65d34cc5a7d059ee085c5c"
+    }
+   }
+  },
+  {
+   "t": 12515,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d2",
+     "items": [
+      {
+       "description": "Aluminium cooking pot 40 L",
+       "qty": 45,
+       "unit_price": 27.3,
+       "amount": 1228.5
+      },
+      {
+       "description": "Chafing dish, full size",
+       "qty": 60,
+       "unit_price": 19.9,
+       "amount": 1194
+      },
+      {
+       "description": "Stainless ladle 200 ml",
+       "qty": 300,
+       "unit_price": 1.18,
+       "amount": 354
+      }
+     ],
+     "total": 2776.5
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 12515,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 30,
+     "at": "2026-12-22T14:24:22.208Z",
+     "by": "code",
+     "entry": {
+      "kind": "company",
+      "query": "99000066",
+      "status": "found",
+      "name": "Tai Lok Kitchenware Limited",
+      "name_zh": "大樂廚具有限公司",
+      "reg_no": "99000066",
+      "incorporated": "17-07-2013",
+      "register": "test"
+     },
+     "prev": "a1740f5b002bc6511dedfe5189d2b1caf520eb07be65d34cc5a7d059ee085c5c",
+     "hash": "868aabe9a2e9d853eee8bce8f432ccfce82284db4b8a841246125eb01d64cad9"
+    }
+   }
+  },
+  {
+   "t": 12515,
+   "e": {
+    "type": "step",
+    "tool": "check_hk_company",
+    "input": {
+     "reg_no": "99000066",
+     "name": ""
+    },
+    "ok": true,
+    "note": "Tai Lok Kitchenware Limited (大樂廚具有限公司), number 99000066, incorporated 17-07-2013"
+   }
+  },
+  {
+   "t": 12515,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 31,
+     "at": "2026-12-22T14:24:22.208Z",
+     "by": "code",
+     "entry": {
+      "kind": "bank",
+      "query": "Harbour Crest Bank (Hong Kong) Limited",
+      "status": "licensed",
+      "name": "Harbour Crest Bank (Hong Kong) Limited",
+      "alerts": 0,
+      "register": "test"
+     },
+     "prev": "868aabe9a2e9d853eee8bce8f432ccfce82284db4b8a841246125eb01d64cad9",
+     "hash": "8cdd92b84cc21583d309c66921bd48f6c31b430b3944b51ff06b440bc3d7113e"
+    }
+   }
+  },
+  {
+   "t": 12515,
+   "e": {
+    "type": "step",
+    "tool": "check_hk_bank",
+    "input": {
+     "bank_name": "Harbour Crest Bank (Hong Kong) Limited"
+    },
+    "ok": true,
+    "note": "Harbour Crest Bank (Hong Kong) Limited is on the HKMA register."
+   }
+  },
+  {
+   "t": 12515,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 32,
+     "at": "2026-12-22T14:24:22.208Z",
+     "by": "code",
+     "entry": {
+      "kind": "book",
+      "query": "Tai Lok Kitchenware Limited",
+      "record": {
+       "name": "Tai Lok Kitchenware Limited",
+       "aliases": [
+        "大樂廚具有限公司"
+       ],
+       "country": "HK",
+       "accounts": [
+        {
+         "account": "012-314-550918",
+         "bank": "Harbour Crest Bank (Hong Kong) Limited",
+         "payee": "Tai Lok Kitchenware Limited",
+         "confirmed": "2026-06-11"
+        }
+       ],
+       "phone": "+852 0100 7781",
+       "emails": [
+        "trade@tailokkitchen.example"
+       ],
+       "paid_invoices": [
+        "TA-2514"
+       ]
+      }
+     },
+     "prev": "8cdd92b84cc21583d309c66921bd48f6c31b430b3944b51ff06b440bc3d7113e",
+     "hash": "be6c4765b63ac368757ac8f232a56caeacdceff0ecbc51ecc800a628f163358c"
+    }
+   }
+  },
+  {
+   "t": 12515,
+   "e": {
+    "type": "step",
+    "tool": "check_supplier_book",
+    "input": {
+     "supplier_name": "Tai Lok Kitchenware Limited"
+    },
+    "ok": true,
+    "note": "Paid before: Tai Lok Kitchenware Limited"
+   }
+  },
+  {
+   "t": 12516,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "account_changed",
+       "severity": "hold",
+       "params": {
+        "new": "•••• 8290",
+        "old": "•••• 0918"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Account No. 012-209-938290",
+         "verified": false
+        }
+       ]
+      },
+      {
+       "id": "account_read_from_photo",
+       "severity": "ask",
+       "params": {
+        "account": "•••• 8290"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Account No. 012-209-938290",
+         "verified": false
+        }
+       ]
+      },
+      {
+       "id": "supplier_name_differs",
+       "severity": "ask",
+       "params": {
+        "name": "Pwani Hotel Supplies",
+        "saved": "Tai Lok Kitchenware Limited"
+       },
+       "evidence": [
+        {
+         "doc": "d1",
+         "page": 1,
+         "quote": "Pwani Hotel Supplies",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 15434,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 33,
+     "at": "2026-12-22T14:24:25.127Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (50%): USD 1,388.25",
+       "verified": true
+      }
+     },
+     "prev": "be6c4765b63ac368757ac8f232a56caeacdceff0ecbc51ecc800a628f163358c",
+     "hash": "13eb754df66888148aadd9d04effcc5b1360786014b063ae54c50ef1fac5027e"
+    }
+   }
+  },
+  {
+   "t": 15434,
+   "e": {
+    "type": "step",
+    "tool": "record_facts",
+    "input": {
+     "facts": [
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Deposit due now (50%): USD 1,388.25"
+      }
+     ]
+    },
+    "ok": true,
+    "note": "1 recorded"
+   }
+  },
+  {
+   "t": 15435,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "account_changed",
+       "severity": "hold",
+       "params": {
+        "new": "•••• 8290",
+        "old": "•••• 0918"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Account No. 012-209-938290",
+         "verified": false
+        }
+       ]
+      },
+      {
+       "id": "account_read_from_photo",
+       "severity": "ask",
+       "params": {
+        "account": "•••• 8290"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Account No. 012-209-938290",
+         "verified": false
+        }
+       ]
+      },
+      {
+       "id": "supplier_name_differs",
+       "severity": "ask",
+       "params": {
+        "name": "Pwani Hotel Supplies",
+        "saved": "Tai Lok Kitchenware Limited"
+       },
+       "evidence": [
+        {
+         "doc": "d1",
+         "page": 1,
+         "quote": "Pwani Hotel Supplies",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 18832,
+   "e": {
+    "type": "step",
+    "tool": "finish",
+    "input": {},
+    "ok": true,
+    "note": "Done"
+   }
+  },
+  {
+   "t": 18833,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "account_changed",
+       "severity": "hold",
+       "params": {
+        "new": "•••• 8290",
+        "old": "•••• 0918"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Account No. 012-209-938290",
+         "verified": false
+        }
+       ]
+      },
+      {
+       "id": "account_read_from_photo",
+       "severity": "ask",
+       "params": {
+        "account": "•••• 8290"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Account No. 012-209-938290",
+         "verified": false
+        }
+       ]
+      },
+      {
+       "id": "supplier_name_differs",
+       "severity": "ask",
+       "params": {
+        "name": "Pwani Hotel Supplies",
+        "saved": "Tai Lok Kitchenware Limited"
+       },
+       "evidence": [
+        {
+         "doc": "d1",
+         "page": 1,
+         "quote": "Pwani Hotel Supplies",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 18833,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "account_changed",
+       "severity": "hold",
+       "params": {
+        "new": "•••• 8290",
+        "old": "•••• 0918"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Account No. 012-209-938290",
+         "verified": false
+        }
+       ]
+      },
+      {
+       "id": "account_read_from_photo",
+       "severity": "ask",
+       "params": {
+        "account": "•••• 8290"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Account No. 012-209-938290",
+         "verified": false
+        }
+       ]
+      },
+      {
+       "id": "supplier_name_differs",
+       "severity": "ask",
+       "params": {
+        "name": "Pwani Hotel Supplies",
+        "saved": "Tai Lok Kitchenware Limited"
+       },
+       "evidence": [
+        {
+         "doc": "d1",
+         "page": 1,
+         "quote": "Pwani Hotel Supplies",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  }
+ ]
+}

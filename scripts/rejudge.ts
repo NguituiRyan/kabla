@@ -21,7 +21,7 @@ for (const dir of process.argv.slice(2).filter((a) => !a.startsWith("--"))) {
     if (c.truth.must.length) { planted++; if (c.truth.must.every((g) => g.some((id) => found.includes(id)))) named++; }
     if (show && (v !== r.verdict || v !== c.truth.verdict)) console.log(`${dir} ${r.id.padEnd(24)} want ${c.truth.verdict.padEnd(6)} was ${r.verdict.padEnd(6)} now ${v.padEnd(10)} ${found.join(", ")}`);
   }
-  out[dir] = { ...tally, named: `${named} of ${planted}` };
+  out[dir] = { tally, named, planted };
   console.log(dir, JSON.stringify(out[dir]));
 }
 if (process.argv.includes("--save")) await writeFile(join(root, "rejudged.json"), JSON.stringify(out, null, 1));

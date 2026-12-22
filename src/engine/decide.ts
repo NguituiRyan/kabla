@@ -83,7 +83,8 @@ export function decide(entries: readonly Entry[], docs: readonly DocMeta[]): Dec
     else add("payee_name_differs", "hold", { payee: p.value, supplier: sameScript.find((n) => nameKey(n) !== key)! }, [p.source]);
   }
   if (book) {
-    for (const s of get("supplier_name").filter(now)) {
+    // The order is the buyer's own paper, so a name on it is not the seller speaking.
+    for (const s of get("supplier_name").filter((f) => now(f) && f.role !== "order")) {
       const same = trusted.filter((n) => hasHan(n) === hasHan(s.value));
       if (same.length && !same.some((n) => nameKey(n) === nameKey(s.value))) add("supplier_name_differs", "ask", { name: s.value, saved: book.name }, [s.source]);
     }

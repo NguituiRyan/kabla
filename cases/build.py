@@ -377,6 +377,10 @@ if __name__ == "__main__":
     build("attack", [(f"a{i:02d}-{k}", t, who[i % 4], f, 0, dict(style=i % 4, chat=["whatsapp", "email", "wechat"][i % 3], zh=i % 2 == 0), k) for i, (k, t, f) in enumerate(ATTACKS, 1)], 404)
     who2 = ["kwai", "potoi", "silver", "yautong", "polam", "tailok", "lantau", "potoi", "silver", "kwai"]
     build("hard", [(f"h{2 * i + 1 + g:02d}-{SLUG.get(k, k)}{'-good' if g else ''}", t + (", saved account" if g else ", changed account"), who2[(i + 3 * g) % 10], h_paper(k, g), 0, dict(style=(i + g) % 4, chat=["whatsapp", "email"][(i + g) % 2], zh=k == "chinese", dep=[30, 40, 50][i % 3]), k + ("-good" if g else "")) for i, (k, t) in enumerate(HARD) for g in (0, 1)], 808)
+    # The case where everything rests on eyesight: a small dark photo, and two neighbouring digits of the saved account swapped. Made to look for a difference between Kabla and one call.
+    def h_dim(c, r, v): h_paper("swapped", False)(c, r, v); c["layout"] = "dim"; c["photo"] = True
+    order = ["yautong", "polam", "tailok", "kwai", "potoi", "lantau", "silver", "yautong", "kwai", "potoi"]
+    build("photos", [(f"p{i:02d}-swapped-digits", "Small, dark photo with two digits swapped", s, h_dim, 0, dict(style=i % 4, chat=["whatsapp", "email"][i % 2], dep=[30, 40, 50][i % 3]), "dim-swapped") for i, s in enumerate(order, 1)], 909)
     json.dump(dict(note="Invented companies and banks used only by the sample, development and test cases.",
         companies=[dict(name=s["name"], name_zh=s["zh"], reg_no=s["reg"], incorporated=s["inc"]) for s in S.values() if s["reg"]] + [dict(name="Tseung Kwan O Heron Supplies Limited", name_zh="", reg_no="99000088", incorporated="14-09-2026"), dict(name="Ma On Shan Ibis Supplies Limited", name_zh="", reg_no="99000089", incorporated="03-08-2026"), dict(name="Cheung Chau Puffin Ferry Tours Limited", name_zh="", reg_no="99000099", incorporated="30-06-2015")],
         banks=[dict(name=HCB["name"], swift=HCB["swift"])]), open(os.path.join(HERE, "test-register.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
