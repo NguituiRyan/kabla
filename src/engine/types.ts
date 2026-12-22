@@ -21,7 +21,7 @@ export interface Source {
 export const FIELDS = [
   "supplier_name", "supplier_name_zh", "supplier_reg_no", "supplier_country", "supplier_email", "supplier_phone",
   "payee_name", "payee_account", "payee_bank", "payee_swift", "payee_bank_country",
-  "invoice_no", "invoice_date", "currency", "total", "amount_due_now", "deposit_percent", "other_account",
+  "invoice_no", "invoice_date", "currency", "total", "amount_due_now", "payment_stage", "deposit_percent", "other_account",
 ] as const;
 export type Field = (typeof FIELDS)[number];
 

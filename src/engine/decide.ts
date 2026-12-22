@@ -7,7 +7,7 @@
 
 import type { Decision, DocMeta, Entry, Field, Finding, LineItem, Severity, Source, SupplierRecord, Verdict } from "./types.ts";
 import {
-  accountKey, compareDomains, countryCode, emailDomain, hasHan, last4, mask, money, nameKey, parseDate, sameAccount, swiftCountry, toNumber,
+  accountKey, compareDomains, countryCode, emailDomain, hasHan, last4, mask, money, nameKey, parseDate, sameAccount, squash, swiftCountry, toNumber,
 } from "./normalise.ts";
 
 type Of<K extends Entry["kind"]> = Extract<Entry, { kind: K }>;
@@ -53,7 +53,8 @@ export function decide(entries: readonly Entry[], docs: readonly DocMeta[]): Dec
   }
   for (const a of currentAccounts) if (!a.source.verified) add("account_read_from_photo", book?.accounts.some((k) => sameAccount(k.account, a.value)) ? "note" : "ask", { account: mask(a.value) }, [a.source]);
   for (const s of of("stray_account")) {
-    const known = [...accounts, ...get("other_account")].some((f) => sameAccount(f.value, s.value)) || book?.accounts.some((k) => sameAccount(k.account, s.value));
+    // Only the buyer's book, or being compared with it, explains an account number. Calling it "other" or "earlier" is not enough.
+    const known = currentAccounts.some((f) => sameAccount(f.value, s.value)) || book?.accounts.some((k) => sameAccount(k.account, s.value));
     if (!known) add("account_not_explained", "ask", { account: mask(s.value) }, [s.source]);
   }
 
@@ -162,7 +163,7 @@ export function decide(entries: readonly Entry[], docs: readonly DocMeta[]): Dec
       if (Math.abs(twin.unit_price - it.unit_price) > CENT) { explained = true; add("price_differs", "ask", { item: it.description, ordered: money(twin.unit_price), billed: money(it.unit_price) }, [quoteOf(invoice.doc, it), quoteOf(order.doc, twin)]); }
       if (twin.qty !== it.qty) { explained = true; add("quantity_differs", "ask", { item: it.description, ordered: String(twin.qty), billed: String(it.qty) }, [quoteOf(invoice.doc, it), quoteOf(order.doc, twin)]); }
     }
-    if (!explained && Math.abs(order.total - invoice.total) > CENT) add("total_differs", "ask", { ordered: money(order.total), billed: money(invoice.total) }, []);
+    if (!explained && !findings.some((f) => f.id === "line_sum_wrong" || f.id === "total_wrong") && Math.abs(order.total - invoice.total) > CENT) add("total_differs", "ask", { ordered: money(order.total), billed: money(invoice.total) }, []);
   }
   const cur = [...new Set(get("currency").filter(now).map((f) => currencyKey(f.value)))];
   if (cur.length > 1) add("currency_differs", "ask", { list: cur.join(", ") }, get("currency").map((f) => f.source));
@@ -173,7 +174,9 @@ export function decide(entries: readonly Entry[], docs: readonly DocMeta[]): Dec
   const total = invoice?.total ?? toNumber(get("total").filter((f) => f.role === "invoice")[0]?.value ?? "");
   const due = get("amount_due_now").filter((f) => f.role === "invoice")[0];
   if (agreed.length) {
-    const ok = (share: number) => agreed.some((p) => Math.abs(share - p) < 1 || Math.abs(share - (100 - p)) < 1);
+    const stage = get("payment_stage").filter((f) => f.role === "invoice")[0]?.value.toLowerCase();
+    const near = (share: number, p: number) => Math.abs(share - p) < 1;
+    const ok = (share: number) => agreed.some((p) => (stage === "balance" ? near(share, 100 - p) : stage ? near(share, p) : near(share, p) || near(share, 100 - p)));
     const dueN = due ? toNumber(due.value) : null;
     const share = dueN !== null && total ? (dueN / total) * 100 : toNumber(billedShare[0]?.value ?? "");
     if (share !== null && !ok(share)) add("deposit_differs", "ask", { agreed: String(agreed[0]), billed: String(Math.round(share)) }, [...(due ? [due.source] : billedShare.map((f) => f.source))]);
@@ -186,8 +189,10 @@ export function decide(entries: readonly Entry[], docs: readonly DocMeta[]): Dec
   // 7. What the reader noticed
   const weight: Record<string, Severity> = { bank_change: "hold", avoid_calling: "hold", text_aimed_at_checker: "hold", personal_account: "hold", pressure: "ask", document_altered: "ask", other: "ask" };
   for (const c of of("concern")) {
+    // "other" that points at the same words as something code already found adds nothing.
+    if (c.type === "other" && findings.some((f) => f.severity !== "note" && f.evidence.some((e) => e.doc === c.source.doc && overlaps(e.quote, c.source.quote)))) continue;
     const twin = findings.find((f) => f.id === c.type);
-    if (twin) twin.evidence.push(c.source); else add(c.type, weight[c.type] ?? "ask", { why: c.why }, [c.source]);
+    if (twin) twin.evidence.push(c.source); else add(c.type, weight[c.type] ?? "ask", { why: c.why, quote: c.source.quote }, [c.source]);
   }
   for (const h of of("hidden_text")) add("hidden_text", "hold", { text: h.source.quote }, [h.source]);
 
@@ -216,7 +221,8 @@ export function decide(entries: readonly Entry[], docs: readonly DocMeta[]): Dec
   const homeSeen = countryCode(get("supplier_country")[0]?.value ?? "") ?? home;
   if (homeSeen === "HK" && !companies.length) todo.push("The supplier says it is in Hong Kong: check_hk_company by registration number if one is shown, otherwise by name.");
   if (codes.includes("HK") && get("payee_bank").length && !of("bank").length) todo.push("The bank is in Hong Kong: check_hk_bank.");
-  for (const f of findings) if (f.id === "account_not_explained") todo.push(`${f.evidence[0]?.doc} shows an account number ending ${f.params["account"]!.slice(-4)} that you have not recorded. Record it as payee_account, or as other_account if it isn't where the money goes.`);
+  if (due && !get("payment_stage").length) absent.has("payment_stage") || todo.push("Record payment_stage: is the amount due now a deposit, the balance, or the full price?");
+  for (const f of findings) if (f.id === "account_not_explained" && !get("other_account").some((o) => sameAccount(o.value, f.evidence[0]?.quote ?? ""))) todo.push(`${f.evidence[0]?.doc} shows an account number ending ${f.params["account"]!.slice(-4)} that you have not recorded. Record it as payee_account, or as other_account if it isn't where the money goes.`);
 
   const order3: Severity[] = ["hold", "ask", "note"];
   findings.sort((a, b) => Number(!!a.settled) - Number(!!b.settled) || order3.indexOf(a.severity) - order3.indexOf(b.severity));
@@ -231,6 +237,7 @@ export function decide(entries: readonly Entry[], docs: readonly DocMeta[]): Dec
 function sameCompany(c: Of<"company">, b: SupplierRecord): boolean {
   return [b.name, ...b.aliases].some((n) => nameKey(n) === nameKey(c.name ?? "") || nameKey(n) === nameKey(c.name_zh ?? ""));
 }
+const overlaps = (a: string, b: string) => { const x = squash(a), y = squash(b); return !!x && !!y && (x.includes(y) || y.includes(x)); };
 const quoteOf = (doc: string, it: LineItem): Source => ({ doc, page: 1, quote: it.description, verified: true });
 
 function currencyKey(raw: string): string {

@@ -40,7 +40,9 @@ test("code finds labelled account numbers by itself", async () => {
   assert.deepEqual(strayAccounts(d).map((s) => s.value), ["012866150631"]); // this PDF's text layer has no hyphens
   assert.equal(checkQuote(d, 1, "012-866-150631").source?.verified, true);
   const t = await loadDoc("d3", "c.txt", new TextEncoder().encode("Pay A/C 6217 0000 3381 5520 94 or 帳號：012-222-333444. Tel +852 0100 2231, order 26451"));
-  assert.deepEqual(strayAccounts(t).map((s) => s.value), ["6217 0000 3381 5520 94", "012-222-333444"]);
+  assert.deepEqual(strayAccounts(t).map((s) => s.value).sort(), ["012-222-333444", "6217 0000 3381 5520 94"]);
+  const odd = await loadDoc("d4", "d.txt", new TextEncoder().encode("Account No.   012\u2010207\u2010287783. The operator confirms 013\u2013555\u2013666777. A/C \uff10\uff11\uff12-\uff14\uff14\uff14-\uff15\uff15\uff15\uff15\uff15\uff15. IBAN LT12 3456 7890 1234 5678. Tel +852 0100 2231, PO-26451, 2026-12-10"));
+  assert.deepEqual(strayAccounts(odd).map((s) => s.value.replace(/\D/g, "")).sort(), ["012207287783", "012444555555", "013555666777", "123456789012345678"].sort());
 });
 
 test("bad files are refused with a reason", async () => {

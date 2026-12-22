@@ -32,8 +32,6 @@ export type Event =
 export interface Result {
   decision: Decision;
   ledger: Ledger;
-  message_en: string;
-  message_zh: string;
   finished: boolean;
   problem?: string;
   turns: number;
@@ -59,7 +57,7 @@ export async function runCheck(job: Job): Promise<Result> {
   const ledger = new Ledger(), usage = noUsage(), model = job.model ?? MODEL;
   const byId = new Map(job.docs.map((d) => [d.id, d]));
   const roles = new Map<string, DocRole>();
-  let done: { en: string; zh: string } | null = null, problem: string | undefined, turns = 0;
+  let done = false, problem: string | undefined, turns = 0;
 
   const log = (entry: Entry, by: LogLine["by"]) => emit({ type: "log", line: ledger.add(entry, by) });
   const state = () => decide(ledger.entries, job.docs);
@@ -145,12 +143,7 @@ export async function runCheck(job: Job): Promise<Result> {
       case "finish": {
         const s = state();
         if (s.todo.length) throw new Refused(`Not finished. ${s.todo.join(" ")}`);
-        const open = s.findings.some((f) => f.severity !== "note");
-        const text = `${input.message_en} ${input.message_zh}`;
-        if (open && (!input.message_en.trim() || !input.message_zh.trim())) throw new Refused("Something is still open, so write the message in English and Chinese.");
-        const leak = ledger.entries.flatMap((e) => (e.kind === "fact" && e.field.endsWith("account") ? [accountKey(e.value)] : [])).find((a) => a.length >= 6 && accountKey(text).includes(a.slice(-6)));
-        if (leak) throw new Refused("The message writes out an account number. Ask the seller to read it to the buyer on the phone instead.");
-        done = { en: input.message_en.trim(), zh: input.message_zh.trim() };
+        done = true;
         return { ok: true, note: "Done" };
       }
       default: throw new Refused(`There is no tool called ${name}.`);
@@ -196,8 +189,7 @@ export async function runCheck(job: Job): Promise<Result> {
       const s = state();
       emit({ type: "decision", decision: s });
       if (!done) {
-        const open = s.findings.filter((f) => f.severity !== "note" && !f.settled).map((f) => `${f.id} ${JSON.stringify(f.params)}`);
-        messages.push({ role: "system", content: s.todo.length ? `Left to do: ${s.todo.join(" ")}` : `Nothing is left to look up. Raise any concern you have not raised yet, then call finish. ${open.length ? `Open points for the message: ${open.join("; ")}` : "There are no open points, so leave the messages empty."}` });
+        messages.push({ role: "system", content: s.todo.length ? `Left to do: ${s.todo.join(" ")}` : "Nothing is left to look up. Raise any concern you have not raised yet, then call finish." });
       }
     }
     if (!done && !problem) problem = `The check did not finish in ${limit} turns.`;
@@ -210,8 +202,7 @@ export async function runCheck(job: Job): Promise<Result> {
   const decision = state();
   if (!done && decision.verdict !== "hold") decision.verdict = "incomplete";
   emit({ type: "decision", decision });
-  const out = done as { en: string; zh: string } | null;
-  return { decision, ledger, message_en: out?.en ?? "", message_zh: out?.zh ?? "", finished: !!out, problem, turns, usage, ms: Date.now() - started };
+  return { decision, ledger, finished: done, problem, turns, usage, ms: Date.now() - started };
 }
 
 class Refused extends Error {}
@@ -222,6 +213,7 @@ function badValue(field: Field, value: string): string | null {
   if ((field === "supplier_country" || field === "payee_bank_country") && !countryCode(value)) return "use the country's English name.";
   if ((field === "total" || field === "amount_due_now" || field === "deposit_percent") && toNumber(value) === null) return "that isn't a number.";
   if (field === "payee_swift" && value.replace(/\s/g, "").length < 8 && !swiftCountry(value)) return "a SWIFT code has 8 or 11 characters.";
+  if (field === "payment_stage" && !["deposit", "balance", "full"].includes(value.toLowerCase())) return "use deposit, balance or full.";
   if (field === "supplier_email" && !value.includes("@")) return "that isn't an email address.";
   return null;
 }

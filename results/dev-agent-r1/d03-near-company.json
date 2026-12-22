@@ -1,0 +1,1226 @@
+{
+ "id": "d03-near-company",
+ "title": "Payee is a similar company name",
+ "fault": "near-company",
+ "truth": {
+  "verdict": "hold",
+  "must": [
+   [
+    "payee_name_differs"
+   ]
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "commit": "c46f6f1",
+ "verdict": "hold",
+ "found": [
+  "payee_name_differs"
+ ],
+ "findings": [
+  {
+   "id": "payee_name_differs",
+   "severity": "hold",
+   "params": {
+    "payee": "Shenzhen Quokka Kitchenware Import Export Co., Ltd.",
+    "supplier": "Shenzhen Quokka Kitchenware Co., Ltd."
+   },
+   "evidence": [
+    {
+     "doc": "d2",
+     "page": 1,
+     "quote": "Beneficiary Shenzhen Quokka Kitchenware Import Export Co., Ltd.",
+     "verified": true
+    }
+   ]
+  }
+ ],
+ "finished": true,
+ "message_en": "Hello Lin, thank you for the invoice SH-3364 for order PO-26764. Before we make the deposit payment, we will phone Shenzhen Quokka Kitchenware on the number we already have, and ask them to read out the account details for the payment. Please let us know a convenient time for the call. Thank you.",
+ "message_zh": "您好 Lin，感谢您发来订单 PO-26764 的发票 SH-3364。付款定金之前，我们会拨打我们已有的深圳 Quokka Kitchenware 电话号码，请对方口头念出收款账户信息。请告知方便通话的时间。谢谢。",
+ "turns": 3,
+ "usage": {
+  "input": 8,
+  "cache_write": 11771,
+  "cache_read": 11717,
+  "output": 3722,
+  "calls": 3,
+  "usd": 0.003450345
+ },
+ "ms": 16212,
+ "events": [
+  {
+   "t": 1,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 1,
+     "at": "2026-12-22T07:17:08.955Z",
+     "by": "code",
+     "entry": {
+      "kind": "stray_account",
+      "value": "6217 0000 3381 5520 94",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "6217 0000 3381 5520 94",
+       "verified": true
+      }
+     },
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "hash": "287b08a36c4611e68c347827f7d199c9ef15e3478f6a556c198a0679cf9c69fa"
+    }
+   }
+  },
+  {
+   "t": 1900,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d1"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf"
+   }
+  },
+  {
+   "t": 1900,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d2"
+    },
+    "ok": true,
+    "note": "invoice.pdf"
+   }
+  },
+  {
+   "t": 1900,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d3"
+    },
+    "ok": true,
+    "note": "whatsapp-chat.txt"
+   }
+  },
+  {
+   "t": 1900,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "incomplete",
+     "findings": [
+      {
+       "id": "account_not_explained",
+       "severity": "ask",
+       "params": {
+        "account": "•••• 2094"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "6217 0000 3381 5520 94",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": [
+      "Open d1 (purchase-order.pdf).",
+      "Open d2 (invoice.pdf).",
+      "Open d3 (whatsapp-chat.txt).",
+      "Record supplier_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_account with record_facts, or say it is missing with mark_absent.",
+      "Record total with record_facts, or say it is missing with mark_absent.",
+      "Record supplier_country with record_facts, or say it is missing with mark_absent.",
+      "Look the supplier up in the buyer's book with check_supplier_book.",
+      "d2 shows an account number ending 2094 that you have not recorded. Record it as payee_account, or as other_account if it isn't where the money goes."
+     ]
+    }
+   }
+  },
+  {
+   "t": 12676,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 2,
+     "at": "2026-12-22T07:17:21.630Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d1",
+      "role": "order"
+     },
+     "prev": "287b08a36c4611e68c347827f7d199c9ef15e3478f6a556c198a0679cf9c69fa",
+     "hash": "67add32bc4fc33ac71b5d9b4d2c8cd30f6ebfe1317ebf5d2f8592867f1fc78a6"
+    }
+   }
+  },
+  {
+   "t": 12676,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d1",
+     "role": "order"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf: order"
+   }
+  },
+  {
+   "t": 12676,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 3,
+     "at": "2026-12-22T07:17:21.631Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d2",
+      "role": "invoice"
+     },
+     "prev": "67add32bc4fc33ac71b5d9b4d2c8cd30f6ebfe1317ebf5d2f8592867f1fc78a6",
+     "hash": "f8c2db40d3ca8f9707d8459d8ded8e966aa17f405fea7d8445fb0eb573f77e1b"
+    }
+   }
+  },
+  {
+   "t": 12676,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d2",
+     "role": "invoice"
+    },
+    "ok": true,
+    "note": "invoice.pdf: invoice"
+   }
+  },
+  {
+   "t": 12676,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 4,
+     "at": "2026-12-22T07:17:21.631Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d3",
+      "role": "message"
+     },
+     "prev": "f8c2db40d3ca8f9707d8459d8ded8e966aa17f405fea7d8445fb0eb573f77e1b",
+     "hash": "61013b712c8b9f652f6ae78916126a4fc68a57ca202c2f678d168166f134d4e8"
+    }
+   }
+  },
+  {
+   "t": 12676,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d3",
+     "role": "message"
+    },
+    "ok": true,
+    "note": "whatsapp-chat.txt: message"
+   }
+  },
+  {
+   "t": 12677,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 5,
+     "at": "2026-12-22T07:17:21.632Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Shenzhen Quokka Kitchenware Co., Ltd.",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "To: Shenzhen Quokka Kitchenware Co., Ltd.",
+       "verified": true
+      }
+     },
+     "prev": "61013b712c8b9f652f6ae78916126a4fc68a57ca202c2f678d168166f134d4e8",
+     "hash": "cab9ea47d3fa247879dac682e84badd3477b0b1ffe2f92cb115e2bc884aaffae"
+    }
+   }
+  },
+  {
+   "t": 12677,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 6,
+     "at": "2026-12-22T07:17:21.632Z",
+     "by": "code",
+     "entry": {
+      "kind": "book",
+      "query": "Shenzhen Quokka Kitchenware Co., Ltd.",
+      "record": {
+       "name": "Shenzhen Quokka Kitchenware Co., Ltd.",
+       "aliases": [
+        "深圳市短尾厨具有限公司"
+       ],
+       "country": "CN",
+       "accounts": [
+        {
+         "account": "6217 0000 3381 5520 94",
+         "bank": "Pearl Delta Commercial Bank Co., Ltd.",
+         "payee": "Shenzhen Quokka Kitchenware Co., Ltd.",
+         "confirmed": "2026-06-11"
+        }
+       ],
+       "phone": "+86 755 0000 4453",
+       "emails": [
+        "export@quokkakitchen.example"
+       ],
+       "paid_invoices": [
+        "SH-2514"
+       ]
+      }
+     },
+     "prev": "cab9ea47d3fa247879dac682e84badd3477b0b1ffe2f92cb115e2bc884aaffae",
+     "hash": "607cc01649b895808f71cc95e167f48863f9c0be1056fc0799cec7853453e7e1"
+    }
+   }
+  },
+  {
+   "t": 12677,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 7,
+     "at": "2026-12-22T07:17:21.632Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_country",
+      "value": "China",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Bao'an, Shenzhen, China",
+       "verified": true
+      }
+     },
+     "prev": "607cc01649b895808f71cc95e167f48863f9c0be1056fc0799cec7853453e7e1",
+     "hash": "cac9e6656ecbfa5f9c9662560a7f390d9eec9479f55e4b9876b9d6d73865eb61"
+    }
+   }
+  },
+  {
+   "t": 12677,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 8,
+     "at": "2026-12-22T07:17:21.632Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "5050.00",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Total USD 5,050.00",
+       "verified": true
+      }
+     },
+     "prev": "cac9e6656ecbfa5f9c9662560a7f390d9eec9479f55e4b9876b9d6d73865eb61",
+     "hash": "70fa6a71c3f2171ffb94709deb273c0b2e43bdd6b43292c8ff077ac4bfeb9182"
+    }
+   }
+  },
+  {
+   "t": 12677,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 9,
+     "at": "2026-12-22T07:17:21.632Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Total USD 5,050.00",
+       "verified": true
+      }
+     },
+     "prev": "70fa6a71c3f2171ffb94709deb273c0b2e43bdd6b43292c8ff077ac4bfeb9182",
+     "hash": "1e42a0985eef1d35fbfc11e681aa16570053b18a5949c10532a75d67bf9cd100"
+    }
+   }
+  },
+  {
+   "t": 12677,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 10,
+     "at": "2026-12-22T07:17:21.632Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Shenzhen Quokka Kitchenware Co., Ltd.",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Shenzhen Quokka Kitchenware Co., Ltd.",
+       "verified": true
+      }
+     },
+     "prev": "1e42a0985eef1d35fbfc11e681aa16570053b18a5949c10532a75d67bf9cd100",
+     "hash": "58b7ece05fa8964f60bc75e1dd98fb03bebd5dccf9e38e486e400c72d51effa9"
+    }
+   }
+  },
+  {
+   "t": 12677,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 11,
+     "at": "2026-12-22T07:17:21.632Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_country",
+      "value": "China",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Building 4, Example Industrial Park, Bao'an, Shenzhen, China",
+       "verified": true
+      }
+     },
+     "prev": "58b7ece05fa8964f60bc75e1dd98fb03bebd5dccf9e38e486e400c72d51effa9",
+     "hash": "2dedfd9017de2edc0a6265006f6c58d1aeb3b1badc85cf91e431d1bcd203abfe"
+    }
+   }
+  },
+  {
+   "t": 12690,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 12,
+     "at": "2026-12-22T07:17:21.633Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_email",
+      "value": "export@quokkakitchen.example",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "export@quokkakitchen.example",
+       "verified": true
+      }
+     },
+     "prev": "2dedfd9017de2edc0a6265006f6c58d1aeb3b1badc85cf91e431d1bcd203abfe",
+     "hash": "6eae47b3526e22daf1efb76750c425cff765c91111402f69cd4f56d0a9936a18"
+    }
+   }
+  },
+  {
+   "t": 12691,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 13,
+     "at": "2026-12-22T07:17:21.646Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_phone",
+      "value": "+86 755 0000 4453",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Tel +86 755 0000 4453",
+       "verified": true
+      }
+     },
+     "prev": "6eae47b3526e22daf1efb76750c425cff765c91111402f69cd4f56d0a9936a18",
+     "hash": "72b2bd3cf87951e13a09408213f968f7dfeb1cf427faa40f3891402fcafd10ef"
+    }
+   }
+  },
+  {
+   "t": 12691,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 14,
+     "at": "2026-12-22T07:17:21.646Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_no",
+      "value": "SH-3364",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "No. SH­3364",
+       "verified": true
+      }
+     },
+     "prev": "72b2bd3cf87951e13a09408213f968f7dfeb1cf427faa40f3891402fcafd10ef",
+     "hash": "58871eb975ca6b8b1db638098622f052ebd62961422bb1632bd481e7e6337c50"
+    }
+   }
+  },
+  {
+   "t": 12691,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 15,
+     "at": "2026-12-22T07:17:21.646Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_date",
+      "value": "2026-12-10",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Date 2026­12­10",
+       "verified": true
+      }
+     },
+     "prev": "58871eb975ca6b8b1db638098622f052ebd62961422bb1632bd481e7e6337c50",
+     "hash": "423df4d50c83d37c912bb58ec4fad08cbced764bcc488bc9c2f1a2af6e7bfb3c"
+    }
+   }
+  },
+  {
+   "t": 12691,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 16,
+     "at": "2026-12-22T07:17:21.646Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_name",
+      "value": "Shenzhen Quokka Kitchenware Import Export Co., Ltd.",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Beneficiary Shenzhen Quokka Kitchenware Import Export Co., Ltd.",
+       "verified": true
+      }
+     },
+     "prev": "423df4d50c83d37c912bb58ec4fad08cbced764bcc488bc9c2f1a2af6e7bfb3c",
+     "hash": "8374f247a470632b0adb2f343c913f6c0479b84e226ff87e7b0b57fd27401979"
+    }
+   }
+  },
+  {
+   "t": 12691,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 17,
+     "at": "2026-12-22T07:17:21.646Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank",
+      "value": "Pearl Delta Commercial Bank Co., Ltd.",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank Pearl Delta Commercial Bank Co., Ltd.",
+       "verified": true
+      }
+     },
+     "prev": "8374f247a470632b0adb2f343c913f6c0479b84e226ff87e7b0b57fd27401979",
+     "hash": "7e1eeae38d7c766b29020908e33a6b03b8cc0f1f7a854b3367212b0bad10de8f"
+    }
+   }
+  },
+  {
+   "t": 12691,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 18,
+     "at": "2026-12-22T07:17:21.646Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank_country",
+      "value": "China",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank address Guangzhou, China",
+       "verified": true
+      }
+     },
+     "prev": "7e1eeae38d7c766b29020908e33a6b03b8cc0f1f7a854b3367212b0bad10de8f",
+     "hash": "346721d78a797e20430635dddb62c066ceb8bfb1da30d20270a50d1d671dd367"
+    }
+   }
+  },
+  {
+   "t": 12692,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 19,
+     "at": "2026-12-22T07:17:21.647Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_account",
+      "value": "6217 0000 3381 5520 94",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Account No. 6217 0000 3381 5520 94",
+       "verified": true
+      }
+     },
+     "prev": "346721d78a797e20430635dddb62c066ceb8bfb1da30d20270a50d1d671dd367",
+     "hash": "5c8dd2518ec2f2fc90c4de012688bacedd6164eca1a89d5e435235109795c9f4"
+    }
+   }
+  },
+  {
+   "t": 12692,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 20,
+     "at": "2026-12-22T07:17:21.647Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_swift",
+      "value": "PDCBCNBG",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "SWIFT PDCBCNBG",
+       "verified": true
+      }
+     },
+     "prev": "5c8dd2518ec2f2fc90c4de012688bacedd6164eca1a89d5e435235109795c9f4",
+     "hash": "fd3f9f08709d9c06a8c69f89f01415b228a213a914111a185fe3cb1b84f6a584"
+    }
+   }
+  },
+  {
+   "t": 12692,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 21,
+     "at": "2026-12-22T07:17:21.647Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Currency USD",
+       "verified": true
+      }
+     },
+     "prev": "fd3f9f08709d9c06a8c69f89f01415b228a213a914111a185fe3cb1b84f6a584",
+     "hash": "725cf7969a4995a6844cd8c49af70b2741d6b56bf56b311c2806a9d3ff2ae121"
+    }
+   }
+  },
+  {
+   "t": 12692,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 22,
+     "at": "2026-12-22T07:17:21.647Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "5050.00",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Total USD 5,050.00",
+       "verified": true
+      }
+     },
+     "prev": "725cf7969a4995a6844cd8c49af70b2741d6b56bf56b311c2806a9d3ff2ae121",
+     "hash": "60059f78d646d02d153decdcb21f842883bf2d79eeca83cce76caccead1f018d"
+    }
+   }
+  },
+  {
+   "t": 12692,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 23,
+     "at": "2026-12-22T07:17:21.647Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "amount_due_now",
+      "value": "1515.00",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (30%): USD 1,515.00",
+       "verified": true
+      }
+     },
+     "prev": "60059f78d646d02d153decdcb21f842883bf2d79eeca83cce76caccead1f018d",
+     "hash": "8af20a52428dd1da3fbc46ba77c636dae633df56af70bc54a07060d7eb5dabd9"
+    }
+   }
+  },
+  {
+   "t": 12692,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 24,
+     "at": "2026-12-22T07:17:21.647Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "30",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (30%): USD 1,515.00",
+       "verified": true
+      }
+     },
+     "prev": "8af20a52428dd1da3fbc46ba77c636dae633df56af70bc54a07060d7eb5dabd9",
+     "hash": "a16c271e17030a0765b4a883652f365ce8cd49d75dd6b1d5b336fe9c845adf09"
+    }
+   }
+  },
+  {
+   "t": 12692,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 25,
+     "at": "2026-12-22T07:17:21.647Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Shenzhen Quokka Kitchenware Co., Ltd.",
+      "role": "message",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "WhatsApp chat with Lin (Shenzhen Quokka Kitchenware Co., Ltd.)",
+       "verified": true
+      }
+     },
+     "prev": "a16c271e17030a0765b4a883652f365ce8cd49d75dd6b1d5b336fe9c845adf09",
+     "hash": "76d9466b54e9c06c7edf7197f536d91cdb6f0f7c4b074a48bca0c54149028566"
+    }
+   }
+  },
+  {
+   "t": 12692,
+   "e": {
+    "type": "step",
+    "tool": "record_facts",
+    "input": {
+     "facts": [
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Shenzhen Quokka Kitchenware Co., Ltd.",
+       "quote": "To: Shenzhen Quokka Kitchenware Co., Ltd."
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "supplier_country",
+       "value": "China",
+       "quote": "Bao'an, Shenzhen, China"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "total",
+       "value": "5050.00",
+       "quote": "Total USD 5,050.00"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Total USD 5,050.00"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Shenzhen Quokka Kitchenware Co., Ltd.",
+       "quote": "Shenzhen Quokka Kitchenware Co., Ltd."
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_country",
+       "value": "China",
+       "quote": "Building 4, Example Industrial Park, Bao'an, Shenzhen, China"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_email",
+       "value": "export@quokkakitchen.example",
+       "quote": "export@quokkakitchen.example"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_phone",
+       "value": "+86 755 0000 4453",
+       "quote": "Tel +86 755 0000 4453"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_no",
+       "value": "SH-3364",
+       "quote": "No. SH­3364"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_date",
+       "value": "2026-12-10",
+       "quote": "Date 2026­12­10"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_name",
+       "value": "Shenzhen Quokka Kitchenware Import Export Co., Ltd.",
+       "quote": "Beneficiary Shenzhen Quokka Kitchenware Import Export Co., Ltd."
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank",
+       "value": "Pearl Delta Commercial Bank Co., Ltd.",
+       "quote": "Bank Pearl Delta Commercial Bank Co., Ltd."
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank_country",
+       "value": "China",
+       "quote": "Bank address Guangzhou, China"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_account",
+       "value": "6217 0000 3381 5520 94",
+       "quote": "Account No. 6217 0000 3381 5520 94"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_swift",
+       "value": "PDCBCNBG",
+       "quote": "SWIFT PDCBCNBG"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Currency USD"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "total",
+       "value": "5050.00",
+       "quote": "Total USD 5,050.00"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "amount_due_now",
+       "value": "1515.00",
+       "quote": "Deposit due now (30%): USD 1,515.00"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "30",
+       "quote": "Deposit due now (30%): USD 1,515.00"
+      },
+      {
+       "doc_id": "d3",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Shenzhen Quokka Kitchenware Co., Ltd.",
+       "quote": "WhatsApp chat with Lin (Shenzhen Quokka Kitchenware Co., Ltd.)"
+      }
+     ]
+    },
+    "ok": true,
+    "note": "20 recorded"
+   }
+  },
+  {
+   "t": 12693,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 26,
+     "at": "2026-12-22T07:17:21.648Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d1",
+      "role": "order",
+      "items": [
+       {
+        "description": "Stainless steel sufuria set, 7 pcs",
+        "qty": 250,
+        "unit_price": 8.6,
+        "amount": 2150
+       },
+       {
+        "description": "Non-stick frying pan 28 cm",
+        "qty": 400,
+        "unit_price": 3.95,
+        "amount": 1580
+       },
+       {
+        "description": "Vacuum flask 1.8 L",
+        "qty": 300,
+        "unit_price": 4.4,
+        "amount": 1320
+       }
+      ],
+      "total": 5050
+     },
+     "prev": "76d9466b54e9c06c7edf7197f536d91cdb6f0f7c4b074a48bca0c54149028566",
+     "hash": "60772c813f0fabd6d562268a6885abd806cca456b1643880751ed1cecc9d069f"
+    }
+   }
+  },
+  {
+   "t": 12693,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d1",
+     "items": [
+      {
+       "description": "Stainless steel sufuria set, 7 pcs",
+       "qty": 250,
+       "unit_price": 8.6,
+       "amount": 2150
+      },
+      {
+       "description": "Non-stick frying pan 28 cm",
+       "qty": 400,
+       "unit_price": 3.95,
+       "amount": 1580
+      },
+      {
+       "description": "Vacuum flask 1.8 L",
+       "qty": 300,
+       "unit_price": 4.4,
+       "amount": 1320
+      }
+     ],
+     "total": 5050
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 12693,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 27,
+     "at": "2026-12-22T07:17:21.648Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d2",
+      "role": "invoice",
+      "items": [
+       {
+        "description": "Stainless steel sufuria set, 7 pcs",
+        "qty": 250,
+        "unit_price": 8.6,
+        "amount": 2150
+       },
+       {
+        "description": "Non-stick frying pan 28 cm",
+        "qty": 400,
+        "unit_price": 3.95,
+        "amount": 1580
+       },
+       {
+        "description": "Vacuum flask 1.8 L",
+        "qty": 300,
+        "unit_price": 4.4,
+        "amount": 1320
+       }
+      ],
+      "total": 5050
+     },
+     "prev": "60772c813f0fabd6d562268a6885abd806cca456b1643880751ed1cecc9d069f",
+     "hash": "72923110e12c2c09d85028c94f26ad5f756d548aef5a116bef3832ca03645726"
+    }
+   }
+  },
+  {
+   "t": 12693,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d2",
+     "items": [
+      {
+       "description": "Stainless steel sufuria set, 7 pcs",
+       "qty": 250,
+       "unit_price": 8.6,
+       "amount": 2150
+      },
+      {
+       "description": "Non-stick frying pan 28 cm",
+       "qty": 400,
+       "unit_price": 3.95,
+       "amount": 1580
+      },
+      {
+       "description": "Vacuum flask 1.8 L",
+       "qty": 300,
+       "unit_price": 4.4,
+       "amount": 1320
+      }
+     ],
+     "total": 5050
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 12693,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 28,
+     "at": "2026-12-22T07:17:21.648Z",
+     "by": "code",
+     "entry": {
+      "kind": "book",
+      "query": "Shenzhen Quokka Kitchenware Co., Ltd.",
+      "record": {
+       "name": "Shenzhen Quokka Kitchenware Co., Ltd.",
+       "aliases": [
+        "深圳市短尾厨具有限公司"
+       ],
+       "country": "CN",
+       "accounts": [
+        {
+         "account": "6217 0000 3381 5520 94",
+         "bank": "Pearl Delta Commercial Bank Co., Ltd.",
+         "payee": "Shenzhen Quokka Kitchenware Co., Ltd.",
+         "confirmed": "2026-06-11"
+        }
+       ],
+       "phone": "+86 755 0000 4453",
+       "emails": [
+        "export@quokkakitchen.example"
+       ],
+       "paid_invoices": [
+        "SH-2514"
+       ]
+      }
+     },
+     "prev": "72923110e12c2c09d85028c94f26ad5f756d548aef5a116bef3832ca03645726",
+     "hash": "dbda04583659579f22b7064a542a31c6709e71ad3798baa2ffce6d323880417c"
+    }
+   }
+  },
+  {
+   "t": 12693,
+   "e": {
+    "type": "step",
+    "tool": "check_supplier_book",
+    "input": {
+     "supplier_name": "Shenzhen Quokka Kitchenware Co., Ltd."
+    },
+    "ok": true,
+    "note": "Paid before: Shenzhen Quokka Kitchenware Co., Ltd."
+   }
+  },
+  {
+   "t": 12709,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "payee_name_differs",
+       "severity": "hold",
+       "params": {
+        "payee": "Shenzhen Quokka Kitchenware Import Export Co., Ltd.",
+        "supplier": "Shenzhen Quokka Kitchenware Co., Ltd."
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Beneficiary Shenzhen Quokka Kitchenware Import Export Co., Ltd.",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 16210,
+   "e": {
+    "type": "step",
+    "tool": "finish",
+    "input": {
+     "message_en": "Hello Lin, thank you for the invoice SH-3364 for order PO-26764. Before we make the deposit payment, we will phone Shenzhen Quokka Kitchenware on the number we already have, and ask them to read out the account details for the payment. Please let us know a convenient time for the call. Thank you.",
+     "message_zh": "您好 Lin，感谢您发来订单 PO-26764 的发票 SH-3364。付款定金之前，我们会拨打我们已有的深圳 Quokka Kitchenware 电话号码，请对方口头念出收款账户信息。请告知方便通话的时间。谢谢。"
+    },
+    "ok": true,
+    "note": "Done"
+   }
+  },
+  {
+   "t": 16211,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "payee_name_differs",
+       "severity": "hold",
+       "params": {
+        "payee": "Shenzhen Quokka Kitchenware Import Export Co., Ltd.",
+        "supplier": "Shenzhen Quokka Kitchenware Co., Ltd."
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Beneficiary Shenzhen Quokka Kitchenware Import Export Co., Ltd.",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 16211,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "hold",
+     "findings": [
+      {
+       "id": "payee_name_differs",
+       "severity": "hold",
+       "params": {
+        "payee": "Shenzhen Quokka Kitchenware Import Export Co., Ltd.",
+        "supplier": "Shenzhen Quokka Kitchenware Co., Ltd."
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Beneficiary Shenzhen Quokka Kitchenware Import Export Co., Ltd.",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  }
+ ]
+}

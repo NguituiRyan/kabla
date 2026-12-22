@@ -1,0 +1,1397 @@
+{
+ "id": "d04-sum",
+ "title": "Sums don't add up",
+ "fault": "sum",
+ "truth": {
+  "verdict": "ask",
+  "must": [
+   [
+    "line_sum_wrong"
+   ]
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "commit": "c46f6f1+",
+ "verdict": "ask",
+ "found": [
+  "line_sum_wrong"
+ ],
+ "findings": [
+  {
+   "id": "line_sum_wrong",
+   "severity": "ask",
+   "params": {
+    "item": "LED flood light 100 W, IP66",
+    "stated": "1,950.00",
+    "real": "1,770.00"
+   },
+   "evidence": [
+    {
+     "doc": "d2",
+     "page": 1,
+     "quote": "LED flood light 100 W, IP66",
+     "verified": true
+    }
+   ]
+  }
+ ],
+ "finished": true,
+ "turns": 4,
+ "usage": {
+  "input": 10,
+  "cache_write": 12823,
+  "cache_read": 23618,
+  "output": 4097,
+  "calls": 4,
+  "usd": 0.0038885549999999997
+ },
+ "ms": 29854,
+ "events": [
+  {
+   "t": 0,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 1,
+     "at": "2026-12-22T07:22:56.947Z",
+     "by": "code",
+     "entry": {
+      "kind": "stray_account",
+      "value": "012447118836",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "012447118836",
+       "verified": true
+      }
+     },
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "hash": "cf1af272c71eb57c42a6c8976241b7d84d18115e0f55d5043faae89bae441875"
+    }
+   }
+  },
+  {
+   "t": 13029,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d1"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf"
+   }
+  },
+  {
+   "t": 13029,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d2"
+    },
+    "ok": true,
+    "note": "invoice.pdf"
+   }
+  },
+  {
+   "t": 13029,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d3"
+    },
+    "ok": true,
+    "note": "emails.txt"
+   }
+  },
+  {
+   "t": 13038,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "incomplete",
+     "findings": [
+      {
+       "id": "account_not_explained",
+       "severity": "ask",
+       "params": {
+        "account": "•••• 8836"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "012447118836",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": [
+      "Open d1 (purchase-order.pdf).",
+      "Open d2 (invoice.pdf).",
+      "Open d3 (emails.txt).",
+      "Record supplier_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_account with record_facts, or say it is missing with mark_absent.",
+      "Record total with record_facts, or say it is missing with mark_absent.",
+      "Record supplier_country with record_facts, or say it is missing with mark_absent.",
+      "Look the supplier up in the buyer's book with check_supplier_book.",
+      "d2 shows an account number ending 8836 that you have not recorded. Record it as payee_account, or as other_account if it isn't where the money goes."
+     ]
+    }
+   }
+  },
+  {
+   "t": 24718,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 2,
+     "at": "2026-12-22T07:23:21.665Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d1",
+      "role": "order"
+     },
+     "prev": "cf1af272c71eb57c42a6c8976241b7d84d18115e0f55d5043faae89bae441875",
+     "hash": "1618d54a0050a0e9bedb9febc8ba83cfe1af84d45e45dfb73cab04832b69496e"
+    }
+   }
+  },
+  {
+   "t": 24718,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d1",
+     "role": "order"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf: order"
+   }
+  },
+  {
+   "t": 24718,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 3,
+     "at": "2026-12-22T07:23:21.665Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d2",
+      "role": "invoice"
+     },
+     "prev": "1618d54a0050a0e9bedb9febc8ba83cfe1af84d45e45dfb73cab04832b69496e",
+     "hash": "e07bafe0ebd87f1c7fdfa5666865475c84e33e25b1269aee4fa14d6484f03dd0"
+    }
+   }
+  },
+  {
+   "t": 24718,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d2",
+     "role": "invoice"
+    },
+    "ok": true,
+    "note": "invoice.pdf: invoice"
+   }
+  },
+  {
+   "t": 24718,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 4,
+     "at": "2026-12-22T07:23:21.665Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d3",
+      "role": "message"
+     },
+     "prev": "e07bafe0ebd87f1c7fdfa5666865475c84e33e25b1269aee4fa14d6484f03dd0",
+     "hash": "a644f2ee9dea4050a498dfbc7d332db3563b2e149fb834c24227c8f0a4eae184"
+    }
+   }
+  },
+  {
+   "t": 24718,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d3",
+     "role": "message"
+    },
+    "ok": true,
+    "note": "emails.txt: message"
+   }
+  },
+  {
+   "t": 24719,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 5,
+     "at": "2026-12-22T07:23:21.666Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Lantau Bright Lighting Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Lantau Bright Lighting Limited",
+       "verified": true
+      }
+     },
+     "prev": "a644f2ee9dea4050a498dfbc7d332db3563b2e149fb834c24227c8f0a4eae184",
+     "hash": "cfeb585563f3254be9601414336f41521e144f33743c7865a4f571e41d7036d6"
+    }
+   }
+  },
+  {
+   "t": 24719,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 6,
+     "at": "2026-12-22T07:23:21.666Z",
+     "by": "code",
+     "entry": {
+      "kind": "book",
+      "query": "Lantau Bright Lighting Limited",
+      "record": {
+       "name": "Lantau Bright Lighting Limited",
+       "aliases": [
+        "嶼光照明有限公司"
+       ],
+       "country": "HK",
+       "accounts": [
+        {
+         "account": "012-447-118836",
+         "bank": "Harbour Crest Bank (Hong Kong) Limited",
+         "payee": "Lantau Bright Lighting Limited",
+         "confirmed": "2026-06-11"
+        }
+       ],
+       "phone": "+852 0100 2231",
+       "emails": [
+        "sales@lantaubright.example"
+       ],
+       "paid_invoices": [
+        "LA-2514"
+       ]
+      }
+     },
+     "prev": "cfeb585563f3254be9601414336f41521e144f33743c7865a4f571e41d7036d6",
+     "hash": "7bba7461338777cea51f5ef513b16ff6a03874bbc61fba66ed57d23e30b9dbdc"
+    }
+   }
+  },
+  {
+   "t": 24719,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 7,
+     "at": "2026-12-22T07:23:21.666Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name_zh",
+      "value": "嶼光照明有限公司",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "嶼光照明有限公司",
+       "verified": true
+      }
+     },
+     "prev": "7bba7461338777cea51f5ef513b16ff6a03874bbc61fba66ed57d23e30b9dbdc",
+     "hash": "27165ccd8dcb9c1726a5f70a009e9b17020fdd435a4aeacb5546c58ba3052e3a"
+    }
+   }
+  },
+  {
+   "t": 24719,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 8,
+     "at": "2026-12-22T07:23:21.666Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_reg_no",
+      "value": "99000011",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Business Registration No. 99000011",
+       "verified": true
+      }
+     },
+     "prev": "27165ccd8dcb9c1726a5f70a009e9b17020fdd435a4aeacb5546c58ba3052e3a",
+     "hash": "52c4e218800724aedf393b4a072dc676ccb40b61d7e139d8e243b3f22ed6ccbb"
+    }
+   }
+  },
+  {
+   "t": 24719,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 9,
+     "at": "2026-12-22T07:23:21.666Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_country",
+      "value": "Hong Kong",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Unit 7, 9/F, Example Industrial Centre, Kwun Tong, Hong Kong",
+       "verified": true
+      }
+     },
+     "prev": "52c4e218800724aedf393b4a072dc676ccb40b61d7e139d8e243b3f22ed6ccbb",
+     "hash": "a16a971087f20a767ca5db6c6571182b4f4f5d3edecc97e47b53d9ac2294cb36"
+    }
+   }
+  },
+  {
+   "t": 24719,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 10,
+     "at": "2026-12-22T07:23:21.666Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_email",
+      "value": "sales@lantaubright.example",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "sales@lantaubright.example",
+       "verified": true
+      }
+     },
+     "prev": "a16a971087f20a767ca5db6c6571182b4f4f5d3edecc97e47b53d9ac2294cb36",
+     "hash": "7fe816c51cd7b9fd1ddcf6a37eafa58b166226c02a3b5933180767592a6b45b9"
+    }
+   }
+  },
+  {
+   "t": 24731,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 11,
+     "at": "2026-12-22T07:23:21.678Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_phone",
+      "value": "+852 0100 2231",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Tel +852 0100 2231",
+       "verified": true
+      }
+     },
+     "prev": "7fe816c51cd7b9fd1ddcf6a37eafa58b166226c02a3b5933180767592a6b45b9",
+     "hash": "65844c1ff9137c20ddc9227b1a3a6decec48056178db7f72fb9aaa27cd8b5fbf"
+    }
+   }
+  },
+  {
+   "t": 24731,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 12,
+     "at": "2026-12-22T07:23:21.678Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_name",
+      "value": "Lantau Bright Lighting Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Beneficiary Lantau Bright Lighting Limited",
+       "verified": true
+      }
+     },
+     "prev": "65844c1ff9137c20ddc9227b1a3a6decec48056178db7f72fb9aaa27cd8b5fbf",
+     "hash": "2984a07a40dda7afd4a8153df30632fbe6ca7860dd46a5063b4577f671440dc4"
+    }
+   }
+  },
+  {
+   "t": 24731,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 13,
+     "at": "2026-12-22T07:23:21.678Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_account",
+      "value": "012-447-118836",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Account No. 012-447-118836",
+       "verified": true
+      }
+     },
+     "prev": "2984a07a40dda7afd4a8153df30632fbe6ca7860dd46a5063b4577f671440dc4",
+     "hash": "d0d18136253fb04f316a7d1e1244ae563a90fc773a3ab90fbfb9274ae0f0b356"
+    }
+   }
+  },
+  {
+   "t": 24731,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 14,
+     "at": "2026-12-22T07:23:21.678Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank",
+      "value": "Harbour Crest Bank (Hong Kong) Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank Harbour Crest Bank (Hong Kong) Limited",
+       "verified": true
+      }
+     },
+     "prev": "d0d18136253fb04f316a7d1e1244ae563a90fc773a3ab90fbfb9274ae0f0b356",
+     "hash": "03b2178b655cda994eff9f67f788c7565666fd65e25dfc7fdfff40b0b9d2ef37"
+    }
+   }
+  },
+  {
+   "t": 24732,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 15,
+     "at": "2026-12-22T07:23:21.679Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_swift",
+      "value": "HCBKHKHH",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "SWIFT HCBKHKHH",
+       "verified": true
+      }
+     },
+     "prev": "03b2178b655cda994eff9f67f788c7565666fd65e25dfc7fdfff40b0b9d2ef37",
+     "hash": "c1121c3532ccd70b4b55d4eb2a2ab6bbe4d91e127134d073f9c08addd68d8ddd"
+    }
+   }
+  },
+  {
+   "t": 24732,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 16,
+     "at": "2026-12-22T07:23:21.679Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank_country",
+      "value": "Hong Kong",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank address 18 Example Road Central, Hong Kong",
+       "verified": true
+      }
+     },
+     "prev": "c1121c3532ccd70b4b55d4eb2a2ab6bbe4d91e127134d073f9c08addd68d8ddd",
+     "hash": "e40e5613d29181326c50af0dd274e356861eb23c98d36fec87d674fe4c3663bd"
+    }
+   }
+  },
+  {
+   "t": 24732,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 17,
+     "at": "2026-12-22T07:23:21.679Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_no",
+      "value": "LA-2816",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "No. LA-2816",
+       "verified": true
+      }
+     },
+     "prev": "e40e5613d29181326c50af0dd274e356861eb23c98d36fec87d674fe4c3663bd",
+     "hash": "070b888dca8bfddbac2eed1db3f757e73edc308ff7c65ba4078ff80373c968b8"
+    }
+   }
+  },
+  {
+   "t": 24732,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 18,
+     "at": "2026-12-22T07:23:21.679Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_date",
+      "value": "2026-12-12",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Date 2026-12-12",
+       "verified": true
+      }
+     },
+     "prev": "070b888dca8bfddbac2eed1db3f757e73edc308ff7c65ba4078ff80373c968b8",
+     "hash": "8ee9ec98f5470aa0ff330e917ddb51230a68170ae7ab3ecc42e408d16b09b7c1"
+    }
+   }
+  },
+  {
+   "t": 24732,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 19,
+     "at": "2026-12-22T07:23:21.679Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Currency USD",
+       "verified": true
+      }
+     },
+     "prev": "8ee9ec98f5470aa0ff330e917ddb51230a68170ae7ab3ecc42e408d16b09b7c1",
+     "hash": "8e7e9f39bd18c3e98d9e8738b42e8b6ab1eff10dd3f31f348718fe26e9b6674b"
+    }
+   }
+  },
+  {
+   "t": 24732,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 20,
+     "at": "2026-12-22T07:23:21.679Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "6,106.00",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Total USD 6,106.00",
+       "verified": true
+      }
+     },
+     "prev": "8e7e9f39bd18c3e98d9e8738b42e8b6ab1eff10dd3f31f348718fe26e9b6674b",
+     "hash": "c0bedb1a1d42683d7c06481e068174da5bc9ac0cfc9441aaf3c0e36de8fd9dc4"
+    }
+   }
+  },
+  {
+   "t": 24732,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 21,
+     "at": "2026-12-22T07:23:21.679Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "amount_due_now",
+      "value": "1,831.80",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (30%): USD 1,831.80",
+       "verified": true
+      }
+     },
+     "prev": "c0bedb1a1d42683d7c06481e068174da5bc9ac0cfc9441aaf3c0e36de8fd9dc4",
+     "hash": "54412d57c4bdececab07567f8c677af6da8983664307c5de4a69e99d22e8b3af"
+    }
+   }
+  },
+  {
+   "t": 24732,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 22,
+     "at": "2026-12-22T07:23:21.679Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payment_stage",
+      "value": "deposit",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (30%)",
+       "verified": true
+      }
+     },
+     "prev": "54412d57c4bdececab07567f8c677af6da8983664307c5de4a69e99d22e8b3af",
+     "hash": "b547a1c706f26abb093490c60f07fc7603f90e1d30268506ebff342d5c735608"
+    }
+   }
+  },
+  {
+   "t": 24732,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 23,
+     "at": "2026-12-22T07:23:21.679Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "30",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (30%)",
+       "verified": true
+      }
+     },
+     "prev": "b547a1c706f26abb093490c60f07fc7603f90e1d30268506ebff342d5c735608",
+     "hash": "c9bc5d089e3e9218d5b738f2ac9b9834f0b1d5936a06f69366b605981007dc32"
+    }
+   }
+  },
+  {
+   "t": 24732,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 24,
+     "at": "2026-12-22T07:23:21.679Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "5,926.00",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Total USD 5,926.00",
+       "verified": true
+      }
+     },
+     "prev": "c9bc5d089e3e9218d5b738f2ac9b9834f0b1d5936a06f69366b605981007dc32",
+     "hash": "4bcb326f4040f26c45422fa7e6d4ac584dec74c9a9c429ce9448a16c63ac04a9"
+    }
+   }
+  },
+  {
+   "t": 24732,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 25,
+     "at": "2026-12-22T07:23:21.679Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "30",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "30% deposit before production",
+       "verified": true
+      }
+     },
+     "prev": "4bcb326f4040f26c45422fa7e6d4ac584dec74c9a9c429ce9448a16c63ac04a9",
+     "hash": "7f9ad2a2a5cfb16a35eba3e995b1173b797325c2c2d5fa41a800ada51e4ab34f"
+    }
+   }
+  },
+  {
+   "t": 24732,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 26,
+     "at": "2026-12-22T07:23:21.679Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "30",
+      "role": "message",
+      "source": {
+       "doc": "d3",
+       "page": 1,
+       "quote": "Yes, 30% deposit, balance before shipment.",
+       "verified": true
+      }
+     },
+     "prev": "7f9ad2a2a5cfb16a35eba3e995b1173b797325c2c2d5fa41a800ada51e4ab34f",
+     "hash": "4b22b8d26417742eb44c4ea61282050c3d73ae39ac8d035495ef5c3e20883875"
+    }
+   }
+  },
+  {
+   "t": 24732,
+   "e": {
+    "type": "step",
+    "tool": "record_facts",
+    "input": {
+     "facts": [
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Lantau Bright Lighting Limited",
+       "quote": "Lantau Bright Lighting Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_name_zh",
+       "value": "嶼光照明有限公司",
+       "quote": "嶼光照明有限公司"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_reg_no",
+       "value": "99000011",
+       "quote": "Business Registration No. 99000011"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_country",
+       "value": "Hong Kong",
+       "quote": "Unit 7, 9/F, Example Industrial Centre, Kwun Tong, Hong Kong"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_email",
+       "value": "sales@lantaubright.example",
+       "quote": "sales@lantaubright.example"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_phone",
+       "value": "+852 0100 2231",
+       "quote": "Tel +852 0100 2231"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_name",
+       "value": "Lantau Bright Lighting Limited",
+       "quote": "Beneficiary Lantau Bright Lighting Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_account",
+       "value": "012-447-118836",
+       "quote": "Account No. 012-447-118836"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank",
+       "value": "Harbour Crest Bank (Hong Kong) Limited",
+       "quote": "Bank Harbour Crest Bank (Hong Kong) Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_swift",
+       "value": "HCBKHKHH",
+       "quote": "SWIFT HCBKHKHH"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank_country",
+       "value": "Hong Kong",
+       "quote": "Bank address 18 Example Road Central, Hong Kong"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_no",
+       "value": "LA-2816",
+       "quote": "No. LA-2816"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_date",
+       "value": "2026-12-12",
+       "quote": "Date 2026-12-12"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Currency USD"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "total",
+       "value": "6,106.00",
+       "quote": "Total USD 6,106.00"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "amount_due_now",
+       "value": "1,831.80",
+       "quote": "Deposit due now (30%): USD 1,831.80"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payment_stage",
+       "value": "deposit",
+       "quote": "Deposit due now (30%)"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "30",
+       "quote": "Deposit due now (30%)"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "total",
+       "value": "5,926.00",
+       "quote": "Total USD 5,926.00"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "30",
+       "quote": "30% deposit before production"
+      },
+      {
+       "doc_id": "d3",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "30",
+       "quote": "Yes, 30% deposit, balance before shipment."
+      }
+     ]
+    },
+    "ok": true,
+    "note": "21 recorded"
+   }
+  },
+  {
+   "t": 24733,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 27,
+     "at": "2026-12-22T07:23:21.679Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d1",
+      "role": "order",
+      "items": [
+       {
+        "description": "LED panel light 600x600, 40 W",
+        "qty": 300,
+        "unit_price": 11.4,
+        "amount": 3420
+       },
+       {
+        "description": "LED flood light 100 W, IP66",
+        "qty": 120,
+        "unit_price": 14.75,
+        "amount": 1770
+       },
+       {
+        "description": "Emergency exit sign, 3 h battery",
+        "qty": 80,
+        "unit_price": 9.2,
+        "amount": 736
+       }
+      ],
+      "total": 5926
+     },
+     "prev": "4b22b8d26417742eb44c4ea61282050c3d73ae39ac8d035495ef5c3e20883875",
+     "hash": "81a526b496422b49e97b46df19139fa22b5eef585e6a5d377e67316bd6495831"
+    }
+   }
+  },
+  {
+   "t": 24733,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d1",
+     "items": [
+      {
+       "description": "LED panel light 600x600, 40 W",
+       "qty": 300,
+       "unit_price": 11.4,
+       "amount": 3420
+      },
+      {
+       "description": "LED flood light 100 W, IP66",
+       "qty": 120,
+       "unit_price": 14.75,
+       "amount": 1770
+      },
+      {
+       "description": "Emergency exit sign, 3 h battery",
+       "qty": 80,
+       "unit_price": 9.2,
+       "amount": 736
+      }
+     ],
+     "total": 5926
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 24733,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 28,
+     "at": "2026-12-22T07:23:21.680Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d2",
+      "role": "invoice",
+      "items": [
+       {
+        "description": "LED panel light 600x600, 40 W",
+        "qty": 300,
+        "unit_price": 11.4,
+        "amount": 3420
+       },
+       {
+        "description": "LED flood light 100 W, IP66",
+        "qty": 120,
+        "unit_price": 14.75,
+        "amount": 1950
+       },
+       {
+        "description": "Emergency exit sign, 3 h battery",
+        "qty": 80,
+        "unit_price": 9.2,
+        "amount": 736
+       }
+      ],
+      "total": 6106
+     },
+     "prev": "81a526b496422b49e97b46df19139fa22b5eef585e6a5d377e67316bd6495831",
+     "hash": "c708c894148f86fdd6aa4cb49f81991d4e4949a02d0754af41e308d9f3dc70da"
+    }
+   }
+  },
+  {
+   "t": 24733,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d2",
+     "items": [
+      {
+       "description": "LED panel light 600x600, 40 W",
+       "qty": 300,
+       "unit_price": 11.4,
+       "amount": 3420
+      },
+      {
+       "description": "LED flood light 100 W, IP66",
+       "qty": 120,
+       "unit_price": 14.75,
+       "amount": 1950
+      },
+      {
+       "description": "Emergency exit sign, 3 h battery",
+       "qty": 80,
+       "unit_price": 9.2,
+       "amount": 736
+      }
+     ],
+     "total": 6106
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 24733,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 29,
+     "at": "2026-12-22T07:23:21.680Z",
+     "by": "code",
+     "entry": {
+      "kind": "book",
+      "query": "Lantau Bright Lighting Limited",
+      "record": {
+       "name": "Lantau Bright Lighting Limited",
+       "aliases": [
+        "嶼光照明有限公司"
+       ],
+       "country": "HK",
+       "accounts": [
+        {
+         "account": "012-447-118836",
+         "bank": "Harbour Crest Bank (Hong Kong) Limited",
+         "payee": "Lantau Bright Lighting Limited",
+         "confirmed": "2026-06-11"
+        }
+       ],
+       "phone": "+852 0100 2231",
+       "emails": [
+        "sales@lantaubright.example"
+       ],
+       "paid_invoices": [
+        "LA-2514"
+       ]
+      }
+     },
+     "prev": "c708c894148f86fdd6aa4cb49f81991d4e4949a02d0754af41e308d9f3dc70da",
+     "hash": "d1ea17836afde3739b49859032657d14ca40021c54ba73a6fb495b53403ebb6a"
+    }
+   }
+  },
+  {
+   "t": 24733,
+   "e": {
+    "type": "step",
+    "tool": "check_supplier_book",
+    "input": {
+     "supplier_name": "Lantau Bright Lighting Limited"
+    },
+    "ok": true,
+    "note": "Paid before: Lantau Bright Lighting Limited"
+   }
+  },
+  {
+   "t": 24733,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 30,
+     "at": "2026-12-22T07:23:21.680Z",
+     "by": "code",
+     "entry": {
+      "kind": "company",
+      "query": "99000011",
+      "status": "found",
+      "name": "Lantau Bright Lighting Limited",
+      "name_zh": "嶼光照明有限公司",
+      "reg_no": "99000011",
+      "incorporated": "12-03-2014",
+      "register": "test"
+     },
+     "prev": "d1ea17836afde3739b49859032657d14ca40021c54ba73a6fb495b53403ebb6a",
+     "hash": "99b155d107b723d7acec99e4c525a20c709bad3b0eea5a91182d2cfdb6543cf1"
+    }
+   }
+  },
+  {
+   "t": 24733,
+   "e": {
+    "type": "step",
+    "tool": "check_hk_company",
+    "input": {
+     "reg_no": "99000011",
+     "name": ""
+    },
+    "ok": true,
+    "note": "Lantau Bright Lighting Limited (嶼光照明有限公司), number 99000011, incorporated 12-03-2014"
+   }
+  },
+  {
+   "t": 24734,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 31,
+     "at": "2026-12-22T07:23:21.681Z",
+     "by": "code",
+     "entry": {
+      "kind": "bank",
+      "query": "Harbour Crest Bank (Hong Kong) Limited",
+      "status": "licensed",
+      "name": "Harbour Crest Bank (Hong Kong) Limited",
+      "alerts": 0,
+      "register": "test"
+     },
+     "prev": "99b155d107b723d7acec99e4c525a20c709bad3b0eea5a91182d2cfdb6543cf1",
+     "hash": "f05f81f23073631799d0d43bf843583299bc610fef8dc501e34b00d91ea4f3de"
+    }
+   }
+  },
+  {
+   "t": 24734,
+   "e": {
+    "type": "step",
+    "tool": "check_hk_bank",
+    "input": {
+     "bank_name": "Harbour Crest Bank (Hong Kong) Limited"
+    },
+    "ok": true,
+    "note": "Harbour Crest Bank (Hong Kong) Limited is on the HKMA register."
+   }
+  },
+  {
+   "t": 24800,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "ask",
+     "findings": [
+      {
+       "id": "line_sum_wrong",
+       "severity": "ask",
+       "params": {
+        "item": "LED flood light 100 W, IP66",
+        "stated": "1,950.00",
+        "real": "1,770.00"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "LED flood light 100 W, IP66",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 28301,
+   "e": {
+    "type": "step",
+    "tool": "mark_absent",
+    "input": {
+     "field": "payee_account",
+     "doc_id": "d1",
+     "why": "The purchase order gives no bank account for payment."
+    },
+    "ok": false,
+    "note": "payee_account is already recorded."
+   }
+  },
+  {
+   "t": 28301,
+   "e": {
+    "type": "step",
+    "tool": "mark_absent",
+    "input": {
+     "field": "payee_name",
+     "doc_id": "d1",
+     "why": "The purchase order names no payee for money."
+    },
+    "ok": false,
+    "note": "payee_name is already recorded."
+   }
+  },
+  {
+   "t": 28301,
+   "e": {
+    "type": "step",
+    "tool": "mark_absent",
+    "input": {
+     "field": "total",
+     "doc_id": "d3",
+     "why": "The emails show no invoice total."
+    },
+    "ok": false,
+    "note": "total is already recorded."
+   }
+  },
+  {
+   "t": 28302,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "ask",
+     "findings": [
+      {
+       "id": "line_sum_wrong",
+       "severity": "ask",
+       "params": {
+        "item": "LED flood light 100 W, IP66",
+        "stated": "1,950.00",
+        "real": "1,770.00"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "LED flood light 100 W, IP66",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 29852,
+   "e": {
+    "type": "step",
+    "tool": "finish",
+    "input": {},
+    "ok": true,
+    "note": "Done"
+   }
+  },
+  {
+   "t": 29853,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "ask",
+     "findings": [
+      {
+       "id": "line_sum_wrong",
+       "severity": "ask",
+       "params": {
+        "item": "LED flood light 100 W, IP66",
+        "stated": "1,950.00",
+        "real": "1,770.00"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "LED flood light 100 W, IP66",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 29854,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "ask",
+     "findings": [
+      {
+       "id": "line_sum_wrong",
+       "severity": "ask",
+       "params": {
+        "item": "LED flood light 100 W, IP66",
+        "stated": "1,950.00",
+        "real": "1,770.00"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "LED flood light 100 W, IP66",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  }
+ ]
+}

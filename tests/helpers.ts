@@ -22,7 +22,7 @@ export function good(o: Partial<Record<Field, string>> & { book?: SupplierRecord
     fact("supplier_email", v("supplier_email", "sales@lantaubright.example")), fact("payee_name", v("payee_name", BOOK.name)), fact("payee_account", v("payee_account", "012-447-118836")),
     fact("payee_bank", v("payee_bank", "Harbour Crest Bank (Hong Kong) Limited")), fact("payee_swift", v("payee_swift", "HCBKHKHH")), fact("payee_bank_country", v("payee_bank_country", "Hong Kong")),
     fact("invoice_no", v("invoice_no", "LA-3051")), fact("invoice_date", v("invoice_date", "2026-12-14")), fact("currency", "USD"), fact("currency", "USD", "order"),
-    fact("total", v("total", "4,156.00")), fact("amount_due_now", v("amount_due_now", "1,246.80")), fact("deposit_percent", "30", "order"),
+    fact("total", v("total", "4,156.00")), fact("amount_due_now", v("amount_due_now", "1,246.80")), fact("payment_stage", v("payment_stage", "deposit")), fact("deposit_percent", "30", "order"),
     { kind: "items", doc: "d1", role: "order", items: structuredClone(lines), total: 4156 }, { kind: "items", doc: "d2", role: "invoice", items: structuredClone(lines), total: 4156 },
     { kind: "book", query: BOOK.name, record: o.book === undefined ? BOOK : o.book },
     { kind: "company", query: v("supplier_reg_no", "99000011"), status: "found", name: "LANTAU BRIGHT LIGHTING LIMITED", name_zh: "嶼光照明有限公司", reg_no: "99000011", incorporated: "12-03-2014", register: "test" },

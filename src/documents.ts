@@ -98,13 +98,19 @@ export function checkQuote(doc: DocMeta, page: number, quote: string): { source:
 }
 
 const LABEL = /(?:a\/c|acct|account|iban|beneficiary\s+no|賬\s*[戶户]?\s*[號号]|账\s*[戶户]?\s*号|帳\s*[戶户]?\s*號)[^\d\n]{0,40}((?:[A-Z]{2}\d{2}[ -]?)?\d(?:[ -]?\d){7,25})/giu;
-/** Account numbers printed next to an account label. A second pair of eyes that doesn't depend on the model. */
+/** Numbers with the shape of a Hong Kong account or an IBAN count even without a label. */
+const SHAPE = /(?<![\d-])(0\d{2}[ -]\d{3}[ -]\d{6,9}(?:-\d{3})?|[A-Z]{2}\d{2}(?:[ -]?[A-Z0-9]{4}){3,7}(?:[ -]?[A-Z0-9]{1,3})?)(?![\d-])/gu;
+/** Typographic dashes and full-width digits, so a number can't slip past because of its font. */
+const plain = (s: string) => s.normalize("NFKC").replace(/[\u00ad\u2010-\u2015\u2212]/g, "-").replace(/\u00a0/g, " ");
+
+/** Account numbers found by code. A second pair of eyes that doesn't depend on the model. */
 export function strayAccounts(doc: DocMeta): { value: string; source: Source }[] {
   const out: { value: string; source: Source }[] = [];
-  doc.pages.forEach((text, i) => {
-    for (const m of text.matchAll(LABEL)) {
+  doc.pages.forEach((raw, i) => {
+    const text = plain(raw);
+    for (const re of [SHAPE, LABEL]) for (const m of text.matchAll(re)) {
       const value = m[1]!.trim();
-      if (!out.some((o) => accountKey(o.value) === accountKey(value))) out.push({ value, source: { doc: doc.id, page: i + 1, quote: value, verified: true } });
+      if (!out.some((o) => accountKey(o.value).endsWith(accountKey(value)))) out.push({ value, source: { doc: doc.id, page: i + 1, quote: value, verified: true } });
     }
   });
   return out;

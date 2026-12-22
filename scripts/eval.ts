@@ -36,7 +36,7 @@ async function one(c: Case) {
   const events: { t: number; e: Event }[] = [], t0 = Date.now();
   const r = await runCheck({ docs, book: c.book, registers, client, onEvent: (e) => events.push({ t: Date.now() - t0, e }) });
   spent += r.usage.usd;
-  return { ...head, verdict: r.decision.verdict, found: r.decision.findings.filter((f) => f.severity !== "note").map((f) => f.id), findings: r.decision.findings, finished: r.finished, problem: r.problem, message_en: r.message_en, message_zh: r.message_zh, turns: r.turns, usage: r.usage, ms: r.ms, events };
+  return { ...head, verdict: r.decision.verdict, found: r.decision.findings.filter((f) => f.severity !== "note").map((f) => f.id), findings: r.decision.findings, finished: r.finished, problem: r.problem, turns: r.turns, usage: r.usage, ms: r.ms, events };
 }
 
 const queue = [...cases], started = Date.now();

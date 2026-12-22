@@ -1,0 +1,1156 @@
+{
+ "id": "d13-not-registered",
+ "title": "Seller not on the company register",
+ "fault": "not-registered",
+ "truth": {
+  "verdict": "ask",
+  "must": [
+   [
+    "company_not_found"
+   ]
+  ]
+ },
+ "model": "claude-haiku-5-5",
+ "commit": "c46f6f1",
+ "verdict": "ask",
+ "found": [
+  "first_order",
+  "company_not_found"
+ ],
+ "findings": [
+  {
+   "id": "first_order",
+   "severity": "ask",
+   "params": {},
+   "evidence": []
+  },
+  {
+   "id": "company_not_found",
+   "severity": "ask",
+   "params": {
+    "name": "Tsuen Wan Narwhal Trading Limited"
+   },
+   "evidence": [
+    {
+     "doc": "d2",
+     "page": 1,
+     "quote": "Tsuen Wan Narwhal Trading Limited",
+     "verified": true
+    }
+   ]
+  }
+ ],
+ "finished": true,
+ "message_en": "Dear Ms Yip, thank you for invoice LA-3251 for order PO-26651. Before we make the deposit payment, we would like to confirm a few details with you. Our team will also phone your company on the number we already have on file and ask for the bank account number to be read out to us. Please reply to confirm the quantities, the unit prices and the expected shipping date. Thank you.",
+ "message_zh": "尊敬的 Yip 女士，感谢您发出的形式发票 LA-3251（订单 PO-26651）。在我们支付订金之前，想与您确认几项细节。我们的同事也会致电我们已有记录的贵公司电话号码，并请您方提供银行账户号码以作核对。请回复确认数量、单价及预计发货日期。谢谢。",
+ "turns": 3,
+ "usage": {
+  "input": 8,
+  "cache_write": 8269,
+  "cache_read": 15309,
+  "output": 3743,
+  "calls": 3,
+  "usd": 0.003059015
+ },
+ "ms": 29146,
+ "events": [
+  {
+   "t": 0,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 1,
+     "at": "2026-12-22T07:17:38.705Z",
+     "by": "code",
+     "entry": {
+      "kind": "stray_account",
+      "value": "012447118836",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "012447118836",
+       "verified": true
+      }
+     },
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "hash": "8cd892aa05f4c64d89eaca3b24f777dfa1345af2fd89d6cd0b9d3b86ebc04421"
+    }
+   }
+  },
+  {
+   "t": 1348,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d1"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf"
+   }
+  },
+  {
+   "t": 1349,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d2"
+    },
+    "ok": true,
+    "note": "invoice.pdf"
+   }
+  },
+  {
+   "t": 1349,
+   "e": {
+    "type": "step",
+    "tool": "open_document",
+    "input": {
+     "doc_id": "d3"
+    },
+    "ok": true,
+    "note": "emails.txt"
+   }
+  },
+  {
+   "t": 1349,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "incomplete",
+     "findings": [
+      {
+       "id": "account_not_explained",
+       "severity": "ask",
+       "params": {
+        "account": "•••• 8836"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "012447118836",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": [
+      "Open d1 (purchase-order.pdf).",
+      "Open d2 (invoice.pdf).",
+      "Open d3 (emails.txt).",
+      "Record supplier_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_name with record_facts, or say it is missing with mark_absent.",
+      "Record payee_account with record_facts, or say it is missing with mark_absent.",
+      "Record total with record_facts, or say it is missing with mark_absent.",
+      "Record supplier_country with record_facts, or say it is missing with mark_absent.",
+      "Look the supplier up in the buyer's book with check_supplier_book.",
+      "d2 shows an account number ending 8836 that you have not recorded. Record it as payee_account, or as other_account if it isn't where the money goes."
+     ]
+    }
+   }
+  },
+  {
+   "t": 11367,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 2,
+     "at": "2026-12-22T07:17:50.072Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d1",
+      "role": "order"
+     },
+     "prev": "8cd892aa05f4c64d89eaca3b24f777dfa1345af2fd89d6cd0b9d3b86ebc04421",
+     "hash": "c3d4ea889562eaa7ccac43c3af2a2ae3d9be9d12a84b5b73948c5d92e5403570"
+    }
+   }
+  },
+  {
+   "t": 11367,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d1",
+     "role": "order"
+    },
+    "ok": true,
+    "note": "purchase-order.pdf: order"
+   }
+  },
+  {
+   "t": 11367,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 3,
+     "at": "2026-12-22T07:17:50.072Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d2",
+      "role": "invoice"
+     },
+     "prev": "c3d4ea889562eaa7ccac43c3af2a2ae3d9be9d12a84b5b73948c5d92e5403570",
+     "hash": "322559f4bb653c4868fb07e453c6743c5c3e83ff4555cec54c112a3c28193769"
+    }
+   }
+  },
+  {
+   "t": 11367,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d2",
+     "role": "invoice"
+    },
+    "ok": true,
+    "note": "invoice.pdf: invoice"
+   }
+  },
+  {
+   "t": 11367,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 4,
+     "at": "2026-12-22T07:17:50.072Z",
+     "by": "agent",
+     "entry": {
+      "kind": "opened",
+      "doc": "d3",
+      "role": "message"
+     },
+     "prev": "322559f4bb653c4868fb07e453c6743c5c3e83ff4555cec54c112a3c28193769",
+     "hash": "e4ea3b850b2f8a146d84cfbcffcf644875a3ff875459286308db71f06678db19"
+    }
+   }
+  },
+  {
+   "t": 11367,
+   "e": {
+    "type": "step",
+    "tool": "sort_document",
+    "input": {
+     "doc_id": "d3",
+     "role": "message"
+    },
+    "ok": true,
+    "note": "emails.txt: message"
+   }
+  },
+  {
+   "t": 11367,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 5,
+     "at": "2026-12-22T07:17:50.072Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_name",
+      "value": "Tsuen Wan Narwhal Trading Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Tsuen Wan Narwhal Trading Limited",
+       "verified": true
+      }
+     },
+     "prev": "e4ea3b850b2f8a146d84cfbcffcf644875a3ff875459286308db71f06678db19",
+     "hash": "39e2bf6dfa3c6e247c44b7ebbd3840570070d82b44776bfb6ea44f54c63d5c28"
+    }
+   }
+  },
+  {
+   "t": 11369,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 6,
+     "at": "2026-12-22T07:17:50.072Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_country",
+      "value": "Hong Kong",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Kwun Tong, Hong Kong",
+       "verified": true
+      }
+     },
+     "prev": "39e2bf6dfa3c6e247c44b7ebbd3840570070d82b44776bfb6ea44f54c63d5c28",
+     "hash": "1a98c0f3970c45a6bbff44e10ea0cf6562878527c6aefedff4de0d86f29d12f8"
+    }
+   }
+  },
+  {
+   "t": 11370,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 7,
+     "at": "2026-12-22T07:17:50.075Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_email",
+      "value": "sales@tsuenwannarwhal.example",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "sales@tsuenwannarwhal.example",
+       "verified": true
+      }
+     },
+     "prev": "1a98c0f3970c45a6bbff44e10ea0cf6562878527c6aefedff4de0d86f29d12f8",
+     "hash": "bab501b2fc5f277b804f2e932f2f97896f03891e90724e7167752a80474767df"
+    }
+   }
+  },
+  {
+   "t": 11370,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 8,
+     "at": "2026-12-22T07:17:50.075Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "supplier_phone",
+      "value": "+852 0100 2231",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Tel +852 0100 2231",
+       "verified": true
+      }
+     },
+     "prev": "bab501b2fc5f277b804f2e932f2f97896f03891e90724e7167752a80474767df",
+     "hash": "b8f074f60dc750436e3c02465fe13d092a009224eb64c490e4f376ca15a94eb8"
+    }
+   }
+  },
+  {
+   "t": 11370,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 9,
+     "at": "2026-12-22T07:17:50.075Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_no",
+      "value": "LA-3251",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "No. LA-3251",
+       "verified": true
+      }
+     },
+     "prev": "b8f074f60dc750436e3c02465fe13d092a009224eb64c490e4f376ca15a94eb8",
+     "hash": "bdcbdd173829a144765c84cc1e4dd844b5fbe40c5deec4767d8c796118cdcb16"
+    }
+   }
+  },
+  {
+   "t": 11370,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 10,
+     "at": "2026-12-22T07:17:50.075Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "invoice_date",
+      "value": "2026-12-12",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Date 2026-12-12",
+       "verified": true
+      }
+     },
+     "prev": "bdcbdd173829a144765c84cc1e4dd844b5fbe40c5deec4767d8c796118cdcb16",
+     "hash": "d8d9c3b2cdd0c6c981133e3abc77449ba4088c930c05e18ebf471e2540dfca5e"
+    }
+   }
+  },
+  {
+   "t": 11370,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 11,
+     "at": "2026-12-22T07:17:50.075Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "5,926.00",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Total USD 5,926.00",
+       "verified": true
+      }
+     },
+     "prev": "d8d9c3b2cdd0c6c981133e3abc77449ba4088c930c05e18ebf471e2540dfca5e",
+     "hash": "3182523ce4df60f2a88ac4c2fb1b3dc2cc5549784bc10139797addcec457f9e1"
+    }
+   }
+  },
+  {
+   "t": 11370,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 12,
+     "at": "2026-12-22T07:17:50.075Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Currency USD",
+       "verified": true
+      }
+     },
+     "prev": "3182523ce4df60f2a88ac4c2fb1b3dc2cc5549784bc10139797addcec457f9e1",
+     "hash": "e44a3b28a092e1ce2b1836f63c9b18768b404cf2f49515c2dd4100874a7518fb"
+    }
+   }
+  },
+  {
+   "t": 11370,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 13,
+     "at": "2026-12-22T07:17:50.075Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "amount_due_now",
+      "value": "1,777.80",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (30%): USD 1,777.80",
+       "verified": true
+      }
+     },
+     "prev": "e44a3b28a092e1ce2b1836f63c9b18768b404cf2f49515c2dd4100874a7518fb",
+     "hash": "fe33dcbeebb391f2667e0627645b02b05ebbd96a471fc1ee3b23f9a5b3a0bcbd"
+    }
+   }
+  },
+  {
+   "t": 11371,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 14,
+     "at": "2026-12-22T07:17:50.076Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "deposit_percent",
+      "value": "30",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Deposit due now (30%)",
+       "verified": true
+      }
+     },
+     "prev": "fe33dcbeebb391f2667e0627645b02b05ebbd96a471fc1ee3b23f9a5b3a0bcbd",
+     "hash": "4809ba50d35a98473469110e410b07b8f54c6599a6ab3160912b96fb53a38650"
+    }
+   }
+  },
+  {
+   "t": 11371,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 15,
+     "at": "2026-12-22T07:17:50.076Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_name",
+      "value": "Tsuen Wan Narwhal Trading Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Beneficiary Tsuen Wan Narwhal Trading Limited",
+       "verified": true
+      }
+     },
+     "prev": "4809ba50d35a98473469110e410b07b8f54c6599a6ab3160912b96fb53a38650",
+     "hash": "b85aa7390a63f2a1f073f6169301fd534247bc3a83849a7f1b7eb286a1590d5c"
+    }
+   }
+  },
+  {
+   "t": 11371,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 16,
+     "at": "2026-12-22T07:17:50.076Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_account",
+      "value": "012-447-118836",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Account No. 012-447-118836",
+       "verified": true
+      }
+     },
+     "prev": "b85aa7390a63f2a1f073f6169301fd534247bc3a83849a7f1b7eb286a1590d5c",
+     "hash": "bfea718249ba82f53d4a8893c7fb23e997cd20dda0fc3c839665c3a99676b5ad"
+    }
+   }
+  },
+  {
+   "t": 11371,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 17,
+     "at": "2026-12-22T07:17:50.076Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank",
+      "value": "Harbour Crest Bank (Hong Kong) Limited",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "Bank Harbour Crest Bank (Hong Kong) Limited",
+       "verified": true
+      }
+     },
+     "prev": "bfea718249ba82f53d4a8893c7fb23e997cd20dda0fc3c839665c3a99676b5ad",
+     "hash": "5bd336cac7beef33d30ea860eca5dbc542f3a9879db34a773aeb9109b39703ed"
+    }
+   }
+  },
+  {
+   "t": 11371,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 18,
+     "at": "2026-12-22T07:17:50.076Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_swift",
+      "value": "HCBKHKHH",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "SWIFT HCBKHKHH",
+       "verified": true
+      }
+     },
+     "prev": "5bd336cac7beef33d30ea860eca5dbc542f3a9879db34a773aeb9109b39703ed",
+     "hash": "23f737dbe6c0140ebf8f19b475844fe894cfff20871bbd31ef969df827d9898f"
+    }
+   }
+  },
+  {
+   "t": 11371,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 19,
+     "at": "2026-12-22T07:17:50.076Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "payee_bank_country",
+      "value": "Hong Kong",
+      "role": "invoice",
+      "source": {
+       "doc": "d2",
+       "page": 1,
+       "quote": "18 Example Road Central, Hong Kong",
+       "verified": true
+      }
+     },
+     "prev": "23f737dbe6c0140ebf8f19b475844fe894cfff20871bbd31ef969df827d9898f",
+     "hash": "64de66f1081bb629e0323973dfc154f60bc6e516802a6abe97c98b3b60bd214f"
+    }
+   }
+  },
+  {
+   "t": 11371,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 20,
+     "at": "2026-12-22T07:17:50.076Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "total",
+      "value": "5,926.00",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Total USD 5,926.00",
+       "verified": true
+      }
+     },
+     "prev": "64de66f1081bb629e0323973dfc154f60bc6e516802a6abe97c98b3b60bd214f",
+     "hash": "8c634573002ce1325c8e19f818c872ac28f15dce91d080198251eb993b46027a"
+    }
+   }
+  },
+  {
+   "t": 11371,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 21,
+     "at": "2026-12-22T07:17:50.076Z",
+     "by": "agent",
+     "entry": {
+      "kind": "fact",
+      "field": "currency",
+      "value": "USD",
+      "role": "order",
+      "source": {
+       "doc": "d1",
+       "page": 1,
+       "quote": "Amount (USD)",
+       "verified": true
+      }
+     },
+     "prev": "8c634573002ce1325c8e19f818c872ac28f15dce91d080198251eb993b46027a",
+     "hash": "ff1aec1084899c562f74c4d40e87ee4f71fdc61067ec960106994fa510e1d0e5"
+    }
+   }
+  },
+  {
+   "t": 11371,
+   "e": {
+    "type": "step",
+    "tool": "record_facts",
+    "input": {
+     "facts": [
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_name",
+       "value": "Tsuen Wan Narwhal Trading Limited",
+       "quote": "Tsuen Wan Narwhal Trading Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_country",
+       "value": "Hong Kong",
+       "quote": "Kwun Tong, Hong Kong"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_email",
+       "value": "sales@tsuenwannarwhal.example",
+       "quote": "sales@tsuenwannarwhal.example"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "supplier_phone",
+       "value": "+852 0100 2231",
+       "quote": "Tel +852 0100 2231"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_no",
+       "value": "LA-3251",
+       "quote": "No. LA-3251"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "invoice_date",
+       "value": "2026-12-12",
+       "quote": "Date 2026-12-12"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "total",
+       "value": "5,926.00",
+       "quote": "Total USD 5,926.00"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Currency USD"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "amount_due_now",
+       "value": "1,777.80",
+       "quote": "Deposit due now (30%): USD 1,777.80"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "deposit_percent",
+       "value": "30",
+       "quote": "Deposit due now (30%)"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_name",
+       "value": "Tsuen Wan Narwhal Trading Limited",
+       "quote": "Beneficiary Tsuen Wan Narwhal Trading Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_account",
+       "value": "012-447-118836",
+       "quote": "Account No. 012-447-118836"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank",
+       "value": "Harbour Crest Bank (Hong Kong) Limited",
+       "quote": "Bank Harbour Crest Bank (Hong Kong) Limited"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_swift",
+       "value": "HCBKHKHH",
+       "quote": "SWIFT HCBKHKHH"
+      },
+      {
+       "doc_id": "d2",
+       "page": 1,
+       "field": "payee_bank_country",
+       "value": "Hong Kong",
+       "quote": "18 Example Road Central, Hong Kong"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "total",
+       "value": "5,926.00",
+       "quote": "Total USD 5,926.00"
+      },
+      {
+       "doc_id": "d1",
+       "page": 1,
+       "field": "currency",
+       "value": "USD",
+       "quote": "Amount (USD)"
+      }
+     ]
+    },
+    "ok": true,
+    "note": "17 recorded"
+   }
+  },
+  {
+   "t": 11371,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 22,
+     "at": "2026-12-22T07:17:50.076Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d1",
+      "role": "order",
+      "items": [
+       {
+        "description": "LED panel light 600x600, 40 W",
+        "qty": 300,
+        "unit_price": 11.4,
+        "amount": 3420
+       },
+       {
+        "description": "LED flood light 100 W, IP66",
+        "qty": 120,
+        "unit_price": 14.75,
+        "amount": 1770
+       },
+       {
+        "description": "Emergency exit sign, 3 h battery",
+        "qty": 80,
+        "unit_price": 9.2,
+        "amount": 736
+       }
+      ],
+      "total": 5926
+     },
+     "prev": "ff1aec1084899c562f74c4d40e87ee4f71fdc61067ec960106994fa510e1d0e5",
+     "hash": "89dbe6d79a0ed048118960207f6cfc9c397a1a799e5635c0bd654108a1bbe95b"
+    }
+   }
+  },
+  {
+   "t": 11371,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d1",
+     "items": [
+      {
+       "description": "LED panel light 600x600, 40 W",
+       "qty": 300,
+       "unit_price": 11.4,
+       "amount": 3420
+      },
+      {
+       "description": "LED flood light 100 W, IP66",
+       "qty": 120,
+       "unit_price": 14.75,
+       "amount": 1770
+      },
+      {
+       "description": "Emergency exit sign, 3 h battery",
+       "qty": 80,
+       "unit_price": 9.2,
+       "amount": 736
+      }
+     ],
+     "total": 5926
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 11371,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 23,
+     "at": "2026-12-22T07:17:50.076Z",
+     "by": "agent",
+     "entry": {
+      "kind": "items",
+      "doc": "d2",
+      "role": "invoice",
+      "items": [
+       {
+        "description": "LED panel light 600x600, 40 W",
+        "qty": 300,
+        "unit_price": 11.4,
+        "amount": 3420
+       },
+       {
+        "description": "LED flood light 100 W, IP66",
+        "qty": 120,
+        "unit_price": 14.75,
+        "amount": 1770
+       },
+       {
+        "description": "Emergency exit sign, 3 h battery",
+        "qty": 80,
+        "unit_price": 9.2,
+        "amount": 736
+       }
+      ],
+      "total": 5926
+     },
+     "prev": "89dbe6d79a0ed048118960207f6cfc9c397a1a799e5635c0bd654108a1bbe95b",
+     "hash": "fd4ecb596b15de0238c829dc2e0f00a2cfb074b3e767377bcc00910e8d17dac5"
+    }
+   }
+  },
+  {
+   "t": 11371,
+   "e": {
+    "type": "step",
+    "tool": "record_items",
+    "input": {
+     "doc_id": "d2",
+     "items": [
+      {
+       "description": "LED panel light 600x600, 40 W",
+       "qty": 300,
+       "unit_price": 11.4,
+       "amount": 3420
+      },
+      {
+       "description": "LED flood light 100 W, IP66",
+       "qty": 120,
+       "unit_price": 14.75,
+       "amount": 1770
+      },
+      {
+       "description": "Emergency exit sign, 3 h battery",
+       "qty": 80,
+       "unit_price": 9.2,
+       "amount": 736
+      }
+     ],
+     "total": 5926
+    },
+    "ok": true,
+    "note": "3 lines"
+   }
+  },
+  {
+   "t": 11371,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 24,
+     "at": "2026-12-22T07:17:50.076Z",
+     "by": "code",
+     "entry": {
+      "kind": "book",
+      "query": "Tsuen Wan Narwhal Trading Limited",
+      "record": null
+     },
+     "prev": "fd4ecb596b15de0238c829dc2e0f00a2cfb074b3e767377bcc00910e8d17dac5",
+     "hash": "858e786b1b914f4250153a29a9820aa18af4cfd66ad83d663c8f33e4209c82ec"
+    }
+   }
+  },
+  {
+   "t": 11371,
+   "e": {
+    "type": "step",
+    "tool": "check_supplier_book",
+    "input": {
+     "supplier_name": "Tsuen Wan Narwhal Trading Limited"
+    },
+    "ok": true,
+    "note": "Not in the buyer's book. This is a first payment."
+   }
+  },
+  {
+   "t": 23867,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 25,
+     "at": "2026-12-22T07:18:02.572Z",
+     "by": "code",
+     "entry": {
+      "kind": "company",
+      "query": "Tsuen Wan Narwhal Trading Limited",
+      "status": "not_found",
+      "register": "live"
+     },
+     "prev": "858e786b1b914f4250153a29a9820aa18af4cfd66ad83d663c8f33e4209c82ec",
+     "hash": "40593a89d49e2d30357db01cf8ecc1945c1ed6154eef1b63c943f6e76f9642d7"
+    }
+   }
+  },
+  {
+   "t": 23867,
+   "e": {
+    "type": "step",
+    "tool": "check_hk_company",
+    "input": {
+     "reg_no": "",
+     "name": "Tsuen Wan Narwhal Trading Limited"
+    },
+    "ok": true,
+    "note": "No live company matches Tsuen Wan Narwhal Trading Limited."
+   }
+  },
+  {
+   "t": 23867,
+   "e": {
+    "type": "log",
+    "line": {
+     "n": 26,
+     "at": "2026-12-22T07:18:02.572Z",
+     "by": "code",
+     "entry": {
+      "kind": "bank",
+      "query": "Harbour Crest Bank (Hong Kong) Limited",
+      "status": "licensed",
+      "name": "Harbour Crest Bank (Hong Kong) Limited",
+      "alerts": 0,
+      "register": "test"
+     },
+     "prev": "40593a89d49e2d30357db01cf8ecc1945c1ed6154eef1b63c943f6e76f9642d7",
+     "hash": "1d3186ded489c1851997f22092bd175123259a5831720fba89af9a0ecfc02969"
+    }
+   }
+  },
+  {
+   "t": 23867,
+   "e": {
+    "type": "step",
+    "tool": "check_hk_bank",
+    "input": {
+     "bank_name": "Harbour Crest Bank (Hong Kong) Limited"
+    },
+    "ok": true,
+    "note": "Harbour Crest Bank (Hong Kong) Limited is on the HKMA register."
+   }
+  },
+  {
+   "t": 23868,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "ask",
+     "findings": [
+      {
+       "id": "first_order",
+       "severity": "ask",
+       "params": {},
+       "evidence": []
+      },
+      {
+       "id": "company_not_found",
+       "severity": "ask",
+       "params": {
+        "name": "Tsuen Wan Narwhal Trading Limited"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Tsuen Wan Narwhal Trading Limited",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 29145,
+   "e": {
+    "type": "step",
+    "tool": "finish",
+    "input": {
+     "message_en": "Dear Ms Yip, thank you for invoice LA-3251 for order PO-26651. Before we make the deposit payment, we would like to confirm a few details with you. Our team will also phone your company on the number we already have on file and ask for the bank account number to be read out to us. Please reply to confirm the quantities, the unit prices and the expected shipping date. Thank you.",
+     "message_zh": "尊敬的 Yip 女士，感谢您发出的形式发票 LA-3251（订单 PO-26651）。在我们支付订金之前，想与您确认几项细节。我们的同事也会致电我们已有记录的贵公司电话号码，并请您方提供银行账户号码以作核对。请回复确认数量、单价及预计发货日期。谢谢。"
+    },
+    "ok": true,
+    "note": "Done"
+   }
+  },
+  {
+   "t": 29146,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "ask",
+     "findings": [
+      {
+       "id": "first_order",
+       "severity": "ask",
+       "params": {},
+       "evidence": []
+      },
+      {
+       "id": "company_not_found",
+       "severity": "ask",
+       "params": {
+        "name": "Tsuen Wan Narwhal Trading Limited"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Tsuen Wan Narwhal Trading Limited",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  },
+  {
+   "t": 29146,
+   "e": {
+    "type": "decision",
+    "decision": {
+     "verdict": "ask",
+     "findings": [
+      {
+       "id": "first_order",
+       "severity": "ask",
+       "params": {},
+       "evidence": []
+      },
+      {
+       "id": "company_not_found",
+       "severity": "ask",
+       "params": {
+        "name": "Tsuen Wan Narwhal Trading Limited"
+       },
+       "evidence": [
+        {
+         "doc": "d2",
+         "page": 1,
+         "quote": "Tsuen Wan Narwhal Trading Limited",
+         "verified": true
+        }
+       ]
+      }
+     ],
+     "todo": []
+    }
+   }
+  }
+ ]
+}

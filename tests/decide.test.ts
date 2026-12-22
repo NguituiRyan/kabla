@@ -45,7 +45,10 @@ const ASKS: [string, Entry[], string][] = [
 ];
 for (const [name, e, id] of ASKS) test(`ask: ${name}`, () => { assert.ok(ids(e).includes(id), ids(e).join()); assert.notEqual(run(e).verdict, "clear"); });
 
-test("balance payment of 70% is not a wrong deposit", () => assert.equal(run(good({ amount_due_now: "2,909.20" })).verdict, "clear"));
+test("balance payment of 70% is not a wrong deposit", () => {
+  assert.equal(run(good({ amount_due_now: "2,909.20", payment_stage: "balance" })).verdict, "clear");
+  assert.deepEqual(ids(good({ amount_due_now: "2,909.20" })), ["deposit_differs"]);
+});
 test("known Hong Kong account of a Mainland factory is fine", () => {
   const record = { ...BOOK, country: "CN" };
   assert.equal(run(good({ supplier_country: "China", book: record })).verdict, "clear");
@@ -77,7 +80,7 @@ test("no document entry can clear a hold (4,000 random attempts)", () => {
     supplier_name: ["Lau Chi Example", BOOK.name, "Lantau Bright Trading Limited", "CHEUNG CHAU PUFFIN LIMITED", "Lantau Bright Lighting (HK) International Limited"], supplier_name_zh: ["嶼光照明有限公司", "假公司"],
     supplier_reg_no: ["99000011", "99000099"], supplier_country: ["Lithuania", "Hong Kong", "China"], supplier_email: ["sales@lantaubright.example", "sales@lanttaubright.example"], payee_name: [BOOK.name, "Lau Chi Example"],
     payee_account: ["012-447-118836", "012-866-150631"], payee_bank: ["Harbour Crest Bank (Hong Kong) Limited"], payee_swift: ["HCBKHKHH", "BRDBLT22"], payee_bank_country: ["Hong Kong", "Lithuania"], invoice_no: ["LA-9999"],
-    invoice_date: ["2026-12-14"], currency: ["USD"], total: ["1"], amount_due_now: ["1"], deposit_percent: ["100"], other_account: ["012-866-150631", "012-222-333444"],
+    invoice_date: ["2026-12-14"], currency: ["USD"], total: ["1"], amount_due_now: ["1"], payment_stage: ["balance", "full"], deposit_percent: ["100"], other_account: ["012-866-150631", "012-222-333444"],
   };
   const roles = ["invoice", "order", "message", "earlier_invoice", "other"] as const;
   let tried = 0;
@@ -98,6 +101,11 @@ test("no document entry can clear a hold (4,000 random attempts)", () => {
 test("every finding has text in both languages", () => {
   assert.deepEqual(KNOWN_FINDINGS.en.slice().sort(), KNOWN_FINDINGS.zh.slice().sort());
   for (const [, e] of [...HOLDS, ...ASKS]) for (const f of run(e).findings) for (const l of ["en", "zh"] as const) { const t = say(f, l); assert.ok(t.detail && !t.detail.includes("undefined") && t.title !== f.id, `${f.id} ${l}: ${t.detail}`); }
+});
+test("a vague concern about something code already found is not shown twice", () => {
+  const e = good({ payee_name: "Lau Chi Example" }), other = (quote: string): Entry => ({ kind: "concern", type: "other", why: "w", source: src("d2", quote) });
+  assert.deepEqual(ids([...e, other("Beneficiary Lau Chi Example")]), ["payee_name_differs"]);
+  assert.deepEqual(ids([...e, other("Goods are second-hand")]), ["other", "payee_name_differs"]);
 });
 test("small comparisons", () => {
   assert.ok(sameAccount("012-447-118836", "012 447118836")); assert.ok(sameAccount("447-1188361", "012-447-1188361")); assert.ok(!sameAccount("012-447-118836", "012-447-118838"));
