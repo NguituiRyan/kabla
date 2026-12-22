@@ -45,7 +45,7 @@ npm run eval -- test2 agent my1          # a whole set, about US$0.19; uses your
 
 `cases/build.py` makes the documents (Python with PyMuPDF and Pillow).
 
-`video/` holds the scripts behind the demo film: `narrate.py` (local Kokoro voice), `record.mjs` (Chrome; one scene is a live run and needs a key) and `assemble.py` (ffmpeg).
+`video/` holds everything behind the demo film. The scenes are drawn frame by frame with three.js around pictures of the real app; [video/film/README.md](video/film/README.md) says how.
 
 ## What is real and what is not
 

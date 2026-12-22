@@ -1,0 +1,34 @@
+// Draws the film: node video/film/render.mjs still 3.5 7.2      pictures of single moments, in video/work/film
+//                 node video/film/render.mjs part 0 20 [samples]  seconds 0 to 20 as video/work/film/part-0000.mp4
+//                 node video/film/render.mjs plan                 when each shot plays
+import { spawn, spawnSync } from "node:child_process";
+import { createReadStream, existsSync, mkdirSync, renameSync, writeFileSync } from "node:fs";
+import http from "node:http";
+import path from "node:path";
+import { chrome } from "../cdp.mjs";
+
+const HERE = import.meta.dirname, ROOT = path.join(HERE, "../.."), OUT = path.join(HERE, "../work/film"), [mode, ...args] = process.argv.slice(2), PORT = 4180 + (process.pid % 300);
+mkdirSync(OUT, { recursive: true });
+const kinds = { ".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".woff2": "font/woff2", ".ttf": "font/ttf" };
+let take = () => {};
+const server = http.createServer((q, r) => { if (q.method === "POST") { const all = []; q.on("data", (d) => all.push(d)).on("end", async () => { await take(all); r.writeHead(204).end(); }); return; } const url = decodeURIComponent(q.url.split("?")[0]), base = url.startsWith("/dist/") ? ROOT : HERE, file = path.join(base, url); if (!file.startsWith(ROOT) || !existsSync(file)) { r.writeHead(404).end(); return; } r.writeHead(200, { "content-type": kinds[path.extname(file)] ?? "application/octet-stream", "cache-control": "no-store" }); createReadStream(file).pipe(r); }).listen(PORT, "127.0.0.1");
+const { page, close } = await chrome(9400 + (process.pid % 300), ["--use-angle=d3d11", "--ignore-gpu-blocklist", "--enable-gpu", "--force-color-profile=srgb", "--disable-gpu-vsync", "--disable-frame-rate-limit"]);
+try {
+  await page.size(1920, 1080, 1); await page.send("Runtime.enable");
+  page.socket.addEventListener("message", (e) => { const m = JSON.parse(e.data); if (m.method === "Runtime.exceptionThrown") console.error("page:", m.params.exceptionDetails.exception?.description ?? m.params.exceptionDetails.text); if (m.method === "Runtime.consoleAPICalled" && ["error", "warning"].includes(m.params.type)) console.error("page:", m.params.args.map((a) => a.value ?? a.description).join(" ").slice(0, 600)); });
+  await page.goto(`http://127.0.0.1:${PORT}/film.html`); await page.until("window.ready", 40000);
+  if (mode === "plan") { const p = await page.eval("plan"); writeFileSync(path.join(OUT, "plan.json"), JSON.stringify(p, null, 1)); console.log(p.total.toFixed(2), "s"); for (const s of p.shots) console.log(s.name.padEnd(12), s.from.toFixed(2), s.to.toFixed(2)); }
+  const RAW = ["-f", "rawvideo", "-pix_fmt", "rgba", "-s", "1920x1080", "-framerate", "30", "-i", "-"];
+  if (mode === "still") for (const a of args) {
+    const t0 = performance.now(), file = path.join(OUT, `still-${Number(a).toFixed(2).padStart(6, "0")}.jpg`); let data; take = (d) => { data = d; };
+    const name = await page.eval(`still(${a}, ${Number(process.env.SAMPLES || 16)})`); spawnSync("ffmpeg", ["-v", "error", "-y", ...RAW, "-vf", "vflip", "-frames:v", "1", "-q:v", "2", file], { input: Buffer.concat(data) }); console.log(a, name, Math.round(performance.now() - t0), "ms");
+  }
+  if (mode === "poster") { let data; take = (d) => { data = d; }; await page.eval(`poster(${Number(process.env.SAMPLES || 48)})`); spawnSync("ffmpeg", ["-v", "error", "-y", ...RAW, "-vf", "vflip,scale=1280:720:flags=lanczos", "-frames:v", "1", path.join(HERE, "../out/kabla-thumbnail.png")], { input: Buffer.concat(data) }); console.log("poster"); }
+  if (mode === "part") {
+    const [a, b] = args.map(Number), n = Number(args[2] || 20), first = Math.round(a * 30), end = Math.min(Math.round(b * 30), await page.eval("frames_")), file = path.join(OUT, `part-${String(first).padStart(5, "0")}.mp4`);
+    const ff = spawn("ffmpeg", ["-v", "error", "-y", ...RAW, "-vf", "vflip,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "15", "-threads", "3", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", `${file}.tmp.mp4`], { stdio: ["pipe", "inherit", "inherit"] });
+    take = async (d) => { for (const x of d) if (!ff.stdin.write(x)) await new Promise((ok) => ff.stdin.once("drain", ok)); };
+    for (let f = first; f < end; f += 60) { const s = await page.eval(`run(${f}, ${Math.min(end, f + 60)}, ${n})`); console.log(`${Math.min(end, f + 60) - first}/${end - first}`, s.toFixed(2), "s a frame"); }
+    ff.stdin.end(); await new Promise((ok) => ff.once("close", ok)); renameSync(`${file}.tmp.mp4`, file); console.log("done", path.basename(file));
+  }
+} finally { await close(); server.close(); server.closeAllConnections(); }
