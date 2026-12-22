@@ -1,11 +1,11 @@
 // The loop: Claude chooses the next look-up, this file runs it, checks it, and logs it.
 import Anthropic from "@anthropic-ai/sdk";
 import type { Doc } from "./documents.ts";
-import { checkQuote, wholeAccount, strayAccounts } from "./documents.ts";
+import { checkQuote, scan, strayAccounts, wholeAccount } from "./documents.ts";
 import type { ConcernType, Decision, DocRole, Entry, Field, LineItem, SupplierRecord } from "./engine/types.ts";
 import { decide } from "./engine/decide.ts";
 import { accountKey, countryCode, swiftCountry, toNumber } from "./engine/normalise.ts";
-import { findByEmail, findSupplier } from "./book.ts";
+import { findByEmail, findSupplier, suppliersIn } from "./book.ts";
 import { Ledger, type LogLine } from "./ledger.ts";
 import type { Registers } from "./registers.ts";
 import { SYSTEM, TOOLS } from "./tools.ts";
@@ -68,7 +68,9 @@ export async function runCheck(job: Job): Promise<Result> {
   for (const d of job.docs) {
     for (const h of d.hidden) log({ kind: "hidden_text", source: { doc: d.id, page: h.page, quote: h.text, verified: true } }, "code");
     for (const s of strayAccounts(d)) log({ kind: "stray_account", value: s.value, source: s.source }, "code");
+    log({ kind: "scan", doc: d.id, ...scan(d) }, "code");
   }
+  for (const r of suppliersIn(job.book, job.docs.flatMap((d) => d.pages))) log({ kind: "book", query: r.name, record: r }, "code");
 
   const run = async (name: string, input: any): Promise<{ ok: boolean; note: string; content?: Anthropic.ToolResultBlockParam["content"] }> => {
     const need = (id: string) => { const d = byId.get(id); if (!d) throw new Refused(`There is no document ${id}. Use one of: ${[...byId.keys()].join(", ")}.`); return d; };
@@ -96,7 +98,9 @@ export async function runCheck(job: Job): Promise<Result> {
           if (!role) { refused.push(`${f.field}: sort ${f.doc_id} first.`); continue; }
           const why = badValue(f.field, f.value);
           if (why) { refused.push(`${f.field}: ${why}`); continue; }
-          const q = checkQuote(d, f.page, f.quote);
+          let q = checkQuote(d, f.page, f.quote);
+          // Bank details pasted in as a picture: kept, but marked as unchecked, so a person has to compare them.
+          if (!q.source && d.pictures && f.field.startsWith("payee_")) q = { source: { doc: d.id, page: f.page, quote: f.quote, verified: false } };
           if (!q.source) { refused.push(`${f.field}: ${q.why}`); continue; }
           if (q.source.verified && f.field.endsWith("account") && !accountKey(f.quote).includes(accountKey(f.value))) { refused.push(`${f.field}: the quote doesn't contain ${f.value}.`); continue; }
           const whole = f.field.endsWith("account") ? wholeAccount(d, f.value) : null;

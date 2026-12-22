@@ -86,6 +86,8 @@ export function makeRegisters(opts: { test?: TestRegister; fetch?: typeof fetch;
       try {
         banks ??= list("register-ais-lros", "name").then((r) => r.filter((x) => /Licen[cs]e|Deposit/i.test(x.type)).map((x) => x.v));
         const all = await banks;
+        // An empty or cut-off list must not read as "this bank is not licensed".
+        if (all.length < 100) { banks = undefined; return { kind: "bank", query: name, status: "unavailable", alerts: 0, register: "live" }; }
         const hit = all.find((b) => bankKey(b) === key);
         if (!hit) {
           const words = new Set(key.split(" ").filter((w) => w.length > 3 && w !== "BANK"));

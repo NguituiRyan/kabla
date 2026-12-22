@@ -31,7 +31,7 @@ const EN = {
   s_call: (p: any) => `You called ${p.phone}. They read out ${p.last4}.`,
   testReg: "test register", liveReg: "live register",
   roles: { invoice: "the invoice", order: "your order", message: "messages", earlier_invoice: "an earlier invoice", other: "another document" } as Record<string, string>,
-  photo: "Photo", failed: "The check stopped", retry: "Try again",
+  photo: "Photo", scanText: "code can read it", scanPhoto: "a picture, code can't read it", failed: "The check stopped", retry: "Try again",
 };
 export type Strings = typeof EN;
 const ZH: Strings = {
@@ -65,6 +65,6 @@ const ZH: Strings = {
   s_call: (p) => `你撥打了 ${p.phone}，對方讀出 ${p.last4}。`,
   testReg: "測試名冊", liveReg: "實時名冊",
   roles: { invoice: "發票", order: "你的訂單", message: "對話", earlier_invoice: "舊發票", other: "其他文件" },
-  photo: "照片", failed: "核對中斷了", retry: "再試一次",
+  photo: "照片", scanText: "程式可直接讀取", scanPhoto: "圖像，程式無法直接讀取", failed: "核對中斷了", retry: "再試一次",
 };
 export const STR: Record<Lang, Strings> = { en: EN, zh: ZH };

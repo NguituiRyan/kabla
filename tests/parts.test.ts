@@ -70,10 +70,11 @@ test("company register: found, not found and down are three different answers", 
 test("bank register: licensed, missing and down", async () => {
   const ok = (records: unknown[]) => reply(200, { header: { success: true }, result: { records } });
   const make = (f: (u: string) => Response) => makeRegisters({ test: undefined, fetch: (async (u: any) => f(String(u))) as typeof fetch });
-  const live = make((u) => (u.includes("scams") ? ok([{ alleged_name: "Hang Seng Bank, Limited", issue_date: new Date().toISOString().slice(0, 10) }]) : ok([{ name: "HANG SENG BANK, LIMITED", type: "Licensed Bank" }])));
+  const live = make((u) => (u.includes("scams") ? ok([{ alleged_name: "Hang Seng Bank, Limited", issue_date: new Date().toISOString().slice(0, 10) }]) : ok([{ name: "HANG SENG BANK, LIMITED", type: "Licensed Bank" }, ...Array.from({ length: 120 }, (_, i) => ({ name: `SAMPLE ${i} BANK`, type: "Licensed Bank" }))])));
   assert.deepEqual([(await live.bank("Hang Seng Bank Ltd")).status, (await live.bank("Hang Seng Bank Ltd")).alerts], ["licensed", 1]);
   assert.equal((await live.bank("Harbour Trust")).status, "not_on_register");
   assert.equal((await make(() => reply(503, "")).bank("Hang Seng Bank Ltd")).status, "unavailable");
+  assert.equal((await make(() => ok([{ name: "SAMPLE BANK", type: "Licensed Bank" }])).bank("Harbour Trust")).status, "unavailable", "a cut-off list proves nothing");
 });
 test("sample companies are answered from the test register and say so", async () => {
   const r = makeRegisters({ test: await testRegister(), fetch: (async () => { throw new Error("no network in this test"); }) as typeof fetch });

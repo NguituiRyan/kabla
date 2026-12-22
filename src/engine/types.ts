@@ -53,6 +53,8 @@ export type Entry =
   | { kind: "concern"; type: ConcernType; why: string; source: Source }
   | { kind: "hidden_text"; source: Source }
   | { kind: "stray_account"; value: string; source: Source }
+  /** Written by code before the model starts. text: it can read the paper. invoice: a PDF that calls itself an invoice, or a paper it can't read. */
+  | { kind: "scan"; doc: string; text: boolean; invoice: boolean; phones: string[] }
   | { kind: "book"; query: string; record: SupplierRecord | null }
   | { kind: "company"; query: string; status: "found" | "not_found" | "unavailable"; name?: string; name_zh?: string; reg_no?: string; incorporated?: string; register: "live" | "test" }
   | { kind: "bank"; query: string; status: "licensed" | "not_on_register" | "unavailable" | "not_hong_kong"; name?: string; alerts: number; register: "live" | "test" | "none" }
