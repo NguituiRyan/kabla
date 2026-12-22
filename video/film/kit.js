@@ -71,14 +71,14 @@ export function patch(map, area, y = 0.0052) {
   const [a, b, c, d] = onSheet(area), m = mesh(new THREE.PlaneGeometry(c - a, d - b), std(0xffffff, 0.86, 0, { map, bumpMap: cache.get("paper"), bumpScale: 0.1 }), (a + c) / 2, y, (b + d) / 2); m.rotation.x = -Math.PI / 2; m.castShadow = false; return m;
 }
 /** A pen line that draws itself. points = [[x, z], ...]. set(k) shows the first part. */
-export function pen(points, color, width = 0.012, y = 0.0075) {
+export function pen(points, color, width = 0.012, y = 0.0075, rough = 0.1) {
   const curve = new THREE.CatmullRomCurve3(points.map(([x, z]) => V(x, y, z))), n = 160, pos = [], idx = [], p = V(), d = V();
-  for (let i = 0; i <= n; i++) { curve.getPointAt(i / n, p); curve.getTangentAt(i / n, d); const s = width * (0.62 + 0.38 * Math.sin(Math.PI * clamp(i / n * 1.1)) + 0.1 * Math.sin(i * 0.7)); pos.push(p.x - d.z * s / 2, y, p.z + d.x * s / 2, p.x + d.z * s / 2, y, p.z - d.x * s / 2); if (i < n) idx.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2); }
+  for (let i = 0; i <= n; i++) { curve.getPointAt(i / n, p); curve.getTangentAt(i / n, d); const s = width * (0.62 + 0.38 * Math.sin(Math.PI * clamp(i / n * 1.1)) + rough * Math.sin(i * 0.7)); pos.push(p.x - d.z * s / 2, y, p.z + d.x * s / 2, p.x + d.z * s / 2, y, p.z - d.x * s / 2); if (i < n) idx.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2); }
   const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
   const m = mesh(g, std(color, 0.5, 0, { side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2 })); m.castShadow = false; m.set = (k) => { m.visible = k > 0; g.setDrawRange(0, Math.floor(clamp(k) * n) * 6); }; m.set(0); return m;
 }
 /** A pen tick: right. */
-export const check = (x, z, s, color, width = s * 0.2) => pen([[x - 0.5 * s, z + 0.04 * s], [x - 0.24 * s, z + 0.36 * s], [x - 0.17 * s, z + 0.4 * s], [x - 0.1 * s, z + 0.3 * s], [x + 0.14 * s, z - 0.16 * s], [x + 0.5 * s, z - 0.62 * s]], color, width);
+export const check = (x, z, s, color, width = s * 0.2) => pen([[x - 0.5 * s, z + 0.04 * s], [x - 0.24 * s, z + 0.36 * s], [x - 0.17 * s, z + 0.4 * s], [x - 0.1 * s, z + 0.3 * s], [x + 0.14 * s, z - 0.16 * s], [x + 0.5 * s, z - 0.62 * s]], color, width, undefined, 0);
 export function ring([x0, z0, x1, z1], color, pad = 0.05, width) { const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, rx = (x1 - x0) / 2 + pad, rz = (z1 - z0) / 2 + pad * 0.8, pts = []; for (let i = 0; i <= 26; i++) { const a = -2.5 + (i / 26) * Math.PI * 2.16, k = 1 + 0.05 * Math.sin(i * 0.9) + i * 0.0016, c = Math.cos(a), s = Math.sin(a), e = 0.62; pts.push([cx + rx * k * Math.sign(c) * Math.abs(c) ** e, cz + rz * k * Math.sign(s) * Math.abs(s) ** e]); } return pen(pts, color, width); }
 
 const fonts = {}; export async function loadFonts() { for (const w of [800, 600]) fonts[w] = new Font(await new TTFLoader().loadAsync(`assets/archivo-${w}.ttf`)); }
