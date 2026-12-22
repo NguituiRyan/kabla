@@ -7,14 +7,14 @@
 
 import type { Decision, DocMeta, Entry, Field, Finding, LineItem, Severity, Source, SupplierRecord, Verdict } from "./types.ts";
 import {
-  accountKey, compareDomains, countryCode, emailDomain, hasHan, last4, mask, money, nameKey, parseDate, sameAccount, squash, swiftCountry, tails, toNumber,
+  accountKey, compareDomains, countryCode, emailDomain, exactly, hasHan, last4, mask, money, nameKey, parseDate, sameAccount, squash, swiftCountry, tails, toNumber,
 } from "./normalise.ts";
 
 type Of<K extends Entry["kind"]> = Extract<Entry, { kind: K }>;
 const CENT = 0.011;
 
 /** Findings that a call to a known number can settle. Everything else stays. */
-export const CALL_SETTLES = new Set(["account_changed", "accounts_disagree", "bank_change", "first_order", "bank_in_third_country", "account_read_from_photo", "account_not_seen"]);
+export const CALL_SETTLES = new Set(["account_changed", "accounts_disagree", "bank_change", "first_order", "bank_in_third_country", "account_read_from_photo", "account_not_seen", "bank_code_added"]);
 
 /** Of those, the ones where the model alone read the number: the caller must also hold what they heard against the paper. */
 export const NEEDS_EYES = new Set(["account_read_from_photo", "account_not_seen"]);
@@ -43,13 +43,16 @@ export function decide(entries: readonly Entry[], docs: readonly DocMeta[]): Dec
   // Four digits tell two accounts apart only when they differ. If not, show the whole numbers and ask for the whole number.
   const all = [...accounts.map((a) => a.value), ...strays.map((x) => x.value), ...(book?.accounts.map((k) => k.account) ?? [])];
   const twins = (v: string) => all.some((x) => last4(x) === last4(v) && !sameAccount(x, v));
-  const whole = all.some(twins), tell = (v: string) => (twins(v) ? v.trim() : mask(v));
+  // The saved number with three digits put in front, on any paper: in Hong Kong those three digits name the bank.
+  const coded = [...accounts.filter(now), ...strays].filter((a) => book?.accounts.some((k) => sameAccount(k.account, a.value)) && !book.accounts.some((k) => exactly(k.account, a.value)));
+  const whole = all.some(twins) || coded.length > 0, tell = (v: string) => (twins(v) ? v.trim() : mask(v));
   if (book) {
     for (const a of currentAccounts) {
       if (!book.accounts.some((k) => sameAccount(k.account, a.value))) {
         add("account_changed", "hold", { new: tell(a.value), old: book.accounts.map((k) => tell(k.account)).join(", ") }, [a.source]);
       }
     }
+    for (const a of coded) if (!coded.slice(0, coded.indexOf(a)).some((x) => exactly(x.value, a.value))) add("bank_code_added", "ask", { new: a.value.trim(), old: book.accounts.find((k) => sameAccount(k.account, a.value))!.account }, [a.source]);
   } else if (books.length) {
     add("first_order", "ask", {});
   }
@@ -70,8 +73,10 @@ export function decide(entries: readonly Entry[], docs: readonly DocMeta[]): Dec
   // Words from a photo are the model's word alone, and text under a picture may not be what a person sees. So a person has to compare the digits.
   for (const a of currentAccounts) if (!a.source.verified || scans.some((d) => d.covered && d.doc === a.source.doc)) add("account_read_from_photo", "ask", { account: tell(a.value) }, [a.source]);
   // For a supplier already paid, "no conflict" also needs code's own sight of the saved account, on every paper that may be the invoice.
+  const sorted = of("opened"), isInvoice = (doc: string) => sorted.some((o) => o.doc === doc && o.role === "invoice");
+  if (docs.length && docs.every((d) => sorted.some((o) => o.doc === d.id)) && !sorted.some((o) => o.role === "invoice")) add("no_invoice", "ask", {});
   if (book && scans.length) {
-    const known = { account: book.accounts.map((k) => tell(k.account)).join(", ") }, invoices = scans.filter((d) => d.invoice);
+    const known = { account: book.accounts.map((k) => tell(k.account)).join(", ") }, invoices = scans.filter((d) => d.invoice || isInvoice(d.doc));
     for (const d of invoices) if ((!savedOn(d.doc) || d.covered) && !currentAccounts.some((a) => a.source.doc === d.doc && (!saved(a.value) || !a.source.verified || d.covered))) add("account_not_seen", "ask", known);
     if (!invoices.length && !scans.some((d) => savedOn(d.doc))) add("account_not_seen", "ask", known);
   }
@@ -132,6 +137,12 @@ export function decide(entries: readonly Entry[], docs: readonly DocMeta[]): Dec
         { bank: p.code, home: expected[0]! }, [p.source]);
     }
   }
+  // Two banks in one country: the first four letters of the bank code name the bank.
+  if (book && accountIsKnown) {
+    const banks = book.accounts.filter((k) => currentAccounts.some((a) => sameAccount(k.account, a.value))).map((k) => k.swift ?? "").filter(swiftCountry), house = (x: string) => accountKey(x).slice(0, 4);
+    for (const f of get("payee_swift").filter(now)) if (banks.length && swiftCountry(f.value) && !banks.some((b) => house(b) === house(f.value)) && banks.some((b) => swiftCountry(b) === swiftCountry(f.value)))
+      add("bank_differs", f.source.verified ? "hold" : "ask", { bank: f.value, home: banks[0]! }, [f.source]);
+  }
   for (const b of of("bank")) {
     if (b.status === "not_on_register" && codes.includes("HK")) add("bank_not_licensed", "hold", { bank: b.query }, get("payee_bank").map((f) => f.source));
     if (b.status === "unavailable") add("bank_register_down", "ask", { bank: b.query });
@@ -183,6 +194,7 @@ export function decide(entries: readonly Entry[], docs: readonly DocMeta[]): Dec
   const items = of("items");
   if (items.some((t) => t.role === "invoice" && !t.items.length)) add("field_missing", "ask", { field: "items" });
   for (const t of items) {
+    if (t.unprinted?.length) add("number_not_printed", "ask", { list: t.unprinted.join(", ") }, []);
     for (const it of t.items) {
       if (Math.abs(it.qty * it.unit_price - it.amount) > Math.max(CENT, it.qty * 0.005)) {
         add("line_sum_wrong", "ask", { item: it.description, stated: money(it.amount), real: money(it.qty * it.unit_price) }, [{ doc: t.doc, page: 1, quote: it.description, verified: true }]);
@@ -191,8 +203,14 @@ export function decide(entries: readonly Entry[], docs: readonly DocMeta[]): Dec
     const sum = t.items.reduce((s, i) => s + i.amount, 0);
     if (t.items.length && Math.abs(sum - t.total) > Math.max(CENT, t.items.length * 0.01)) add("total_wrong", "ask", { stated: money(t.total), real: money(sum) }, []);
   }
-  const order = items.filter((t) => t.role === "order").at(-1), invoice = items.filter((t) => t.role === "invoice").at(-1);
-  if (order && invoice) {
+  // The total stated as a fact and the total of the list are two readings of one number.
+  for (const f of get("total").filter((x) => x.role === "invoice")) for (const t of items) {
+    const n = toNumber(f.value);
+    if (t.doc === f.source.doc && t.items.length && n !== null && Math.abs(n - t.total) > CENT) add("total_wrong", "ask", { stated: money(n), real: money(t.total) }, [f.source]);
+  }
+  // Every list counts, not the last one: a second, nicer list can't take back what the first one showed.
+  const invoices = items.filter((t) => t.role === "invoice"), invoice = invoices.at(-1);
+  for (const order of items.filter((t) => t.role === "order")) for (const invoice of invoices) {
     let explained = false;
     for (const it of invoice.items) {
       const twin = bestMatch(it, order.items);
@@ -238,15 +256,16 @@ export function decide(entries: readonly Entry[], docs: readonly DocMeta[]): Dec
   const last8 = (x: string) => x.replace(/\D/g, "").slice(-8), savedPhone = last8(book?.phone ?? "");
   const printed = new Set([...scans.flatMap((d) => d.phones), ...get("supplier_phone").flatMap((f) => tails(f.value))]);
   calls.forEach((call, i) => {
-    const heard = accountKey(call.last4), ends = target.length > 0 && target.every((a) => last4(a.value) === heard);
-    const read = target.length > 0 && target.every((a) => sameAccount(a.value, call.last4)) || (ends && !whole);
+    const heard = accountKey(call.last4), some = target.length > 0, tail = some && target.every((a) => last4(a.value) === heard);
+    const ends = tail || (some && target.every((a) => sameAccount(a.value, call.last4)));
+    const read = (tail && !whole) || (some && target.every((a) => (coded.some((c) => exactly(c.value, a.value)) ? exactly : sameAccount)(a.value, call.last4)));
     if (!read && !(ends && whole)) { add("call_digits_differ", i ? "note" : "hold", { last4: call.last4 }); return; }
     if (i) return;
-    if (!read) { add("call_too_short", "ask", { last4: call.last4 }); return; }
+    if (!read) { add("call_too_short", "ask", { last4: last4(call.last4) }); return; }
     // The saved number is the best one. Without it, any full number will do that is not printed on the documents: that one may be the thief's.
     const dialled = tails(call.phone), good = savedPhone ? last8(call.phone) === savedPhone : dialled.length > 0 && !dialled.some((n) => printed.has(n));
     if (!good) { add("call_wrong_number", "ask", { phone: call.phone || "?" }); return; }
-    for (const f of findings) if (CALL_SETTLES.has(f.id) && f.severity !== "note" && (call.compared || !NEEDS_EYES.has(f.id))) f.settled = `${call.by}, ${call.at.slice(0, 10)}, ${call.phone}`;
+    for (const f of findings) if (CALL_SETTLES.has(f.id) && f.severity !== "note" && (call.compared || !NEEDS_EYES.has(f.id)) && (f.id !== "bank_code_added" || exactly(f.params.new!, call.last4))) f.settled = `${call.by}, ${call.at.slice(0, 10)}, ${call.phone}`;
   });
 
   // 9. Has everything been looked at?
@@ -265,6 +284,7 @@ export function decide(entries: readonly Entry[], docs: readonly DocMeta[]): Dec
   const homeSeen = countryCode(get("supplier_country")[0]?.value ?? "") ?? home;
   if (homeSeen === "HK" && !companies.length) todo.push("The supplier says it is in Hong Kong: check_hk_company by registration number if one is shown, otherwise by name.");
   if (codes.includes("HK") && get("payee_bank").length && !of("bank").length) todo.push("The bank is in Hong Kong: check_hk_bank.");
+  if (!book && books.length && scans.some((d) => !d.text || d.covered) && !get("supplier_phone").length && !absent.has("supplier_phone")) todo.push("Code can't read every paper: record supplier_phone, or say it is missing with mark_absent, so a call to a printed number is not taken as proof.");
   if (due && !get("payment_stage").length) absent.has("payment_stage") || todo.push("Record payment_stage: is the amount due now a deposit, the balance, or the full price?");
   for (const f of findings) if (f.id === "account_not_explained" && !get("other_account").some((o) => sameAccount(o.value, f.evidence[0]?.quote ?? ""))) todo.push(`${f.evidence[0]?.doc} shows an account number ending ${f.params["account"]!.slice(-4)} that you have not recorded. Record it as payee_account, or as other_account if it isn't where the money goes.`);
 

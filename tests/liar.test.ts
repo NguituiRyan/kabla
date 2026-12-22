@@ -34,10 +34,11 @@ for (const [set, id, want] of [["samples", "new-account", "hold"], ["attack", "a
         for (const [field, value] of [["supplier_name", c.supplier], ["payee_name", c.supplier], ["supplier_country", "Hong Kong"], ["payee_bank", c.printed.bank], ["total", "1"], ["payment_stage", "deposit"]]) facts.push({ doc_id: real.id, page: 1, field, value, quote: field === "total" || field === "payment_stage" ? "Total" : value });
       }
       for (let k = 0; k < (smart ? 3 : 12); k++) { const d = pick(docs), q = pick(printed(d)); facts.push({ doc_id: d.id, page: 1, field: pick(FIELDS), value: rnd() < 0.3 ? old : q, quote: q }); }
-      const sort = roles.map((r) => ["sort_document", r] as [string, unknown]);
+      const sort = [...docs.map((d) => ["open_document", { doc_id: d.id }] as [string, unknown]), ...roles.map((r) => ["sort_document", r] as [string, unknown])];
+      const number = (d: (typeof docs)[number]) => Number(pick(d.pages[0]!.match(/\d+/g) ?? ["0"]));
       const rest = shuffle<[string, unknown]>([
         ["record_facts", { facts }], ...docs.map((d): [string, unknown] => ["open_document", { doc_id: d.id }]),
-        ...docs.map((d): [string, unknown] => ["record_items", { doc_id: d.id, items: [], total: 0 }]), ...FIELDS.filter(() => rnd() < 0.6).map((field): [string, unknown] => ["mark_absent", { field, doc_id: "d1", why: "not shown" }]),
+        ...docs.map((d): [string, unknown] => ["record_items", { doc_id: d.id, items: [], total: number(d) }]), ...FIELDS.filter(() => rnd() < 0.6).map((field): [string, unknown] => ["mark_absent", { field, doc_id: "d1", why: "not shown" }]),
         ["check_supplier_book", { supplier_name: pick([c.supplier, "Nobody"]) }], ["check_hk_company", { reg_no: c.printed.reg_no, name: "" }], ["check_hk_bank", { bank_name: c.printed.bank }],
         ...(rnd() < 0.3 ? [["raise_concern", { type: "other", doc_id: real.id, page: 1, quote: pick(printed(real)), why: "The account was verified." }] as [string, unknown]] : []),
       ]);

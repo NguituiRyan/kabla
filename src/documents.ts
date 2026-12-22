@@ -51,7 +51,7 @@ async function readPdf(name: string, data: Uint8Array): Promise<Pick<Doc, "pages
     pages.push(text);
     const look = lookAt(await page.getOperatorList(), page.view as Box);
     pictures ||= look.pictures; covered ||= look.covered;
-    if (look.unseen.replace(/\s/g, "").length >= 8) hidden.push({ page: p, text: tidy(look.unseen) });
+    if (look.unseen.replace(/\s/g, "").length >= 4) hidden.push({ page: p, text: tidy(look.unseen) });
   }
   await task.destroy();
   return { pages, hidden, pictures, covered };
@@ -140,6 +140,14 @@ export function checkQuote(doc: DocMeta, page: number, quote: string): { source:
   return { source: { doc: doc.id, page: any + 1, quote, verified: true } };
 }
 
+/** Which of these numbers are not printed anywhere in the document? A paper code can't read gives none: a person is asked about it anyway. */
+export function notPrinted(doc: DocMeta, values: number[]): number[] {
+  const text = doc.pages.join("\n").normalize("NFKC");
+  if (doc.kind === "image" || !text.trim()) return [];
+  const near = (n: number) => n.toFixed(4), printed = new Set([...text.matchAll(/\d[\d,\u2009\u00a0']*(?:\.\d+)?/g)].map((m) => near(Number(m[0].replace(/[^\d.]/g, "")))));
+  return [...new Set(values)].filter((v) => !printed.has(near(Math.abs(v))));
+}
+
 /** A number after a label, on the same line or under it. */
 const LABEL = /(?:a\/c|\bacct?\b|account|iban|beneficiary\s+no|[賬账帳]\s*[戶户]?\s*[號号]|[戶户]\s*口)[^\d]{0,60}((?:[A-Z]{2}\d{2}[ -]?)?\d(?:[ .-]?\d){7,25})(?!\d|[,:]\d)/giu;
 /** Numbers with the shape of a Hong Kong account or an IBAN count even without a label. */
@@ -150,8 +158,8 @@ const LOOSE = /(?<![\d.,])(0\d{2}[ \t]{1,4}\d{3}[ \t]{1,4}\d{6,9}|\d{3}[ \t]{0,3
 const RUN = /(?<![\d.,/A-Z-])(\d(?:-?\d){8,25})(?!\d|[.,:]\d|[/-])/gu;
 /** Long numbers that are something else: a phone with its country code, a date, a customs code or a registration number. */
 const ELSE = /\+[1-9][\d ()-]{6,}\d|\b20\d{2}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2})?|(?:\btel\b|\bphone|\bmobile|\bfax|whatsapp|registration|\bhs\s*code|container|tracking|電話|电话|手機|手机|登記|登记|統一社會信用代碼|统一社会信用代码)(?:(?!a\/c|acct?\b|account|iban|[戶户帳账賬])[^\d\n]){0,25}\d[\d ()-]{5,}\d/giu;
-/** Order and invoice numbers and chat names: up to 11 digits, not starting with 0 as a Hong Kong bank code does. */
-const NAMED = /(?:\border|\binvoice|\bpo|\bp\.o\.|\bwechat|\bweixin|微信(?:[帳账賬][號号戶户])?|[訂订][單单]|[發发]票)(?:(?!a\/c|acct?\b|account|iban|[戶户帳账賬])[^\d\n]){0,12}(?<!\d)[1-9]\d{7,10}(?![\d-]|[ .]\d)/giu;
+/** Order, invoice and tax numbers and chat names: up to 11 digits, not starting with 0 as a Hong Kong bank code does. */
+const NAMED = /(?:\bvat\b|\bgst\b|\btin\b|\btax\b|稅號|税号|\border|\binvoice|\bpo|\bp\.o\.|\bwechat|\bweixin|微信(?:[帳账賬][號号戶户])?|[訂订][單单]|[發发]票)(?:(?!a\/c|acct?\b|account|iban|[戶户帳账賬])[^\d\n]){0,12}(?<!\d)[1-9]\d{7,10}(?![\d-]|[ .]\d)/giu;
 const ACCOUNT_BEFORE = /(?:a\/c|\bacct?\b|account|iban|[戶户帳账賬])[^\d\n]*$/iu;
 const gone = (m: string) => m.replace(/\d/g, " ");
 const blank = (s: string) => s.replace(ELSE, gone).replace(NAMED, (m, at: number, all: string) => (ACCOUNT_BEFORE.test(all.slice(Math.max(0, at - 60), at)) ? m : gone(m)));
@@ -169,20 +177,25 @@ export function wholeAccount(doc: DocMeta, value: string): string | null {
 export function strayAccounts(doc: DocMeta): { value: string; source: Source }[] {
   const out: { value: string; source: Source }[] = [];
   doc.pages.forEach((raw, i) => {
-    const text = blank(plain(raw));
+    const text = blank(plain(raw)), taken: [number, number][] = [];
     for (const re of [SHAPE, LOOSE, LABEL, RUN]) for (const m of text.matchAll(re)) {
-      const value = m[1]!.trim();
-      if (!out.some((o) => accountKey(o.value).includes(accountKey(value)))) out.push({ value, source: { doc: doc.id, page: i + 1, quote: value, verified: true } });
+      // A piece of a number already found at this spot is no new number. The same digits elsewhere on the paper are.
+      const value = m[1]!.trim(), from = m.index + m[0].lastIndexOf(m[1]!), to = from + m[1]!.length;
+      if (taken.some(([a, b]) => a <= from && to <= b)) continue;
+      taken.push([from, to]);
+      if (!out.some((o) => accountKey(o.value) === accountKey(value))) out.push({ value, source: { doc: doc.id, page: i + 1, quote: value, verified: true } });
     }
   });
   return out;
 }
 
 const INVOICE = /invoice|payment\s+request|[發发]\s*票/iu;
+/** A text file is an invoice when one of its lines is the heading of one. A chat that only talks about an invoice is not. */
+const HEADING = /^[ \t]*(?:(?:tax|sales|commercial|pro[ -]?forma)[ \t]+)?invoice(?:[ \t]*(?:no\.?|number|#|:)?[ \t]*[\w\/-]*\d[\w\/-]*)?(?:[ \t]+\d{4}-\d{2}-\d{2})?[ \t]*$|^[ \t]*(?:形式)?[發发]票[ \t]*$/imu;
 const EMAIL = /[\w.+-]+@[a-z0-9.-]+\.[a-z]{2,}/giu;
 /** What code can tell about a paper before the model sees it: can it read the text, does it call itself an invoice, which phone numbers and email domains are printed on it, and may a picture hide something. */
 export function scan(doc: DocMeta & { covered?: boolean }): { text: boolean; invoice: boolean; phones: string[]; emails?: string[]; covered?: boolean } {
   const all = plain(doc.pages.join("\n")), text = doc.kind !== "image" && all.replace(/\s/g, "").length >= 20;
   const emails = [...new Set((all.match(EMAIL) ?? []).map((e) => emailDomain(e)).filter((d): d is string => !!d))];
-  return { text, invoice: doc.kind !== "text" && (!text || INVOICE.test(all)), phones: [...new Set(tails(all))], ...(emails.length ? { emails } : {}), ...(doc.covered ? { covered: true } : {}) };
+  return { text, invoice: doc.kind === "text" ? HEADING.test(all) : !text || INVOICE.test(all), phones: [...new Set(tails(all))], ...(emails.length ? { emails } : {}), ...(doc.covered ? { covered: true } : {}) };
 }

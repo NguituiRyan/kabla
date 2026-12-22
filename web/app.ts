@@ -2,7 +2,7 @@
 // The verdict is never taken from the recording: the engine works it out here from the log lines.
 import { CALL_SETTLES, decide, NEEDS_EYES } from "../src/engine/decide.ts";
 import { letter, type LetterLang } from "../src/engine/letter.ts";
-import { mask, money, sameAccount } from "../src/engine/normalise.ts";
+import { exactly, mask, money } from "../src/engine/normalise.ts";
 import { say, VERDICT, type Lang } from "../src/engine/text.ts";
 import type { Decision, Entry, Finding, SupplierRecord } from "../src/engine/types.ts";
 import { STR, type Strings } from "./strings.ts";
@@ -193,8 +193,9 @@ function remember(c: Check, d: Decision): Child {
   // An account goes into the book only when nothing about it is open, and a new supplier only with the number that was called.
   if (d.findings.some((f) => !f.settled && f.severity !== "note" && CALL_SETTLES.has(f.id)) || !(old?.phone || phoned)) return null;
   return el("button", { type: "button", onclick: async () => {
-    const today = new Date().toLocaleDateString("sv"), before = old?.accounts.find((a) => sameAccount(a.account, fact(c, "payee_account")));
-    const acct = { account: fact(c, "payee_account"), bank: fact(c, "payee_bank"), payee: fact(c, "payee_name"), confirmed: phoned ? today : before?.confirmed ?? "", swift: fact(c, "payee_swift") };
+    const today = new Date().toLocaleDateString("sv"), before = old?.accounts.find((a) => exactly(a.account, fact(c, "payee_account")));
+    // An account already in the book keeps its payee and bank: an open question on this invoice must not become the trusted record.
+    const acct = before ? { ...before, confirmed: phoned ? today : before.confirmed } : { account: fact(c, "payee_account"), bank: fact(c, "payee_bank"), payee: fact(c, "payee_name"), confirmed: phoned ? today : "", swift: fact(c, "payee_swift") };
     const record: SupplierRecord = old
       ? { ...old, phone: old.phone || phoned || "", accounts: [...old.accounts.filter((a) => a !== before), acct], paid_invoices: [...new Set([...old.paid_invoices, fact(c, "invoice_no")])] }
       : { name: fact(c, "supplier_name"), aliases: [fact(c, "supplier_name_zh")].filter(Boolean), country: fact(c, "supplier_country"), accounts: [acct], phone: phoned ?? "", emails: [fact(c, "supplier_email")].filter(Boolean), paid_invoices: [fact(c, "invoice_no")] };
@@ -203,6 +204,8 @@ function remember(c: Check, d: Decision): Child {
   } }, s.remember);
 }
 
+/** A whole account number read out on the phone is not shown again in full. */
+const heard = (x: string) => (x.length > 4 ? mask(x) : x);
 function steps(c: Check): HTMLElement[] {
   const s = t(), name = (id: string) => c.papers.find((p) => p.id === id)?.name ?? id, out: { text: string; kind: string; reg?: string }[] = [];
   const facts = new Map<string, { at: number; n: number }>();
@@ -216,7 +219,7 @@ function steps(c: Check): HTMLElement[] {
     if (e.kind === "book" && !out.some((o) => o.text === s.s_book({ name: e.record?.name }))) out.push({ text: s.s_book({ name: e.record?.name }), kind: "look" });
     if (e.kind === "company") out.push({ text: s.s_company({ found: e.status === "found" ? e.name : "", since: e.incorporated, down: e.status === "unavailable", query: e.query }), kind: "look", reg: e.register });
     if (e.kind === "bank") out.push({ text: s.s_bank({ ok: e.status === "licensed", found: e.name, down: e.status === "unavailable", query: e.query }), kind: "look", reg: e.register });
-    if (e.kind === "call") out.push({ text: s.s_call({ phone: e.phone, last4: e.last4 }), kind: "you" });
+    if (e.kind === "call") out.push({ text: s.s_call({ phone: e.phone, last4: heard(e.last4) }), kind: "you" });
   }
   return out.map((x) => el(`li.${x.kind}`, {}, x.text, x.reg ? el("small", {}, x.reg === "test" ? s.testReg : s.liveReg) : null));
 }
@@ -237,7 +240,7 @@ async function firstBroken(lines: Line[]): Promise<number | null> {
 }
 function log(c: Check): HTMLElement {
   const s = t();
-  const brief = (e: Entry): string => e.kind === "fact" ? `${s.fields[e.field]}: ${e.field.endsWith("account") ? mask(e.value) : e.value}` : e.kind === "items" ? `${e.items.length} × ${money(e.total)}` : e.kind === "opened" ? `${e.doc}: ${s.roles[e.role]}` : e.kind === "concern" ? e.source.quote : e.kind === "hidden_text" ? e.source.quote : e.kind === "stray_account" ? mask(e.value) : e.kind === "absent" ? s.fields[e.field] : e.kind === "call" ? `${e.phone} ${e.last4}` : e.kind === "book" ? e.record?.name ?? "-" : e.kind === "scan" ? `${e.doc}: ${e.text ? s.scanText : s.scanPhoto}` : `${e.query}: ${e.status}`;
+  const brief = (e: Entry): string => e.kind === "fact" ? `${s.fields[e.field]}: ${e.field.endsWith("account") ? mask(e.value) : e.value}` : e.kind === "items" ? `${e.items.length} × ${money(e.total)}` : e.kind === "opened" ? `${e.doc}: ${s.roles[e.role]}` : e.kind === "concern" ? e.source.quote : e.kind === "hidden_text" ? e.source.quote : e.kind === "stray_account" ? mask(e.value) : e.kind === "absent" ? s.fields[e.field] : e.kind === "call" ? `${e.phone} ${heard(e.last4)}` : e.kind === "book" ? e.record?.name ?? "-" : e.kind === "scan" ? `${e.doc}: ${e.text ? s.scanText : s.scanPhoto}` : `${e.query}: ${e.status}`;
   return el("details.log", {}, el("summary", {}, `${s.log} (${c.lines.length})`), el("p.small", {}, s.logNote),
     el("p", {}, el("button", { type: "button", onclick: async () => { const b = await firstBroken(c.lines); c.seal = b === null ? s.sealed(String(c.lines.length)) : s.broken(String(b)); drawResult(); } }, s.verify), " ", el("span", { role: "status" }, c.seal)),
     el("div.scroll", {}, el("table", {}, ...c.lines.map((l) => el("tr", {}, el("td", {}, String(l.n)), el("td", {}, s.who[l.by] ?? l.by), el("td", {}, s.kinds[l.entry.kind]), el("td", {}, brief(l.entry)), el("td.hash", {}, l.hash.slice(0, 8)))))));

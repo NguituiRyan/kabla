@@ -26,6 +26,10 @@ export function makeServer(o: { dist: string; book: Book; client: () => Pick<Ant
   async function check(req: IncomingMessage, res: ServerResponse) {
     if (!o.hasKey) throw new Bad("Add your Claude API key to the .env file first (ANTHROPIC_API_KEY).");
     if (busy >= 2) throw new Bad("Two checks are already running. Wait for one to finish.");
+    busy++; // from here on, so uploads that arrive together can't all slip past the limit
+    try { await started(req, res); } finally { busy--; }
+  }
+  async function started(req: IncomingMessage, res: ServerResponse) {
     const b = await body(req); let docs: Doc[], book: SupplierRecord[], registers;
     if (typeof b.sample === "string") {
       const c = (await listCases("samples")).find((x) => x.id === b.sample); if (!c) throw new Bad("There is no such sample.");
@@ -38,12 +42,11 @@ export function makeServer(o: { dist: string; book: Book; client: () => Pick<Ant
     const stop = new AbortController(); res.on("close", () => stop.abort());
     res.writeHead(200, { "content-type": "application/x-ndjson", "cache-control": "no-store" });
     const send = (x: unknown) => { if (!res.writableEnded) res.write(JSON.stringify(x) + "\n"); };
-    busy++;
     try {
       const r = await runCheck({ docs, book, registers, client: o.client(), signal: stop.signal, onEvent: (e) => { if (e.type === "log" || e.type === "problem") send(e); } });
       send({ type: "end", finished: r.finished, usd: r.usage.usd, ms: r.ms });
     } catch (e) { console.error(e); send({ type: "problem", message: "Something went wrong on this computer. See the terminal." }); }
-    finally { busy--; res.end(); }
+    finally { res.end(); }
   }
   return createServer(async (req, res) => {
     try {

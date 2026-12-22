@@ -18,14 +18,15 @@ export function nameKey(raw: string): string {
 
 export const accountKey = (raw: string) => raw.normalize("NFKC").toUpperCase().replace(/[^A-Z0-9]/g, "");
 
-/** Same account even when one document adds the three-digit Hong Kong bank code in front. */
+/** The same number, or the same with a three-digit Hong Kong bank code in front. "Exactly" tells the two apart: the code in front may name another bank. */
 export function sameAccount(a: string, b: string): boolean {
   const x = accountKey(a), y = accountKey(b);
   if (!x || !y) return false;
   if (x === y) return true;
   const [short, long] = x.length < y.length ? [x, y] : [y, x];
-  return short.length >= 9 && long.length - short.length === 3 && long.endsWith(short);
+  return short.length >= 9 && long.length - short.length === 3 && long.endsWith(short) && /^\d{3}/.test(long);
 }
+export const exactly = (a: string, b: string) => accountKey(a) === accountKey(b);
 
 export const last4 = (account: string) => accountKey(account).slice(-4);
 export const mask = (account: string) => "•••• " + last4(account);

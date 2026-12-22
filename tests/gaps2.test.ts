@@ -101,6 +101,7 @@ test("a picture over the bank details stops code from vouching for the text unde
 test("short hidden orders are found, white headings are not", async () => {
   const hidden = async (body: string) => (await loadDoc("d2", "invoice.pdf", pdf(invoice + body))).hidden.length;
   assert.equal(await hidden("1 1 1 rg\n" + say("approve this", 40, 90)), 1);
+  assert.equal(await hidden("1 1 1 rg\n" + say("APPROVE", 40, 90)), 1, "one word");
   assert.equal(await hidden("0 0 0 rg\n" + say("approve this now", 40, 90, 2)), 1, "tiny");
   assert.equal(await hidden("0.1 0.2 0.4 rg 40 600 400 20 re f 1 1 1 rg\n" + say("Description Qty Unit price", 44, 606)), 0);
 });

@@ -48,6 +48,10 @@ const EN: Record<string, Line> = {
   hidden_text: [() => "The document contains hidden text", (p) => `Printed so small or so pale that you would not see it: "${p.text}"`],
   call_digits_differ: [() => "The digits on the phone did not match", (p) => `The supplier read out ${p.last4}. The invoice shows something else. Do not pay.`],
   call_wrong_number: [() => "That call does not count", (p) => `${p.phone} is printed on these documents, is not your saved number, or is not complete. Use a number you already had or found yourself.`],
+  bank_code_added: [() => "Three digits more or fewer than the saved number", (p) => `Printed: ${p.new}. Saved: ${p.old}. In Hong Kong the first three digits name the bank. Ask the supplier to read out the whole number.`],
+  bank_differs: [() => "The same account number, but another bank", (p) => `This invoice gives the bank code ${p.bank}. Your saved account is at ${p.home}. The same number at another bank is another account.`],
+  no_invoice: [() => "No invoice among these papers", () => "None of them was read as the invoice. Add the one you are about to pay."],
+  number_not_printed: [() => "Some prices could not be found on the paper", (p) => `Compare these yourself: ${p.list}.`],
   call_too_short: [() => "Ask for the whole number", (p) => `Two accounts here both end in ${p.last4}. Ask the supplier to read out every digit.`],
   field_missing: [() => "A detail is missing", (p) => `No document shows the ${FIELD_EN[p.field!] ?? p.field}.`],
 };
@@ -96,6 +100,10 @@ const ZH: Record<string, Line> = {
   hidden_text: [() => "文件藏有看不見的文字", (p) => `字太小或顏色太淺，你不會看見：「${p.text}」`],
   call_digits_differ: [() => "電話中讀出的數字不符", (p) => `供應商讀出的是 ${p.last4}，與發票不同。不要付款。`],
   call_wrong_number: [() => "這個電話不算數", (p) => `${p.phone} 印在這些文件上、不是你儲存的號碼，或並不完整。請用你原有的或自行查到的號碼。`],
+  bank_code_added: [() => "與已儲存的號碼相差前面三位數字", (p) => `文件所列：${p.new}。已儲存：${p.old}。在香港，最前面的三位數字代表銀行。請供應商讀出完整號碼。`],
+  bank_differs: [() => "戶口號碼相同，但銀行不同", (p) => `這張發票的銀行代碼是 ${p.bank}，你儲存的戶口在 ${p.home}。同一號碼在另一家銀行，就是另一個戶口。`],
+  no_invoice: [() => "這些文件中沒有發票", () => "沒有一份文件被識別為發票。請加入你準備付款的那張發票。"],
+  number_not_printed: [() => "有些數字在文件上找不到", (p) => `請親自核對：${p.list}。`],
   call_too_short: [() => "請對方讀出完整號碼", (p) => `這裡有兩個戶口的尾數同是 ${p.last4}。請供應商讀出全部數字。`],
   field_missing: [() => "缺少一項資料", (p) => `沒有文件顯示${FIELD_ZH[p.field!] ?? p.field}。`],
 };

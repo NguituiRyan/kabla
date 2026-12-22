@@ -41,3 +41,13 @@ test("a check that the model walks away from ends unfinished", async () => {
   assert.equal(rows.at(-1).type, "end"); assert.equal(rows.at(-1).finished, false); assert.ok(rows.some((x) => x.type === "problem"));
   assert.equal((await post("/api/check", { files: [{ name: "a.exe", data: "AAAA" }] })).status, 400);
 });
+test("uploads that arrive together can't slip past the limit of two", async () => {
+  const slow = () => new Promise<{ code: number; text: string }>((ok, no) => {
+    const u = new URL(base), body = JSON.stringify({ files: [{ name: "a.txt", data: Buffer.from("INVOICE").toString("base64") }] });
+    const q = request({ host: u.hostname, port: u.port, path: "/api/check", method: "POST", headers: { "content-type": "application/json", "content-length": body.length } }, (r) => { let text = ""; r.on("data", (d) => (text += d)).on("end", () => ok({ code: r.statusCode!, text })); });
+    q.on("error", no); q.write(body.slice(0, 5)); setTimeout(() => q.end(body.slice(5)), 300); // the rest comes when all three have knocked
+  });
+  const all = await Promise.all([slow(), slow(), slow()]);
+  assert.deepEqual(all.map((r) => r.code).sort(), [200, 200, 400]); assert.match(all.find((r) => r.code === 400)!.text, /already running/);
+  assert.equal((await slow()).code, 200, "the places are free again");
+});

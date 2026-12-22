@@ -55,9 +55,18 @@ test("a cut-off answer runs no tools and is incomplete", async () => {
   assert.equal(r.decision.verdict, "incomplete"); assert.match(r.problem!, /max_tokens/); assert.ok(!r.ledger.entries.some((e) => e.kind === "opened"));
 });
 test("an invented quote is refused", async () => {
-  const s = script([[["sort_document", { doc_id: "d1", role: "invoice" }], ["record_facts", { facts: [f("payee_account", "012-447-118836")] }]]]);
+  const s = script([[["open_document", { doc_id: "d1" }], ["sort_document", { doc_id: "d1", role: "invoice" }], ["record_facts", { facts: [f("payee_account", "012-447-118836")] }]]]);
   const r = await go(await text("d1", "invoice.txt", INVOICE("012-866-150631")), s, { maxTurns: 1 });
   assert.ok(!r.ledger.entries.some((e) => e.kind === "fact"));
+});
+test("a paper has to be opened before it is sorted, and a price that isn't printed gets one second look", async () => {
+  const doc = await text("d1", "invoice.txt", INVOICE("012-447-118836")), list = (unit_price: number) => ["record_items", { doc_id: "d1", items: [{ description: "LED panel", qty: 10, unit_price, amount: 50 }], total: 50 }] as Call;
+  const blind = await go(doc, script([[["sort_document", { doc_id: "d1", role: "invoice" }]]]), { maxTurns: 1 });
+  assert.ok(!blind.ledger.entries.some((e) => e.kind === "opened"));
+  const start: Call[] = [["open_document", { doc_id: "d1" }], ["sort_document", { doc_id: "d1", role: "invoice" }]], items = (r: typeof blind) => r.ledger.entries.filter((e) => e.kind === "items");
+  assert.equal(items(await go(doc, script([[...start, list(4)]]), { maxTurns: 1 })).length, 0);
+  assert.deepEqual(items(await go(doc, script([[...start, list(4), list(5)]]), { maxTurns: 1 })).map((e) => e.unprinted), [undefined]);
+  assert.deepEqual(items(await go(doc, script([[...start, list(4), list(4)]]), { maxTurns: 1 })).map((e) => e.unprinted), [[4]]);
 });
 test("code finds the changed account even if the model looks up the wrong supplier", async () => {
   const t = steps("012-866-150631"); t[1]!.find((c) => c[0] === "check_supplier_book")![1]["supplier_name"] = "Somebody Else Limited";

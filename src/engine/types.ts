@@ -50,7 +50,8 @@ export type Entry =
   | { kind: "opened"; doc: string; role: DocRole }
   | { kind: "fact"; field: Field; value: string; role: DocRole; source: Source }
   | { kind: "absent"; field: Field; doc: string; why: string }
-  | { kind: "items"; doc: string; role: DocRole; items: LineItem[]; total: number }
+  /** unprinted: numbers that code did not find on the paper. */
+  | { kind: "items"; doc: string; role: DocRole; items: LineItem[]; total: number; unprinted?: number[] }
   | { kind: "concern"; type: ConcernType; why: string; source: Source }
   | { kind: "hidden_text"; source: Source }
   | { kind: "stray_account"; value: string; source: Source }
