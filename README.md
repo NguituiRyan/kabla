@@ -45,6 +45,8 @@ npm run eval -- test2 agent my1          # a whole set, about US$0.19; uses your
 
 `cases/build.py` makes the documents (Python with PyMuPDF and Pillow).
 
+`video/` holds the scripts behind the demo film: `narrate.py` (local Kokoro voice), `record.mjs` (Chrome; one scene is a live run and needs a key) and `assemble.py` (ffmpeg).
+
 ## What is real and what is not
 
 - **Real:** the agent, the rules, the runs and their costs, and the look-ups in Hong Kong's [Companies Registry open data](https://data.cr.gov.hk/) and the [HKMA register](https://apidocs.hkma.gov.hk/).
