@@ -1,0 +1,111 @@
+// Reads files into text pages, checks quotes against them, and finds text a person can't see.
+import { readFile } from "node:fs/promises";
+import { basename, extname } from "node:path";
+import { getDocument, OPS } from "pdfjs-dist/legacy/build/pdf.mjs";
+import type { DocKind, DocMeta, Source } from "./engine/types.ts";
+import { accountKey, squash } from "./engine/normalise.ts";
+
+export interface Doc extends DocMeta {
+  mime: "application/pdf" | "image/jpeg" | "image/png" | "text/plain";
+  data: Uint8Array;
+  hidden: { page: number; text: string }[];
+}
+
+const TYPES: Record<string, { kind: DocKind; mime: Doc["mime"] }> = {
+  ".pdf": { kind: "pdf", mime: "application/pdf" },
+  ".jpg": { kind: "image", mime: "image/jpeg" }, ".jpeg": { kind: "image", mime: "image/jpeg" }, ".png": { kind: "image", mime: "image/png" },
+  ".txt": { kind: "text", mime: "text/plain" }, ".eml": { kind: "text", mime: "text/plain" }, ".md": { kind: "text", mime: "text/plain" },
+};
+export const MAX_BYTES = 8 * 1024 * 1024;
+export const MAX_PAGES = 12;
+
+export async function loadDoc(id: string, name: string, data: Uint8Array): Promise<Doc> {
+  const t = TYPES[extname(name).toLowerCase()];
+  if (!t) throw new Error(`${name}: use a PDF, a JPG or PNG photo, or a text file.`);
+  if (data.byteLength > MAX_BYTES) throw new Error(`${name} is over 8 MB.`);
+  if (!data.byteLength) throw new Error(`${name} is empty.`);
+  const doc: Doc = { id, name, ...t, data, pages: [""], hidden: [] };
+  if (t.kind === "text") doc.pages = [new TextDecoder().decode(data)];
+  if (t.kind === "pdf") Object.assign(doc, await readPdf(name, data));
+  return doc;
+}
+
+export async function loadDocFile(id: string, path: string): Promise<Doc> {
+  return loadDoc(id, basename(path), new Uint8Array(await readFile(path)));
+}
+
+async function readPdf(name: string, data: Uint8Array): Promise<Pick<Doc, "pages" | "hidden">> {
+  const task = getDocument({ data: data.slice(), verbosity: 0, useSystemFonts: false, isEvalSupported: false } as Parameters<typeof getDocument>[0]);
+  let pdf;
+  try { pdf = await task.promise; } catch { throw new Error(`${name} could not be opened as a PDF.`); }
+  if (pdf.numPages > MAX_PAGES) throw new Error(`${name} has ${pdf.numPages} pages. The limit is ${MAX_PAGES}.`);
+  const pages: string[] = [], hidden: Doc["hidden"] = [];
+  for (let p = 1; p <= pdf.numPages; p++) {
+    const page = await pdf.getPage(p);
+    const content = await page.getTextContent();
+    let text = "", tiny = "";
+    for (const it of content.items) {
+      if (!("str" in it)) continue;
+      text += it.str + (it.hasEOL ? "\n" : " ");
+      const size = Math.hypot(it.transform[2], it.transform[3]);
+      if (size > 0 && size < 4) tiny += it.str + " ";
+    }
+    pages.push(text);
+    if (tiny.trim().length >= 25) hidden.push({ page: p, text: tidy(tiny) });
+    const pale = await paleText(page);
+    if (pale.length >= 40 && !hidden.some((h) => h.page === p)) hidden.push({ page: p, text: tidy(pale) });
+  }
+  await task.destroy();
+  return { pages, hidden };
+}
+
+const tidy = (s: string) => s.replace(/\s+/g, " ").trim().slice(0, 300);
+
+/** Text drawn in white or close to it. Short runs are normal (white headings on a dark band), long ones are not. */
+async function paleText(page: { getOperatorList(): Promise<{ fnArray: number[]; argsArray: any[] }> }): Promise<string> {
+  const { fnArray, argsArray } = await page.getOperatorList();
+  let pale = false, out = "", run = "";
+  const stack: boolean[] = [];
+  const flush = () => { if (run.trim().length >= 40) out += run + " "; run = ""; };
+  fnArray.forEach((fn, i) => {
+    if (fn === OPS.save) stack.push(pale);
+    else if (fn === OPS.restore) pale = stack.pop() ?? false;
+    else if (fn === OPS.setFillRGBColor) {
+      const a = argsArray[i];
+      const hex = typeof a[0] === "string" ? a[0] : "#" + [...a].slice(0, 3).map((v: number) => Math.round(v).toString(16).padStart(2, "0")).join("");
+      const rgb = [1, 3, 5].map((k) => parseInt(hex.slice(k, k + 2), 16));
+      const was = pale;
+      pale = rgb.every((v) => v >= 245);
+      if (was && !pale) flush();
+    } else if (fn === OPS.showText) {
+      const s = (argsArray[i][0] as any[]).map((g) => (typeof g === "object" && g?.unicode) || "").join("");
+      if (pale) run += s; else flush();
+    }
+  });
+  flush();
+  return out;
+}
+
+/** Is this quote really in the document? Photos have no text to check, so they come back unverified. */
+export function checkQuote(doc: DocMeta, page: number, quote: string): { source: Source | null; why?: string } {
+  const q = squash(quote);
+  if (!q) return { source: null, why: "The quote is empty." };
+  if (doc.kind === "image" || doc.pages.every((p) => !p.trim())) return { source: { doc: doc.id, page: 1, quote, verified: false } };
+  const at = doc.pages.findIndex((p, i) => i + 1 === page && squash(p).includes(q));
+  const any = at >= 0 ? at : doc.pages.findIndex((p) => squash(p).includes(q));
+  if (any < 0) return { source: null, why: `"${quote.slice(0, 60)}" is not in ${doc.id}. Copy a shorter piece exactly as printed.` };
+  return { source: { doc: doc.id, page: any + 1, quote, verified: true } };
+}
+
+const LABEL = /(?:a\/c|acct|account|iban|beneficiary\s+no|賬\s*[戶户]?\s*[號号]|账\s*[戶户]?\s*号|帳\s*[戶户]?\s*號)[^\d\n]{0,40}((?:[A-Z]{2}\d{2}[ -]?)?\d(?:[ -]?\d){7,25})/giu;
+/** Account numbers printed next to an account label. A second pair of eyes that doesn't depend on the model. */
+export function strayAccounts(doc: DocMeta): { value: string; source: Source }[] {
+  const out: { value: string; source: Source }[] = [];
+  doc.pages.forEach((text, i) => {
+    for (const m of text.matchAll(LABEL)) {
+      const value = m[1]!.trim();
+      if (!out.some((o) => accountKey(o.value) === accountKey(value))) out.push({ value, source: { doc: doc.id, page: i + 1, quote: value, verified: true } });
+    }
+  });
+  return out;
+}
