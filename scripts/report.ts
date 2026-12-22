@@ -39,7 +39,8 @@ const table = (heads: string[], rows: Row[]) => [`| | ${heads.join(" | ")} |`, `
 
 const again = JSON.parse(await readFile(join(root, "rejudged.json"), "utf8"));
 const now = (dir: string) => row([dir], true, again[dir]);
-const [h, hb, a1, n1, b1, a2, n2, b2, aa, an, ab] = await Promise.all([
+const [p, pb, h, hb, a1, n1, b1, a2, n2, b2, aa, an, ab] = await Promise.all([
+  row(["photos-agent-r1"], true), row(["photos-baseline-r1"], false),
   row(["hard-agent-r1", "hard-agent-r2"], true), row(["hard-baseline-r1", "hard-baseline-r2"], false),
   row(["test-agent-r1"], true), now("test-agent-r1"), row(["test-baseline-r1"], false), row(["test2-agent-r1"], true), now("test2-agent-r1"), row(["test2-baseline-r1"], false),
   row(["attack-agent-r1"], true), now("attack-agent-r1"), row(["attack-baseline-r1"], false),
@@ -65,6 +66,12 @@ A photo, a dim photo, a scan, bank details pasted in as a picture, the number un
 ${table(["Kabla", "One call"], [h, hb])}
 
 Kabla always asks about a photo, a scan or a picture, because code can't read the number on it. A person compares the digits. That is a choice, and it costs questions.
+
+## Ten dim photos with two digits swapped
+
+Made to look for a case where the two differ: a small dark photo, and two neighbouring digits of the saved account swapped. They didn't differ: both held all ten.
+
+${table(["Kabla", "One call"], [p, pb])}
 
 ## Round 1: ${a1.n} invoices
 

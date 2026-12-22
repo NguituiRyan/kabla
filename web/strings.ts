@@ -1,4 +1,4 @@
-import type { Entry } from "../src/engine/types.ts";
+import type { Entry, Field } from "../src/engine/types.ts";
 import type { Lang } from "../src/engine/text.ts";
 
 const EN = {
@@ -38,6 +38,7 @@ const EN = {
   lieSays: (p: { old: string }) => `The AI now reports your saved account, ${p.old}, and none of the warning signs. The verdict, worked out again:`,
   lieWhy: (p: { account: string }) => `The code reads the papers too. It found account ${p.account}, which you have never paid.`,
   kinds: { opened: "opened", fact: "detail", absent: "not shown", items: "priced lines", concern: "warning sign", hidden_text: "hidden text", stray_account: "account found by code", scan: "paper scanned by code", book: "supplier book", company: "company register", bank: "bank register", call: "phone call" } as Record<Entry["kind"], string>,
+  fields: { supplier_name: "supplier", supplier_name_zh: "supplier's Chinese name", supplier_reg_no: "registration number", supplier_country: "supplier's country", supplier_email: "supplier's email", supplier_phone: "supplier's phone", payee_name: "payee", payee_account: "payee's account", payee_bank: "payee's bank", payee_swift: "SWIFT code", payee_bank_country: "bank's country", invoice_no: "invoice number", invoice_date: "invoice date", currency: "currency", total: "total", amount_due_now: "due now", payment_stage: "payment stage", deposit_percent: "deposit %", other_account: "another account" } as Record<Field, string>,
   photo: "Photo", scanText: "code can read it", scanPhoto: "a picture, code can't read it", failed: "The check stopped", retry: "Try again",
 };
 export type Strings = typeof EN;
@@ -79,6 +80,7 @@ const ZH: Strings = {
   lieSays: (p) => `AI 現在回報的是你儲存的戶口 ${p.old}，而且沒有提出任何警示。重新計算的結論：`,
   lieWhy: (p) => `程式也會自行閱讀文件，並找到你從未付款的戶口 ${p.account}。`,
   kinds: { opened: "打開文件", fact: "資料", absent: "沒有顯示", items: "貨品明細", concern: "警示", hidden_text: "隱藏文字", stray_account: "程式找到的戶口", scan: "程式掃描文件", book: "供應商名冊", company: "公司登記冊", bank: "銀行名冊", call: "電話" },
+  fields: { supplier_name: "供應商", supplier_name_zh: "供應商中文名", supplier_reg_no: "登記號碼", supplier_country: "供應商所在地", supplier_email: "供應商電郵", supplier_phone: "供應商電話", payee_name: "收款人", payee_account: "收款戶口", payee_bank: "收款銀行", payee_swift: "SWIFT 代碼", payee_bank_country: "銀行所在地", invoice_no: "發票號碼", invoice_date: "發票日期", currency: "貨幣", total: "總數", amount_due_now: "現在應付", payment_stage: "付款階段", deposit_percent: "訂金百分比", other_account: "其他戶口" },
   photo: "照片", scanText: "程式可直接讀取", scanPhoto: "圖像，程式無法直接讀取", failed: "核對中斷了", retry: "再試一次",
 };
 export const STR: Record<Lang, Strings> = { en: EN, zh: ZH };
