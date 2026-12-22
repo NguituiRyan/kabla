@@ -1,0 +1,33 @@
+# Type check, tests, the recorded runs judged again with today's rules, and the build. Started by hand. Needs no key and calls no model.
+name: checks
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm test
+      - name: Judge the recorded runs again
+        if: always()
+        run: |
+          node scripts/rejudge.ts test-agent-r1 test2-agent-r1 attack-agent-r1 hard-agent-r1 hard-agent-r2 photos-agent-r1 --save --show
+          node scripts/code-only.ts --save
+          node scripts/report.ts
+          git diff --stat
+          git diff results/ RESULTS.md | head -150
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results
+          retention-days: 3
+          path: |
+            results/*.json
+            RESULTS.md
