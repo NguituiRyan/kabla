@@ -39,6 +39,6 @@ try {
     const ff = spawn("ffmpeg", ["-v", "error", "-y", ...RAW, "-vf", "vflip,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "15", "-threads", "3", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", `${file}.tmp.mp4`], { stdio: ["pipe", "inherit", "inherit"] });
     take = async (d) => { for (const x of d) if (!ff.stdin.write(x)) await new Promise((ok) => ff.stdin.once("drain", ok)); };
     for (let f = first; f < end; f += 60) { const s = await page.eval(`run(${f}, ${Math.min(end, f + 60)}, ${n})`); console.log(`${Math.min(end, f + 60) - first}/${end - first}`, s.toFixed(2), "s a frame"); }
-    ff.stdin.end(); await new Promise((ok) => ff.once("close", ok)); renameSync(`${file}.tmp.mp4`, file); console.log("done", path.basename(file));
+    ff.stdin.end(); await new Promise((ok) => ff.once("close", ok)); renameSync(`${file}.tmp.mp4`, file); console.log("done", path.basename(file), (await page.eval("tally.renders / tally.frames")).toFixed(1), "renders a frame");
   }
 } finally { await close(); server.close(); server.closeAllConnections(); }

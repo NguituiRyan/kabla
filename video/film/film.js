@@ -1,6 +1,6 @@
 // The film: which shot plays when, what the captions say, and seek(t), which draws the picture for second t.
 import * as THREE from "three";
-import { W, H, FPS, clamp, expose, seg, E, renderer, setText } from "./core.js";
+import { W, H, FPS, clamp, expose, seg, E, renderer, setText, tally } from "./core.js";
 import { sheet, write } from "./words.js";
 import { loadFonts } from "./kit.js";
 import { shots as one } from "./shots-1.js";
@@ -46,5 +46,5 @@ const read = () => { gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, px); r
 window.run = async (first, end, n) => { const t0 = performance.now(); for (let f = first; f < end; f++) { await seek(f / FPS, n); await fetch("/frame", { method: "POST", body: read() }); window.at = f; } return (performance.now() - t0) / (end - first) / 1000; };
 window.still = async (t, n) => { const name = await seek(t, n); await fetch("/frame", { method: "POST", body: read() }); return name; };
 window.poster = async (n) => { await (await import("./poster.js")).poster(glass, n); await fetch("/frame", { method: "POST", body: read() }); };
-window.ready = true;
+window.tally = tally; window.ready = true;
 window.bench = async (t, n) => { const g = renderer.getContext(), px = new Uint8Array(4); await seek(t, n); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); const a = performance.now(); for (let i = 0; i < 3; i++) { await seek(t + i / 300, n); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); } return Math.round((performance.now() - a) / 3); };

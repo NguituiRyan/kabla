@@ -36,7 +36,7 @@ renderer.setPixelRatio(1); renderer.setSize(W, H, false); renderer.shadowMap.ena
 renderer.outputColorSpace = THREE.LinearSRGBColorSpace; renderer.toneMapping = THREE.NoToneMapping; renderer.info.autoReset = false;
 
 const opts = { type: THREE.HalfFloatType, format: THREE.RGBAFormat, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter };
-const one = new THREE.WebGLRenderTarget(QW, QH, { ...opts, depthBuffer: true, ...(Q < 1 ? { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter } : {}) });
+const one = new THREE.WebGLRenderTarget(QW, QH, { ...opts, depthBuffer: true, ...(Q < 1 ? { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter } : {}) });
 const sum = new THREE.WebGLRenderTarget(W, H, { ...opts, type: THREE.FloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: false });
 const glow = new THREE.WebGLRenderTarget(W / 2, H / 2, { ...opts, depthBuffer: false, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
 const flat = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)), stage = new THREE.Scene(); stage.add(quad); quad.frustumCulled = false;
@@ -79,8 +79,8 @@ export class World {
     const c = light.shadow.camera, far = reach * 6; light.position.copy(this.middle).addScaledVector(dir, reach * 3); light.target.position.copy(this.middle); light.target.updateMatrixWorld();
     if (c.right !== reach) { c.left = c.bottom = -reach; c.right = c.top = reach; c.near = reach * 0.05; c.far = far; c.updateProjectionMatrix(); light.shadow.normalBias = reach * 0.0022; }
   }
-  /** Adds n renders of this world at time t to the running sum. */
-  draw(t, look, n, weight, shutter, seed = 0) {
+  /** Adds n renders of this world at time t to the running sum. The lamp and the sky use the same `base` points in every frame, so light never changes with the speed of the camera. */
+  draw(t, look, n, weight, shutter, base = n) {
     const cam = this.camera, side = V(), up = V(), dir = V(), a = V(), b = V();
     a.crossVectors(this.dir, Math.abs(this.dir.y) > 0.95 ? V(1, 0, 0) : V(0, 1, 0)).normalize(); b.crossVectors(this.dir, a);
     for (let i = 0; i < n; i++) {
@@ -90,9 +90,9 @@ export class World {
       side.setFromMatrixColumn(cam.matrixWorld, 0); up.setFromMatrixColumn(cam.matrixWorld, 1); cam.position.addScaledVector(side, dx).addScaledVector(up, dy); cam.updateMatrixWorld();
       const hx = (halton(i, 2) - 0.5) / QW, hy = (halton(i, 3) - 0.5) / QH; if (Q < 1) addMat.uniforms.j.value.set(-hx, -hy);
       e[8] += (-e[0] * dx) / far + 2 * hx; e[9] += (-e[5] * dy) / far + 2 * hy; cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
-      const [kx, ky] = disc((i * 5 + 3) % n, n, 1.1); dir.copy(this.dir).addScaledVector(a, kx * this.soft).addScaledVector(b, ky * this.soft).normalize(); this.aim(this.key, dir, this.reach);
+      const l = i % base, [kx, ky] = disc((l * 5 + 3) % base, base, 1.1); dir.copy(this.dir).addScaledVector(a, kx * this.soft).addScaledVector(b, ky * this.soft).normalize(); this.aim(this.key, dir, this.reach);
       // The sky: directions spread evenly over the half ball, weighted so an open floor gets skyPower.
-      const hz = Math.sqrt((((i * 11 + 5) % n) + 0.5) / n), ha = i * 2.399963 + 0.7, hr = Math.sqrt(1 - hz * hz); this.dome.intensity = this.skyPower / hz / 1; dir.set(hr * Math.cos(ha), hz, hr * Math.sin(ha)); this.dome.intensity = Math.min(this.dome.intensity, this.skyPower * 4); this.aim(this.dome, dir, this.reach);
+      const hz = Math.sqrt((((l * 11 + 5) % base) + 0.5) / base), ha = l * 2.399963 + 0.7, hr = Math.sqrt(1 - hz * hz); this.dome.intensity = this.skyPower / hz / 1; dir.set(hr * Math.cos(ha), hz, hr * Math.sin(ha)); this.dome.intensity = Math.min(this.dome.intensity, this.skyPower * 4); this.aim(this.dome, dir, this.reach);
       renderer.setRenderTarget(one); renderer.render(this.scene, cam); addMat.uniforms.w.value = weight / n; renderer.autoClear = false; pass(addMat, sum); renderer.autoClear = true;
     }
   }
@@ -116,10 +116,11 @@ export function studio(kind = false) {
 
 /** The lens, the lamp and the sky step through their points by 5, 7 and 11, so the number of renders must not share a factor with those. */
 export const fit = (n) => { n = Math.round(n); while (n % 5 === 0 || n % 7 === 0 || n % 11 === 0) n++; return n; };
-/** Draws one frame. A fast move gets up to three times as many renders, so it blurs instead of showing copies. list = [{ world, look, weight }]. */
+/** Draws one frame. A fast move gets two or three times as many renders, so it blurs instead of showing copies. list = [{ world, look, weight }]. */
+export const tally = { frames: 0, renders: 0 };
 export function expose(t, list, frame, { n = 24, shutter = 0.5 / FPS, dim = 1, red = 0 } = {}) {
   renderer.setClearColor(0, 0); renderer.setRenderTarget(sum); renderer.clear(); let ex = 0;
   const total = list.reduce((a, l) => a + l.weight, 0) || 1;
-  for (const l of list) { const px = l.world.pace(t, l.look, shutter), many = n < 12 ? n : Math.min(48, n * 3, n + px / 4); l.world.draw(t, l.look, fit(Math.max(4, (many * l.weight) / total)), l.weight / total, shutter); ex += (l.world.exposure * l.weight) / total; }
+  for (const l of list) { const px = l.world.pace(t, l.look, shutter), base = fit(n), many = n < 12 ? 1 : px < 20 ? 1 : px < 60 ? 2 : 3; tally.frames++; tally.renders += base * many; l.world.draw(t, l.look, base * many, l.weight / total, shutter, base); ex += (l.world.exposure * l.weight) / total; }
   pass(glowMat, glow); Object.assign(lookMat.uniforms.f, { value: frame % 97 }); lookMat.uniforms.ex.value = ex; lookMat.uniforms.dim.value = dim; lookMat.uniforms.red.value = red; pass(lookMat, null); renderer.info.reset();
 }

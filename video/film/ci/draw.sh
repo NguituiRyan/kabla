@@ -6,14 +6,9 @@ lscpu | grep -E "Model name|^CPU\(s\)|avx2" | cut -c1-80; export LIBGL_ALWAYS_SO
 if [ "$STEP" = bench ]; then
   try() { echo "== $*"; env "$@" timeout 200 $R bench $TIMES 2>&1 | quiet; }
   {
-    try SOFT=swift Q=1 SAMPLES=12 FRAMES=3
-    try SOFT=swift Q=0.667 SAMPLES=12
-    try SOFT=mesa Q=0.667 SAMPLES=12
-    try SOFT=lava Q=0.667 SAMPLES=12
-    try SOFT=swift Q=0.667 SH=0.5 SAMPLES=12
-    echo "== two browsers side by side, swift"; for i in 1 2; do SOFT=swift Q=0.667 SAMPLES=12 timeout 240 $R bench $TIMES 2>&1 | quiet | tail -1 & sleep 1; done; wait
+    for q in 0.667 0.8 1; do try SOFT=mesa Q=$q SAMPLES=13; done; try SOFT=mesa Q=1 SH=0.5 SAMPLES=13
   } | tee $W/bench.txt
-  AS=full SOFT=swift Q=1 SAMPLES=16 $R still $TIMES 2>&1 | quiet; AS=small SOFT=swift Q=0.667 SAMPLES=12 $R still $TIMES 2>&1 | quiet
+  AS=q08 Q=0.8 $R still 3.4 82 2>&1 | quiet; AS=q1 Q=1 $R still 3.4 82 2>&1 | quiet
 elif [ "$STEP" = stills ]; then
   $R still $TIMES 2>&1 | quiet
 else
