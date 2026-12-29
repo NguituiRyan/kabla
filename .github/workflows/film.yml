@@ -73,8 +73,9 @@ jobs:
       - run: |
           set -o pipefail; mkdir -p video/work/film video/out && cp video/voice/*.wav video/work/
           python3 video/film/captions.py > video/work/film/captions.txt && python3 video/film/sound.py | tee video/work/film/sound.txt
-          python3 video/film/ci/listen.py | tee video/work/film/listen.txt
+          for i in 1 2 3; do python3 video/film/ci/listen.py | tee video/work/film/listen.txt && break; [ $i = 3 ] && exit 1; sleep 90; done   # the speech model's host sometimes turns shared addresses away
       - uses: actions/upload-artifact@v4
+        if: always()
         with: { name: sound, path: "video/work/film/raw.wav\nvideo/work/film/*.txt\nvideo/out/kabla-demo.srt", retention-days: 14 }
   join:
     needs: [part, sound]
