@@ -55,9 +55,12 @@ const lookMat = new THREE.ShaderMaterial({ vertexShader: vs, depthTest: false, d
   fragmentShader: `uniform sampler2D m,g,txt;uniform float ex,vig,f,dim,red,grain,sharp;varying vec2 u;
   float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
   vec3 neutral(vec3 c){float s=.76,d=.15,x=min(c.r,min(c.g,c.b)),o=x<.08?x-6.25*x*x:.04;c-=o;float p=max(c.r,max(c.g,c.b));if(p<s)return c;float e=1.-s,n=1.-e*e/(p+e-s);c*=n/p;return mix(c,vec3(n),1.-1./(d*(p-n)+1.));}
+  // The glow is read from small copies of the picture. This smooth curve between their points keeps it round; plain reading shows squares.
+  vec3 halo(int L){vec2 s=vec2(textureSize(g,L)),p=u*s-.5,r=fract(p);p-=r;vec2 a=1.-r,w0=a*a*a/6.,w1=(4.-6.*r*r+3.*r*r*r)/6.,w3=r*r*r/6.,w2=1.-w0-w1-w3,k0=w0+w1,k1=w2+w3,x0=(p-.5+w1/k0)/s,x1=(p+1.5+w3/k1)/s;float l=float(L);
+    return (textureLod(g,x0,l).rgb*k0.x+textureLod(g,vec2(x1.x,x0.y),l).rgb*k1.x)*k0.y+(textureLod(g,vec2(x0.x,x1.y),l).rgb*k0.x+textureLod(g,x1,l).rgb*k1.x)*k1.y;}
   void main(){vec2 q=u-.5;vec3 c=texture2D(m,u).rgb;
     if(sharp>0.){vec2 p=vec2(1./1920.,1./1080.)*1.2;vec3 a=(texture2D(m,u+vec2(p.x,0.)).rgb+texture2D(m,u-vec2(p.x,0.)).rgb+texture2D(m,u+vec2(0.,p.y)).rgb+texture2D(m,u-vec2(0.,p.y)).rgb)*.25;c=max(vec3(0.),c+clamp((c-a)*sharp*1.6,-.12,.12));}
-    vec3 b=textureLod(g,u,2.).rgb*.4+textureLod(g,u,4.).rgb*.35+textureLod(g,u,6.).rgb*.25;c+=b*.10;
+    vec3 b=halo(2)*.4+halo(4)*.35+halo(5)*.25;c+=b*.10;
     c*=ex*dim;c*=1.-vig*smoothstep(.12,.62,dot(q,q)*1.9);
     float q0=dot(c,vec3(.3,.5,.2));c=mix(c,vec3(q0/(1.+.75*q0))*vec3(.95,.1,.06),red);
     c=neutral(c);c=pow(max(c,0.),vec3(1./2.2));

@@ -76,7 +76,7 @@ const D3 = (c) => { const { say, start, stop } = c, on = say("s1b", "$3"), bill 
       const x = seg(t, on - 0.7, on + 0.35); w.middle.set(lerp(-5.2, mid, x), 0.5, 0.3); w.reach = 5.6;
     }; return w; },
   look: (w) => path([[stop.s1, V(-7.3, 0.5, 5.0), V(-5.75, 0.86, 0.2), { fov: 36, lens: 0.075 }], [on - 0.75, V(-5.0, 0.55, 5.2), V(-5.45, 0.84, 0.2), { fov: 36, ease: E.line }], [on + 0.42, V(w.mid - 1.3, 0.5, 11.0), V(w.mid - 0.05, 1.0, 0), { fov: 36, ease: E.inout }], [say("s1b", "hong") - 0.2, V(w.mid + 0.6, 1.15, 11.9), V(w.mid, 0.8, 0), { fov: 36, lens: 0.06, ease: E.sine }]]),
-  type: (t, put) => { const k = seg(t, bill + 0.5, bill + 0.9, E.out); put({ lines: ["Reported lost to business email compromise in 2025", [["FBI Internet Crime Report 2025: US$3,046,598,558", { size: 30, weight: 500, color: "#cfe0d7" }]]], x: 150, y: 92 + (1 - k) * 14, size: 42, weight: 700, alpha: k }); } }; };
+  type: (t, put) => { const k = seg(t, bill + 0.5, bill + 0.9, E.out); put({ lines: ["Reported lost to business email compromise in 2025", [["FBI Internet Crime Report 2025: US$3,046,598,558", { size: 30, weight: 500, color: "#cfe0d7" }]]], x: 128, y: 70 + (1 - k) * 14, size: 42, weight: 700, alpha: k, plate: true }); } }; };
 
 const places = [["Hong Kong", 1858, 114.2, 22.3], ["Mexico", 1782, -101, 22.5], ["Indonesia", 1685, 110, -7], ["Vietnam", 1583, 106.5, 15.5], ["Philippines", 1538, 122, 12.5]];
 const D4 = (c) => { const { say, stop } = c, hk = say("s1b", "hong"); return { from: hk - 0.2, world: "map", build: async () => {
