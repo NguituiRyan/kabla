@@ -10,7 +10,7 @@ export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 export async function chrome(port = 9341, extra = []) {
   const profile = mkdtempSync(path.join(os.tmpdir(), "kabla-chrome-"));
   const child = spawn(CHROME, ["--headless=new", `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, "--no-first-run", "--hide-scrollbars", "--mute-audio", ...extra, "about:blank"], { stdio: "ignore" });
-  for (let i = 0; i < 60; i++) { try { await fetch(`http://127.0.0.1:${port}/json/version`); break; } catch { await sleep(200); } }
+  for (let i = 0; i < 400; i++) { try { await fetch(`http://127.0.0.1:${port}/json/version`); break; } catch { await sleep(200); } }
   const page = await Page.open(port);
   return { page, async close() { page.send("Browser.close").catch(() => {}); await new Promise((r) => { child.once("exit", r); setTimeout(r, 4000); }); try { rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch {} } };
 }

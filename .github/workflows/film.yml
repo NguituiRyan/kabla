@@ -71,7 +71,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: bash video/film/ci/ffmpeg.sh numpy scipy soundfile faster-whisper
       - run: |
-          mkdir -p video/work/film video/out && cp video/voice/*.wav video/work/
+          set -o pipefail; mkdir -p video/work/film video/out && cp video/voice/*.wav video/work/
           python3 video/film/captions.py > video/work/film/captions.txt && python3 video/film/sound.py | tee video/work/film/sound.txt
           python3 video/film/ci/listen.py | tee video/work/film/listen.txt
       - uses: actions/upload-artifact@v4

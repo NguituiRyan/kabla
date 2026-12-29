@@ -13,5 +13,6 @@ elif [ "$STEP" = stills ]; then
   $R still $TIMES 2>&1 | quiet
 else
   if [ "$START" = 0 ]; then SAMPLES=26 Q=1 $R poster 2>&1 | quiet; fi
-  $R part $START $((START + 10)) "$SAMPLES" 2>&1 | quiet | tee "$W/part-$START.txt"; ls $W/part-*.mp4 | grep -v tmp
+  one() { $R part $START $((START + 10)) "$SAMPLES" 2>&1 | quiet | tee -a "$W/part-$START.txt"; ls $W/part-*.mp4 2>/dev/null | grep -v tmp; }
+  one || { [ $SECONDS -lt 300 ] && echo "second try" && one; }   # a browser that does not start fails within a minute
 fi
