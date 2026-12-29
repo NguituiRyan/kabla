@@ -123,7 +123,7 @@ export function coin(r, h, color) { const [g, m] = coinParts(r, h, color); retur
 /** The seal character, white on red, as the app prints it. */
 export const sealMap = (bg = "#c4301c", rough = true, sign = "停") => canvas(1024, 1024, (g, w) => {
   const r = rng(5); g.clearRect(0, 0, w, w); g.fillStyle = bg; g.beginPath(); g.roundRect(30, 30, w - 60, w - 60, 46); g.fill(); g.strokeStyle = "#fff"; g.lineWidth = 22; g.beginPath(); g.roundRect(82, 82, w - 164, w - 164, 26); g.stroke();
-  g.fillStyle = "#fff"; g.font = "700 690px 'Microsoft JhengHei'"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(sign, w / 2, w / 2 + 18);
+  g.fillStyle = "#fff"; g.font = "700 690px 'Microsoft JhengHei', 'Noto Sans CJK HK', 'Noto Sans CJK TC'"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(sign, w / 2, w / 2 + 18);
   if (rough) { g.globalCompositeOperation = "destination-out"; for (let i = 0; i < 1500; i++) { g.globalAlpha = r() * 0.55; g.beginPath(); g.arc(r() * w, r() * w, r() ** 4 * 13 + 0.7, 0, 7); g.fill(); } }
 });
 /** The printed seal on paper. set(k): 0 none, 1 dry. */

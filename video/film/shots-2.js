@@ -30,7 +30,7 @@ const GW = 2.9, GH = 1.8125;
 /** The laptop with the real app on it, the papers beside it and the three books it asks. */
 async function laptopWorld(c) {
   const { say, start, stop } = c, w = new World({ ...K.MOOD.clean, key: [-0.6, 0.72, 0.45], keyPower: 2.7, skyPower: 1.0, reach: 5 }); w.add(K.desk(70, K.FLOOR.clean), K.still([["plant", 3.0, -4.4, 1.5], ["lamp", 5.9, -4.8, 1.5], ["books", 11.4, -3.6, 1.4, -0.5], ["window", 9.6, -10, 1.7], ["mug", -3.6, -2.2, 0.8, 0.6], ["books", -5.4, -3.4, 1.1, 0.5]]));
-  const lap = w.add(K.laptop()), done = stop.s2 - 0.35, verdict = sets.live.shots.at(-2).t, L0 = done - verdict; w.L0 = L0; lap.updateMatrixWorld(true);
+  const lap = w.add(K.laptop()), done = stop.s2 - 0.35, verdict = sets.live.shots.at(-2).t, cut = sets.live.cut ?? 0, L0 = done - verdict + cut; w.L0 = L0; lap.updateMatrixWorld(true);
   /** A spot on the page, in page pixels, as a place in the room. */
   w.glass = (x, y, out = 0) => lap.front.localToWorld(V((x / 1280 - 0.5) * GW, (0.5 - y / 800) * GH, out)); w.normal = lap.front.localToWorld(V(0, 0, 1)).sub(lap.front.localToWorld(V(0, 0, 0))).normalize();
   /** The camera square to the page, showing `wide` page pixels across, with the middle a little low to leave room for the caption. */
@@ -50,12 +50,13 @@ async function laptopWorld(c) {
   const [bookAt, compAt, bankAt, inv] = [say("s2", "book"), say("s2", "company"), say("s2", "banks"), say("s2", "these")]; w.cues = { bookAt, compAt, bankAt, inv };
   // The page: which still shows when.
   const show = say("s3", "press") + 0.42, call = say("s4", "8836") - 0.3, hid = say("s5", "cabla") + 0.05; w.show = show;
-  const callAt = [0, 0.25, 0.55, 0.85, 1.15, 1.45, 1.85, 2.35, 2.75].map((d) => call + d);
+  const callAt = [0, 0.25, 0.55, 0.8, 1.05, 1.3, 1.55, 1.85, 2.1].map((d) => call + d);
+  // While the camera is on the three books, `cut` seconds of waiting in the live run are left out.
   w.still = (t) => {
-    if (t > hid - 2) return `hidden/${sets.hidden.shots.filter((s) => s.t <= 7.4).at(-1).file}`;
+    if (t > hid - 2) return `hidden/${sets.hidden.shots.filter((s) => s.t <= sets.hidden.clicks.at(-1).t).at(-1).file}`;
     if (t > call - 1.2) { let i = 0; while (i < callAt.length - 1 && t >= callAt[i + 1]) i++; return `call/${sets.call.shots[Math.min(i, sets.call.shots.length - 1)].file}`; }
     if (t > stop.s2 + 0.5) return `showme/${sets.showme.shots[t < show + 0.06 ? 0 : 1].file}`;
-    if (t < L0) return "home/0000.jpg"; return `live/${sets.live.shots.filter((s) => s.t <= t - L0).at(-1).file}`;
+    if (t < L0) return "home/0000.jpg"; return `live/${sets.live.shots.filter((s) => s.t <= t - L0 + (t > bookAt ? cut : 0)).at(-1).file}`;
   };
   const kept = new Map(), load = async (f) => { if (!kept.has(f)) { const im = new Image(); im.src = `assets/app/${f}`; await im.decode(); const x = K.finish(new THREE.Texture(im)); kept.set(f, x); K.upload(x); } const x = kept.get(f); kept.delete(f); kept.set(f, x); while (kept.size > 3) { const [k, o] = kept.entries().next().value; o.dispose(); kept.delete(k); } return x; };
   w.prepare = async (t) => { const m = lap.screen.material; m.map = await load(w.still(t)); m.needsUpdate = !m.had; m.had = true; };

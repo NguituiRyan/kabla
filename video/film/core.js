@@ -4,6 +4,9 @@
 import * as THREE from "three";
 
 export const W = 1920, H = 1080, FPS = 30;
+// Q draws each quick render smaller (0.667 is 1280 wide). Each one is shifted by part of a pixel and put back at full size, so together
+// they still give a full-size picture. Meant for machines without a graphics chip. SH does the same to the shadow maps.
+const ask = new URLSearchParams(location.search), Q = Number(ask.get("q") || 1), SH = Number(ask.get("sh") || 1), QW = Math.round(W * Q), QH = Math.round(H * Q);
 export const V = (x, y, z) => new THREE.Vector3(x, y, z);
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 export const lerp = (a, b, k) => a + (b - a) * k;
@@ -33,19 +36,20 @@ renderer.setPixelRatio(1); renderer.setSize(W, H, false); renderer.shadowMap.ena
 renderer.outputColorSpace = THREE.LinearSRGBColorSpace; renderer.toneMapping = THREE.NoToneMapping; renderer.info.autoReset = false;
 
 const opts = { type: THREE.HalfFloatType, format: THREE.RGBAFormat, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter };
-const one = new THREE.WebGLRenderTarget(W, H, { ...opts, depthBuffer: true });
+const one = new THREE.WebGLRenderTarget(QW, QH, { ...opts, depthBuffer: true, ...(Q < 1 ? { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter } : {}) });
 const sum = new THREE.WebGLRenderTarget(W, H, { ...opts, type: THREE.FloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: false });
 const glow = new THREE.WebGLRenderTarget(W / 2, H / 2, { ...opts, depthBuffer: false, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
 const flat = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)), stage = new THREE.Scene(); stage.add(quad); quad.frustumCulled = false;
 const vs = "varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}";
-const addMat = new THREE.ShaderMaterial({ vertexShader: vs, fragmentShader: "uniform sampler2D m;uniform float w;varying vec2 u;void main(){gl_FragColor=vec4(clamp(texture2D(m,u).rgb,0.,24.)*w,w);}", uniforms: { m: { value: one.texture }, w: { value: 1 } }, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendEquation: THREE.AddEquation, depthTest: false, depthWrite: false, transparent: true });
+const addMat = new THREE.ShaderMaterial({ vertexShader: vs, fragmentShader: "uniform sampler2D m;uniform float w;uniform vec2 j;varying vec2 u;void main(){gl_FragColor=vec4(clamp(texture2D(m,u+j).rgb,0.,24.)*w,w);}", uniforms: { m: { value: one.texture }, w: { value: 1 }, j: { value: new THREE.Vector2() } }, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendEquation: THREE.AddEquation, depthTest: false, depthWrite: false, transparent: true });
 const glowMat = new THREE.ShaderMaterial({ vertexShader: vs, fragmentShader: "uniform sampler2D m;varying vec2 u;void main(){vec3 c=texture2D(m,u).rgb;gl_FragColor=vec4(c*smoothstep(.75,2.2,max(c.r,max(c.g,c.b))),1.);}", uniforms: { m: { value: sum.texture } }, depthTest: false, depthWrite: false });
 const lookMat = new THREE.ShaderMaterial({ vertexShader: vs, depthTest: false, depthWrite: false,
-  uniforms: { m: { value: sum.texture }, g: { value: glow.texture }, ex: { value: 1 }, vig: { value: 0.34 }, f: { value: 0 }, dim: { value: 1 }, red: { value: 0 }, grain: { value: 0.022 }, txt: { value: null } },
-  fragmentShader: `uniform sampler2D m,g,txt;uniform float ex,vig,f,dim,red,grain;varying vec2 u;
+  uniforms: { m: { value: sum.texture }, g: { value: glow.texture }, ex: { value: 1 }, vig: { value: 0.34 }, f: { value: 0 }, dim: { value: 1 }, red: { value: 0 }, grain: { value: 0.022 }, txt: { value: null }, sharp: { value: Q < 1 ? 0.45 : 0 } },
+  fragmentShader: `uniform sampler2D m,g,txt;uniform float ex,vig,f,dim,red,grain,sharp;varying vec2 u;
   float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
   vec3 neutral(vec3 c){float s=.76,d=.15,x=min(c.r,min(c.g,c.b)),o=x<.08?x-6.25*x*x:.04;c-=o;float p=max(c.r,max(c.g,c.b));if(p<s)return c;float e=1.-s,n=1.-e*e/(p+e-s);c*=n/p;return mix(c,vec3(n),1.-1./(d*(p-n)+1.));}
   void main(){vec2 q=u-.5;vec3 c=texture2D(m,u).rgb;
+    if(sharp>0.){vec2 p=vec2(1./1920.,1./1080.)*1.2;vec3 a=(texture2D(m,u+vec2(p.x,0.)).rgb+texture2D(m,u-vec2(p.x,0.)).rgb+texture2D(m,u+vec2(0.,p.y)).rgb+texture2D(m,u-vec2(0.,p.y)).rgb)*.25;c=max(vec3(0.),c+clamp((c-a)*sharp*1.6,-.12,.12));}
     vec3 b=textureLod(g,u,2.).rgb*.4+textureLod(g,u,4.).rgb*.35+textureLod(g,u,6.).rgb*.25;c+=b*.10;
     c*=ex*dim;c*=1.-vig*smoothstep(.12,.62,dot(q,q)*1.9);
     float q0=dot(c,vec3(.3,.5,.2));c=mix(c,vec3(q0/(1.+.75*q0))*vec3(.95,.1,.06),red);
@@ -67,7 +71,7 @@ export class World {
     this.scene = new THREE.Scene(); this.scene.background = new THREE.Color(back); this.scene.environment = studio(room); this.scene.environmentIntensity = env; if (fog) this.scene.fog = new THREE.Fog(back, fog[0], fog[1]);
     this.key = new THREE.DirectionalLight(keyColor, keyPower); this.dome = new THREE.DirectionalLight(sky, 1);
     Object.assign(this, { dir: V(...key).normalize(), soft, skyPower, reach, middle: middle.clone(), exposure: 1, dim: 1, red: 0, update() {}, prepare: async () => {} });
-    for (const [l, size] of [[this.key, 2048], [this.dome, 1024]]) { l.castShadow = true; l.shadow.mapSize.set(size, size); l.shadow.bias = -0.0004; this.scene.add(l, l.target); }
+    for (const [l, size] of [[this.key, 2048], [this.dome, 1024]]) { l.castShadow = true; l.shadow.mapSize.set(size * SH, size * SH); l.shadow.bias = -0.0004; this.scene.add(l, l.target); }
     this.camera = new THREE.PerspectiveCamera(30, W / H, 0.01, 200);
   }
   add(...o) { this.scene.add(...o); return o[0]; }
@@ -84,7 +88,8 @@ export class World {
       cam.fov = v.fov; cam.position.copy(v.pos); cam.up.set(Math.sin(v.roll), Math.cos(v.roll), 0); cam.lookAt(v.at); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
       const [lx, ly] = disc((i * 7) % n, n), far = Math.max(0.01, dir.copy(v.focus).sub(v.pos).dot(cam.getWorldDirection(side))), dx = lx * v.lens, dy = ly * v.lens, e = cam.projectionMatrix.elements;
       side.setFromMatrixColumn(cam.matrixWorld, 0); up.setFromMatrixColumn(cam.matrixWorld, 1); cam.position.addScaledVector(side, dx).addScaledVector(up, dy); cam.updateMatrixWorld();
-      e[8] += (-e[0] * dx) / far + ((halton(i, 2) - 0.5) * 2) / W; e[9] += (-e[5] * dy) / far + ((halton(i, 3) - 0.5) * 2) / H; cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
+      const hx = (halton(i, 2) - 0.5) / QW, hy = (halton(i, 3) - 0.5) / QH; if (Q < 1) addMat.uniforms.j.value.set(-hx, -hy);
+      e[8] += (-e[0] * dx) / far + 2 * hx; e[9] += (-e[5] * dy) / far + 2 * hy; cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
       const [kx, ky] = disc((i * 5 + 3) % n, n, 1.1); dir.copy(this.dir).addScaledVector(a, kx * this.soft).addScaledVector(b, ky * this.soft).normalize(); this.aim(this.key, dir, this.reach);
       // The sky: directions spread evenly over the half ball, weighted so an open floor gets skyPower.
       const hz = Math.sqrt((((i * 11 + 5) % n) + 0.5) / n), ha = i * 2.399963 + 0.7, hr = Math.sqrt(1 - hz * hz); this.dome.intensity = this.skyPower / hz / 1; dir.set(hr * Math.cos(ha), hz, hr * Math.sin(ha)); this.dome.intensity = Math.min(this.dome.intensity, this.skyPower * 4); this.aim(this.dome, dir, this.reach);

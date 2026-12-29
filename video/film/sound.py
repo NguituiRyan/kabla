@@ -65,8 +65,8 @@ hit = say("s2", "cabla") - .12; FX(whoosh(.5), hit - .3, .1)
 for i in range(5): FX(thud(62, .45, .6), hit + i * .07 + .3, .19 if i == 0 else .12, -.3 + i * .14)
 bump = say("s2", "before", 2) + .05; FX(edge(band(noise(1.9), 90, 420) * np.linspace(.2, 1, int(1.9 * SR)), .3, .02), bump - 1.92, .07, -.6, .05); FX(clank(), bump, .17, -.35); FX(coin(.8, .8), bump, .08, -.35); FX(coin(1.0, .7), bump + .85, .07, -.45)
 for w in ["order", "invoice", "emails"]: FX(whoosh(.75, 400, 3200), say("s2", w) - .2, .1, -.3, .1); FX(paper(.4), say("s2", w) - .1, .09, -.3)
-L0 = stop["s2"] - .35 - json.loads((HERE / "assets/app/live/set.json").read_text(encoding="utf-8"))["shots"][-2]["t"]
-for c in json.loads((HERE / "assets/app/live/set.json").read_text(encoding="utf-8"))["clicks"]:
+LIVE = json.loads((HERE / "assets/app/live/set.json").read_text(encoding="utf-8")); L0 = stop["s2"] - .35 - LIVE["shots"][-2]["t"] + LIVE.get("cut", 0)
+for c in LIVE["clicks"]:
     if start["s2"] < L0 + c["t"] < stop["s2"]: FX(mouse(), L0 + c["t"], .11, .05, .02)
 for w, p in [("book", -.2), ("company", 0), ("banks", .2)]: FX(whoosh(.8), say("s2", w) - .75, .1, p)
 FX(paper(.4), say("s2", "book") - .1, .08); FX(paper(.3), say("s2", "company") - .3, .1); FX(knock(200, .2), say("s2", "company") + .18, .1); FX(thud(66, .4, .2), say("s2", "banks") - .1, .11); FX(whoosh(.9), say("s2", "these") - .05, .1)
@@ -79,9 +79,9 @@ FX(bell(.85), stop["s3"] + .1, .05, .05, .3); FX(bell(.85), stop["s3"] + 1.15, .
 use, nev, let = say("s4", "use"), say("s4", "never"), say("s4", "let"); FX(whoosh(.75), use - .15, .1, -.3); FX(pen(.6), use + .35, .055, -.2); FX(whoosh(.75), nev - .1, .1, .3); FX(pen(.28), nev + .62, .09, .25); FX(pen(.28), nev + .92, .09, .3)
 FX(whoosh(.9), let - .35, .09, -.2); FX(clank(.2), let - .2, .14, -.1); FX(knock(300, .15), let - .12, .1, -.1)
 call = say("s4", "8836") - .3; FX(mouse(), call + .25, .11, .05, .02)
-for d in [.55, .85, 1.15, 1.45]: FX(key(), call + d, .16, .05, .03)
-for d in [1.62, 1.7, 1.79]: FX(key(), call + d, .1, .1, .03)
-FX(mouse(), call + 2.35, .12, 0, .02); FX(thud(60, .4, .4), call + 2.8, .16); dep = say("s4", "deposit"); FX(whoosh(.8), dep - .65, .1)
+for d in [.55, .8, 1.05, 1.3]: FX(key(), call + d, .16, .05, .03)
+for d in [1.47, 1.53, 1.59]: FX(key(), call + d, .1, .1, .03)
+FX(mouse(), call + 1.85, .12, 0, .02); FX(thud(60, .4, .4), call + 2.15, .16); dep = say("s4", "deposit"); FX(whoosh(.8), dep - .65, .1)
 for i in range(4): FX(tick(1700, .06), dep + .03 + i * .24, .12, -.45 + i * .3); FX(edge(np.sin(2 * np.pi * 120 * T(.4)) * np.exp(-T(.4) * 7), .01), dep + .1 + i * .24, .03, -.45 + i * .3)
 FX(coin(.9, .85), say("s4", "shop"), .09, 0, .3); FX(knock(260, .12), say("s4", "shop"), .06)
 but, whi = say("s5", "but"), say("s5", "white"); FX(whoosh(1.0), but - .1, .1, .1); FX(coin(.9, .55), whi + .02, .045, -.1, .4); FX(riser(1.3), say("s5", "telling") - .1, .06, 0, .3)

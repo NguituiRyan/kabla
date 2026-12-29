@@ -1,0 +1,105 @@
+# Makes Kabla's demo film on GitHub's own machines, from the code in video/film. Started by hand, one step at a time, never by a push:
+#   gh workflow run film.yml --ref film -f step=stills -f times="3.4 40 82"
+# Limits we keep: 5 jobs at a time, one run at a time, 10 runner-hours for the whole film. No keys are used in any step.
+name: Film
+run-name: "Film: ${{ inputs.step }} ${{ inputs.note }}"
+on:
+  workflow_dispatch:
+    inputs:
+      step: { description: "bench, stills, sound or render", required: true, type: choice, options: [bench, stills, sound, render] }
+      times: { description: "bench, stills: seconds of the film, with spaces", default: "3.4 40 82 116" }
+      samples: { description: "quick renders for each frame (not a multiple of 5, 7 or 11)", default: "12" }
+      q: { description: "size of each quick render, 1 is 1920 wide", default: "0.667" }
+      sh: { description: "size of the shadow maps, 1 is full", default: "1" }
+      soft: { description: "renderer: swift, mesa or lava", default: "swift" }
+      starts: { description: "render: first second of each part, as a list", default: "[0,10,20,30,40,50,60,70,80,90,100,110,120,130,140]" }
+      reuse: { description: "render: the run the other parts come from", default: "" }
+      copy: { description: "render: also make the upload copy (yes or no)", default: "no" }
+      note: { description: "why", default: "" }
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: film
+  cancel-in-progress: false
+env:
+  CHROME: /usr/bin/google-chrome
+  SAMPLES: ${{ inputs.samples }}
+  Q: ${{ inputs.q }}
+  SH: ${{ inputs.sh }}
+  SOFT: ${{ inputs.soft }}
+jobs:
+  bench:                                     # how long a frame takes with each renderer and size, before any hours are spent
+    if: inputs.step == 'bench'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps: &draw
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: bash video/film/ci/ffmpeg.sh && bash video/film/ci/apt.sh fonts-noto-cjk libegl1 libegl-mesa0 libgl1-mesa-dri mesa-vulkan-drivers
+      - run: npm ci --no-audit --no-fund
+        working-directory: video/film
+      - name: Draw
+        env: { STEP: "${{ inputs.step }}", TIMES: "${{ inputs.times }}", NOTE: "${{ inputs.note }}", START: "${{ matrix.start }}" }
+        run: |
+          echo "$TIMES $START" | grep -Eq '^[0-9. ]+$'
+          bash video/film/ci/draw.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "${{ inputs.step == 'render' && format('part-{0}', matrix.start) || 'pictures' }}", path: "video/work/film/*.jpg\nvideo/work/film/part-*.mp4\nvideo/out/kabla-thumbnail.png\nvideo/work/film/*.txt", compression-level: 0, retention-days: 7 }
+  stills:
+    if: inputs.step == 'stills'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps: *draw
+  part:
+    if: inputs.step == 'render'
+    name: part-${{ matrix.start }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix: { start: "${{ fromJSON(inputs.starts) }}" }
+    steps: *draw
+  sound:                                     # the narration (made with Kokoro-82M, af_heart), music and effects, and a listener that checks the words
+    if: inputs.step == 'sound' || inputs.step == 'render'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash video/film/ci/ffmpeg.sh numpy scipy soundfile faster-whisper
+      - run: |
+          mkdir -p video/work/film video/out && cp video/voice/*.wav video/work/
+          python3 video/film/captions.py > video/work/film/captions.txt && python3 video/film/sound.py | tee video/work/film/sound.txt
+          python3 video/film/ci/listen.py | tee video/work/film/listen.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: sound, path: "video/work/film/raw.wav\nvideo/work/film/*.txt\nvideo/out/kabla-demo.srt", retention-days: 14 }
+  join:
+    needs: [part, sound]
+    if: inputs.step == 'render' && !cancelled()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash video/film/ci/ffmpeg.sh numpy
+      - name: Parts from an earlier run
+        if: inputs.reuse != ''
+        uses: actions/download-artifact@v4
+        with: { pattern: "part-*", path: old, run-id: "${{ inputs.reuse }}", github-token: "${{ github.token }}", merge-multiple: true }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "part-*", path: new, merge-multiple: true }
+      - uses: actions/download-artifact@v4
+        with: { name: sound, path: video }
+      - run: bash video/film/ci/join.sh
+        env: { COPY: "${{ inputs.copy }}" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: look, path: look, compression-level: 0, retention-days: 14 }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: film, path: "video/out/kabla-demo.mp4\nvideo/out/kabla-demo.srt\nvideo/out/kabla-thumbnail.png", compression-level: 0, retention-days: 14 }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: small, path: small, compression-level: 0, retention-days: 14 }
