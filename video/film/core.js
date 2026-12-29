@@ -36,15 +36,22 @@ renderer.setPixelRatio(1); renderer.setSize(W, H, false); renderer.shadowMap.ena
 renderer.outputColorSpace = THREE.LinearSRGBColorSpace; renderer.toneMapping = THREE.NoToneMapping; renderer.info.autoReset = false;
 
 const opts = { type: THREE.HalfFloatType, format: THREE.RGBAFormat, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter };
-const one = new THREE.WebGLRenderTarget(QW, QH, { ...opts, depthBuffer: true, ...(Q < 1 ? { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter } : {}) });
+const one = new THREE.WebGLRenderTarget(QW, QH, { ...opts, depthBuffer: true, depthTexture: new THREE.DepthTexture(QW, QH, THREE.UnsignedIntType), ...(Q < 1 ? { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter } : {}) });
 const sum = new THREE.WebGLRenderTarget(W, H, { ...opts, type: THREE.FloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: false });
 const glow = new THREE.WebGLRenderTarget(W / 2, H / 2, { ...opts, depthBuffer: false, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
 const flat = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)), stage = new THREE.Scene(); stage.add(quad); quad.frustumCulled = false;
 const vs = "varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}";
-const addMat = new THREE.ShaderMaterial({ vertexShader: vs, fragmentShader: "uniform sampler2D m;uniform float w;uniform vec2 j;varying vec2 u;void main(){gl_FragColor=vec4(clamp(texture2D(m,u+j).rgb,0.,24.)*w,w);}", uniforms: { m: { value: one.texture }, w: { value: 1 }, j: { value: new THREE.Vector2() } }, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendEquation: THREE.AddEquation, depthTest: false, depthWrite: false, transparent: true });
-const glowMat = new THREE.ShaderMaterial({ vertexShader: vs, fragmentShader: "uniform sampler2D m;varying vec2 u;void main(){vec3 c=texture2D(m,u).rgb;gl_FragColor=vec4(c*smoothstep(.75,2.2,max(c.r,max(c.g,c.b))),1.);}", uniforms: { m: { value: sum.texture } }, depthTest: false, depthWrite: false });
+const addMat = new THREE.ShaderMaterial({ vertexShader: vs, fragmentShader: // The fourth channel gathers how far out of focus each point is, in pixels.
+  "uniform sampler2D m,d;uniform float w,k,f;uniform vec2 j;varying vec2 u;void main(){float z=4./(200.01-(texture2D(d,u+j).r*2.-1.)*199.99);gl_FragColor=vec4(clamp(texture2D(m,u+j).rgb,0.,24.),min(k*abs(f-1./z),120.))*w;}", uniforms: { m: { value: one.texture }, d: { value: one.depthTexture }, k: { value: 0 }, f: { value: 1 }, w: { value: 1 }, j: { value: new THREE.Vector2() } }, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendEquation: THREE.AddEquation, depthTest: false, depthWrite: false, transparent: true });
+// A few renders through a lens leave gaps in whatever is far out of focus. This pass fills them: each blurred point takes in its blurred neighbours, sharp ones stay out.
+const soft = new THREE.WebGLRenderTarget(W, H, { ...opts, depthBuffer: false }), TAPS = 28;
+const fillMat = new THREE.ShaderMaterial({ vertexShader: vs, uniforms: { m: { value: sum.texture }, s: { value: 0.4 } }, depthTest: false, depthWrite: false, fragmentShader: `uniform sampler2D m;uniform float s;varying vec2 u;
+  void main(){vec4 c=texture2D(m,u),t;vec3 a=c.rgb;float r=c.a*s,q=1.,w;if(r>.6){vec2 p=r/vec2(1920.,1080.);
+  ${Array.from({ length: TAPS }, (_, i) => { const l = Math.sqrt((i + 0.5) / TAPS), g = i * 2.399963; return `t=texture2D(m,u+p*vec2(${(l * Math.cos(g)).toFixed(4)},${(l * Math.sin(g)).toFixed(4)}));w=clamp(t.a*s-r*${l.toFixed(4)}+1.,0.,1.);a+=t.rgb*w;q+=w;`; }).join("\n  ")}}
+  gl_FragColor=vec4(a/q,1.);}` });
+const glowMat = new THREE.ShaderMaterial({ vertexShader: vs, fragmentShader: "uniform sampler2D m;varying vec2 u;void main(){vec3 c=texture2D(m,u).rgb;gl_FragColor=vec4(c*smoothstep(.75,2.2,max(c.r,max(c.g,c.b))),1.);}", uniforms: { m: { value: soft.texture } }, depthTest: false, depthWrite: false });
 const lookMat = new THREE.ShaderMaterial({ vertexShader: vs, depthTest: false, depthWrite: false,
-  uniforms: { m: { value: sum.texture }, g: { value: glow.texture }, ex: { value: 1 }, vig: { value: 0.34 }, f: { value: 0 }, dim: { value: 1 }, red: { value: 0 }, grain: { value: 0.022 }, txt: { value: null }, sharp: { value: Q < 1 ? 0.45 : 0 } },
+  uniforms: { m: { value: soft.texture }, g: { value: glow.texture }, ex: { value: 1 }, vig: { value: 0.34 }, f: { value: 0 }, dim: { value: 1 }, red: { value: 0 }, grain: { value: 0.022 }, txt: { value: null }, sharp: { value: Q < 1 ? 0.45 : 0 } },
   fragmentShader: `uniform sampler2D m,g,txt;uniform float ex,vig,f,dim,red,grain,sharp;varying vec2 u;
   float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
   vec3 neutral(vec3 c){float s=.76,d=.15,x=min(c.r,min(c.g,c.b)),o=x<.08?x-6.25*x*x:.04;c-=o;float p=max(c.r,max(c.g,c.b));if(p<s)return c;float e=1.-s,n=1.-e*e/(p+e-s);c*=n/p;return mix(c,vec3(n),1.-1./(d*(p-n)+1.));}
@@ -93,7 +100,7 @@ export class World {
       const l = i % base, [kx, ky] = disc((l * 5 + 3) % base, base, 1.1); dir.copy(this.dir).addScaledVector(a, kx * this.soft).addScaledVector(b, ky * this.soft).normalize(); this.aim(this.key, dir, this.reach);
       // The sky: directions spread evenly over the half ball, weighted so an open floor gets skyPower.
       const hz = Math.sqrt((((l * 11 + 5) % base) + 0.5) / base), ha = l * 2.399963 + 0.7, hr = Math.sqrt(1 - hz * hz); this.dome.intensity = this.skyPower / hz / 1; dir.set(hr * Math.cos(ha), hz, hr * Math.sin(ha)); this.dome.intensity = Math.min(this.dome.intensity, this.skyPower * 4); this.aim(this.dome, dir, this.reach);
-      renderer.setRenderTarget(one); renderer.render(this.scene, cam); addMat.uniforms.w.value = weight / n; renderer.autoClear = false; pass(addMat, sum); renderer.autoClear = true;
+      renderer.setRenderTarget(one); renderer.render(this.scene, cam); addMat.uniforms.w.value = weight / n; addMat.uniforms.k.value = (v.lens * e[0] * W) / 2; addMat.uniforms.f.value = 1 / far; renderer.autoClear = false; pass(addMat, sum); renderer.autoClear = true;
     }
   }
   /** How many pixels the picture moves while the shutter is open: the most that the middle or a side of the view shifts. */
@@ -119,8 +126,8 @@ export const fit = (n) => { n = Math.round(n); while (n % 5 === 0 || n % 7 === 0
 /** Draws one frame. A fast move gets two or three times as many renders, so it blurs instead of showing copies. list = [{ world, look, weight }]. */
 export const tally = { frames: 0, renders: 0 };
 export function expose(t, list, frame, { n = 24, shutter = 0.5 / FPS, dim = 1, red = 0 } = {}) {
-  renderer.setClearColor(0, 0); renderer.setRenderTarget(sum); renderer.clear(); let ex = 0;
+  renderer.setClearColor(0, 0); renderer.setRenderTarget(sum); renderer.clear(); let ex = 0, heavy = 0, most = n; tally.frames++;
   const total = list.reduce((a, l) => a + l.weight, 0) || 1;
-  for (const l of list) { const px = l.world.pace(t, l.look, shutter), base = fit(n), many = n < 12 ? 1 : px < 20 ? 1 : px < 60 ? 2 : 3; tally.frames++; tally.renders += base * many; l.world.draw(t, l.look, base * many, l.weight / total, shutter, base); ex += (l.world.exposure * l.weight) / total; }
-  pass(glowMat, glow); Object.assign(lookMat.uniforms.f, { value: frame % 97 }); lookMat.uniforms.ex.value = ex; lookMat.uniforms.dim.value = dim; lookMat.uniforms.red.value = red; pass(lookMat, null); renderer.info.reset();
+  for (const l of list) { const px = l.world.pace(t, l.look, shutter), base = fit(n), many = n < 12 ? 1 : px < 20 ? 1 : px < 60 ? 2 : 3; tally.renders += base * many; if (l.weight >= heavy) { heavy = l.weight; most = base * many; } l.world.draw(t, l.look, base * many, l.weight / total, shutter, base); ex += (l.world.exposure * l.weight) / total; }
+  fillMat.uniforms.s.value = 1.5 / Math.sqrt(most); pass(fillMat, soft); pass(glowMat, glow); Object.assign(lookMat.uniforms.f, { value: frame % 97 }); lookMat.uniforms.ex.value = ex; lookMat.uniforms.dim.value = dim; lookMat.uniforms.red.value = red; pass(lookMat, null); renderer.info.reset();
 }

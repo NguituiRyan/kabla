@@ -27,6 +27,7 @@ async function invoiceWorld({ say }) {
   const wh = w.add(wheels()), bad = w.add(K.pen([[wh.first - 0.006, wh.cz + 0.034], [(wh.first + wh.last) / 2, wh.cz + 0.0375], [wh.last + 0.008, wh.cz + 0.0325]], C.red, 0.0105));
   const slot = w.add(K.mesh(new THREE.ShapeGeometry(K.rounded(0.3, 0.05, 0.022), 12), new THREE.MeshBasicMaterial({ color: 0x050202 }), wh.cx, 0.0085, wh.cz)); slot.rotation.x = -Math.PI / 2; slot.castShadow = false;
   const lip = w.add(K.mesh(new THREE.ShapeGeometry(K.rounded(0.33, 0.078, 0.034), 12), std(C.red, 0.45), wh.cx, 0.0078, wh.cz)); lip.rotation.x = -Math.PI / 2; lip.castShadow = false;
+  w.rush = (t) => (t > say("s1", "pay") && t < say("s1", "thief") + 1.5 ? 70 : 0);   // rolling coins turn faster than the camera moves
   const coins = Array.from({ length: 9 }, () => w.add(K.coin(0.105, 0.021))), pay = say("s1", "pay"), acct = say("s1", "bank"), changed = say("s1", "changed");
   // prepare runs once a frame, so a frame at the cut never mixes the two pictures.
   let open = true; w.prepare = async (t) => { open = t < CUT - 1e-6; };

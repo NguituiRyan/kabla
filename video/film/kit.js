@@ -117,7 +117,9 @@ export function skyline(z = -11, seed = 6, wide = 34) {
 
 const coinFace = () => once("coin", () => { const t = canvas(512, 512, (g) => { g.fillStyle = "#777"; g.fillRect(0, 0, 512, 512); g.strokeStyle = "#fff"; g.lineWidth = 26; g.beginPath(); g.arc(256, 256, 226, 0, 7); g.stroke(); g.lineWidth = 5; g.strokeStyle = "#bbb"; g.beginPath(); g.arc(256, 256, 186, 0, 7); g.stroke(); g.fillStyle = "#fff"; g.font = "800 300px Archivo"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("$", 256, 272); }, false); t.keep = true; return t; });
 const coinEdge = () => once("edge", () => { const t = canvas(1024, 8, (g) => { for (let i = 0; i < 128; i++) { g.fillStyle = i % 2 ? "#fff" : "#333"; g.fillRect(i * 8, 0, 8, 8); } }, false); t.keep = true; return t; });
-export function coinParts(r = 0.17, h = 0.034, color = C.gold) { const side = metal(color, 0.38, 1.5, { bumpMap: coinEdge(), bumpScale: 1.5 }), top = metal(0xf2c55c, 0.32, 1.6, { bumpMap: coinFace(), bumpScale: 4 }); return [new THREE.CylinderGeometry(r, r, h, 56, 1), [side, top, top]]; }
+export function coinParts(r = 0.17, h = 0.034, color = C.gold) { const side = metal(color, 0.38, 1.5, { bumpMap: coinEdge(), bumpScale: 1.5 }), top = metal(0xf2c55c, 0.32, 1.6, { bumpMap: coinFace(), bumpScale: 4 }); return [domed(new THREE.CylinderGeometry(r, r, h, 56, 1)), [side, top, top]]; }
+/** Tilts the normals of the two faces outwards, so light rolls over a coin as if it were slightly domed. A flat face mirrors one spot and looks like card. */
+function domed(g, tilt = 0.42) { const p = g.attributes.position, n = g.attributes.normal, r = g.parameters.radiusTop; for (let i = 0; i < p.count; i++) if (Math.abs(n.getY(i)) > 0.9) { const v = new THREE.Vector3((p.getX(i) / r) * tilt, Math.sign(n.getY(i)), (p.getZ(i) / r) * tilt).normalize(); n.setXYZ(i, v.x, v.y, v.z); } return g; }
 export function coin(r, h, color) { const [g, m] = coinParts(r, h, color); return mesh(g, m); }
 
 /** The seal character, white on red, as the app prints it. */

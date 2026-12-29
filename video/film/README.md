@@ -40,15 +40,20 @@ ffmpeg -v error -y -i video/out/kabla-demo.mp4 -vf fps=0.1,scale=480:-1,tile=4x4
 
 The check at 0:28 is one real live run, photographed on 23 December 2026. It took about 20 seconds. While the camera looks at the three books, two seconds of waiting are left out (`cut` in `assets/app/live/set.json`); nothing else in the run is sped up or changed. The other screens show the prepared cases, which replay recorded runs. The documents and companies are invented.
 
-## Stills without the laptop
+## On GitHub's machines
 
-`.github/workflows/film-stills.yml` draws small, rough pictures on a GitHub runner. It is started by hand only, runs one job of 28 minutes at most, and takes the pictures of the app from the branch `film-assets`.
+`.github/workflows/film.yml` makes the film on GitHub's runners, which have no graphics chip. It is started by hand only and runs at most 5 jobs at a time. The branch `film` holds what the runners need besides the code: the pictures of the app, the fonts and the voice lines (`video/voice`, made with Kokoro).
 
 ```bash
-gh workflow run film-stills.yml -f times="0.5 8.2 49 97.2"
+gh workflow run film.yml --ref film -f step=bench                          # seconds a frame takes
+gh workflow run film.yml --ref film -f step=stills -f times="3.4 40 82"    # single frames, to look at
+gh workflow run film.yml --ref film -f step=render -f copy=yes             # all parts, sound, joins, checks, small copy
+gh workflow run film.yml --ref film -f step=render -f starts="[30,80]" -f reuse=RUN_ID    # two parts again, the rest from an earlier run
 ```
 
-Used so far: 2 runs on 22 Dec, 50 pictures, 9 runner-minutes. Limit for this film: 10 runner-hours. Before a run, check that no other film job runs in the account.
+Chrome's own software renderer needed 14 to 30 seconds a frame. Mesa's (`SOFT=mesa`) needs 2 to 5. That is the difference between a film that fits in the limit of 10 runner-hours and one that doesn't.
+
+`join.sh` checks the result: it compares the picture before and after every join, counts frames, measures loudness, and a speech-to-text model listens to the mix and compares each caption with the words it hears.
 
 Coastlines: Natural Earth, through `world-atlas`. Typeface: Archivo (SIL Open Font License).
 `words.py` needs a speech-to-text file of the narration with the time of each word (`video/work/asr/transcript.json`).
